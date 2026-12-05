@@ -29,6 +29,7 @@ are generally engine 0/1 values. Unknown observations use JSON null or the expli
 | inspect_tile | x,y,z world tile | Inspection. tile, resolved_tile, blocked for Avatar footprint, obstacle ref (0 if none identified), terrain_shape/frame. |
 | path_query | x,y,z world tile | Inspection. found, blocked_destination, obstacle, steps, bounded_search, unknown_region_encountered. |
 | move_to | x,y,z world tile; timeout seconds default 10, maximum 120, minimum .001 | Gameplay. movement and destination. Native pathfinding/walking; completion requires movement_status. |
+| teleport | x,y; z optional (0); map optional (current); activate_eggs optional boolean (false) | Disposable test setup. Uses native party teleportation; reports requested/actual tile and map. Invalidates all object references and movement observations. Requires gameplay ownership with Gumps closed. |
 | move_to_object | ref | Gameplay. Native path toward a **snapshot** of the target's anchor tile, stopping within one tile. Contained/nonlocal targets refused. Does not continuously chase a moving object. |
 | movement_status | none | Inspection. movement: none/moving/reached/blocked/interrupted/timed_out, destination, actual. |
 | interact_object | ref | Gameplay. Weak-ref resolution, player-control check, native reachability check, current on-screen hit-test verification, then ordinary double_clicked. Returns dispatched before potentially nested Usecode. |
@@ -94,6 +95,21 @@ pause depth, resource/save paths. `input_owner` is gameplay/gump/modal,
 acknowledgement/answer_menu/text, or unsupported_input. Legal actions identify
 supported command families; a control action still needs a current available ID.
 Speaker face is not falsely equated to an NPC number.
+
+`teleport` is explicitly synthetic setup, not evidence of a traversed entrance or
+quest progress. It is exempt from the local 32-tile observation/navigation limit;
+X/Y must be inside the world, lift must be 0..255, and the destination map must
+exist in the selected game's resources. As with the cheat menu, it can place the
+Avatar inside an obstacle: inspect the resulting position and terrain. Native
+party eligibility/nearby placement still applies; verify companion arrival.
+By default it skips the native destination-egg activation pass, allowing a later
+ordinary walk to test the entrance. Normal loading, schedules and subsequent
+engine progression still run. Set `activate_eggs:true` only when intentionally
+testing the native teleport's activation pass. That pass deliberately excludes
+ordinary teleport eggs, as it does during normal cheat-menu teleportation; use
+actual walking to test those entrances. Reacquire references afterward,
+even for a same-map teleport. No saves, quest flags or inventory are supplied by
+this command; explicitly save only into the disposable run if needed.
 
 Numeric `Slider_gump` entries additionally expose `value`, `minimum`, `maximum`,
 and `increment`. Existing `key` left/right/enter/escape use the native slider

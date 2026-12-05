@@ -33,6 +33,8 @@
 #include "egg.h"
 #include "effects.h"
 #include "ready.h"
+#include "fnames.h"
+#include "utils.h"
 
 #include <SDL3/SDL.h>
 
@@ -260,6 +262,35 @@ void cli_world_boundary() {
 std::string cli_world(int sequence, const std::string& op, int x, int y, std::istringstream& in, bool input) {
 	auto* w = Game_window::get_instance();
 	auto* a = w->get_main_actor();
+    if (op == "teleport") {
+        if (!cli_enabled || cli_run_dir.empty())
+            throw std::runtime_error("teleport_requires_isolated_cli");
+        if (input || w->get_usecode()->in_usecode() || w->main_actor_dont_move()
+            || !w->main_actor_can_act() || w->get_gump_man()->gump_mode())
+            throw std::runtime_error("player_control_owned");
+        int z, mapnum = -1, activate_eggs = 0;
+        if (!(in >> z >> mapnum >> activate_eggs)
+            || x < 0 || x >= c_num_tiles || y < 0 || y >= c_num_tiles
+            || z < 0 || z > 255 || mapnum < -1 || mapnum > 255
+            || (activate_eggs != 0 && activate_eggs != 1))
+            throw std::runtime_error("invalid_teleport_destination");
+        if (mapnum == -1) mapnum = w->get_map()->get_num();
+        char name[128];
+        if (!U7exists(Get_mapped_name(U7MAP, mapnum, name))
+            && !(is_system_path_defined("<PATCH>")
+                && U7exists(Get_mapped_name(PATCH_U7MAP, mapnum, name))))
+            throw std::runtime_error("teleport_map_unavailable");
+        const Tile_coord requested(x, y, z);
+        // The same party relocation used by the cheat menu. Suppress destination
+        // eggs by default so setup is distinct from walking through an entrance.
+        w->teleport_party(requested, !activate_eggs, mapnum);
+        cli_world_reset();
+        return "\"category\":\"test_setup\",\"synthetic_travel\":true,\"requested\":"
+            + tile(requested) + ",\"actual\":" + tile(a->get_tile())
+            + ",\"map\":" + std::to_string(a->get_map_num())
+            + ",\"activate_eggs\":" + (activate_eggs ? "true" : "false")
+            + ",\"references_invalidated\":true";
+    }
     if (op == "test_jawbone_items") {
         player_ready(input);
         if (!GAME_SI || a->find_item(555, c_any_qual, c_any_framenum))

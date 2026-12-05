@@ -195,7 +195,7 @@ struct CliDriver {
 		} else if (w->get_gump_man()->gump_mode() || w->get_gump_man()->modal_gump_mode()) {
 			legal = "[\"controls\",\"activate_control\"]";
 		} else if (!w->main_actor_dont_move() && w->main_actor_can_act() && !uc->in_usecode()) {
-			legal = "[\"move_to\",\"move_to_object\",\"interact_object\",\"combat\",\"quit_prompt\",\"save\",\"load\"]";
+			legal = "[\"move_to\",\"move_to_object\",\"interact_object\",\"teleport\",\"combat\",\"quit_prompt\",\"save\",\"load\"]";
 		}
 
 		std::ostringstream o;
@@ -387,6 +387,8 @@ namespace {
 				op == "key" || op == "move" || op == "interact" || op == "click" || op == "control_at" || op == "target_at"
 				|| op == "spellbook_cast") {
 			min = max = 2;
+		} else if (op == "teleport") {
+			min = max = 5;
 		} else if (op == "find_objects" || op == "find_actors" || op == "inspect_world") {
 			min = 2;
 			max = 4;

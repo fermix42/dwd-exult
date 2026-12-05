@@ -24,6 +24,11 @@ Configure these environment variables for your own installation:
 | EXULT_TEST_OUTPUT | Optional artifact root. Defaults to exult-test-cli under the OS temporary directory. Each fresh session creates runs/<name> here. |
 
 No workspace-specific game, mod, resource or build paths are embedded in the client.
+For entrance investigations, `{"cmd":"teleport","x":1227,"y":2119,"z":0}`
+performs explicit synthetic setup in the disposable run using native party
+teleportation. Then walk through the original entrance and verify actual arrival;
+teleport setup alone is not a traversal PASS. See the protocol for map selection,
+egg activation, ownership restrictions and invalidated references.
 Read-only game/mod resources can be outside the run; configuration, gamedat, saves
 and screenshots stay inside a disposable run. Windows link/junction/hard-link
 redirections are rejected. Isolation guards do not defend against hostile concurrent
