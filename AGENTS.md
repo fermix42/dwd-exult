@@ -109,6 +109,20 @@ BG opening; it is not an audio test or proof that initial NPC story scripts ran.
 
 ## DWD release governance
 
+### Serpent Isle Restoration public engineering policy
+
+Serpent Isle Restoration is a public open-source community project. The owner
+authorizes routine public source/tooling, technical research, geographic inventories,
+architectural decisions, engineering documentation, test summaries, issues, commits
+and progress reports, including cross-references between Restoration and DWD Exult,
+without repeated approval. Keep copyrighted original assets, complete extracted
+proprietary resources, original usecode distributions, private saves/raw fixtures,
+credentials and personal information local/private. The owner approved publication
+of CLI candidate `bb74cbd4fb691b22a7e354737d425f8930b40429` after focused audit.
+This standing engineering authorization supersedes the earlier project-confidentiality
+hold, not the release/tag/default-branch merge, protected-feature or final gameplay
+acceptance gates below. Do not recreate repositories or rewrite accepted history.
+
 - Dark Wraith Dragon's Exult (DWD Exult) is an independent fork, never an official
   Exult Team release. Keep `Exult.exe`, upstream history, credits, licenses and
   upstream-owned README, ChangeLog, COPYING, AUTHORS, INSTALL and FAQ intact.
