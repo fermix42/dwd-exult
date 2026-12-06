@@ -387,7 +387,7 @@ namespace {
 				op == "key" || op == "move" || op == "interact" || op == "click" || op == "control_at" || op == "target_at"
 				|| op == "spellbook_cast") {
 			min = max = 2;
-		} else if (op == "inspect_npc_registry") {
+		} else if (op == "inspect_npc_registry" || op == "inspect_global_flags") {
 			min = max = 2;
 		} else if (op == "teleport") {
 			min = max = 5;
@@ -856,6 +856,7 @@ int cli_poll(bool input, void*) {
 		} else {
 			auto body = op == "inspect_map_tile" ? cli_map_tile(x, y, in, input)
 				: op == "inspect_npc_registry" ? cli_npc_registry(x,y)
+				: op == "inspect_global_flags" ? cli_global_flags(x,y)
 				: op == "view_state" ? cli_view_state() : cli_world(id, op, x, y, in, input);
 			if (!body.empty()) {
 				cli_reply(id, true, body);
