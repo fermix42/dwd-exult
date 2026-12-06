@@ -1167,7 +1167,15 @@ USECODE_INTRINSIC(set_intercept_item) {
 
 USECODE_INTRINSIC(find_nearby) {
 	// Think it rets. objs. near parm0.
-	Usecode_value u(find_nearby(parms[0], parms[1], parms[2], parms[3]));
+	Game_map* search_map = nullptr;
+	if (Mod_partition::active() && parms.size() >= 5) {
+		if (!parms[4].is_int() || parms[4].get_int_value() < 0 || parms[4].get_int_value() > 1) {
+			cerr << "find_nearby: invalid explicit partition map" << endl;
+			return Usecode_value(0, nullptr);
+		}
+		search_map = gwin->get_map(parms[4].get_int_value());
+	}
+	Usecode_value u(find_nearby(parms[0], parms[1], parms[2], parms[3], search_map));
 	return u;
 }
 

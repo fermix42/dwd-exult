@@ -43,6 +43,7 @@
 #include "animate.h"
 #include "barge.h"
 #include "chunks.h"
+#include "citerate.h"
 #include "conversation.h"
 #include "databuf.h"
 #include "effects.h"
@@ -962,11 +963,12 @@ Usecode_value Usecode_internal::find_nearby(
 		Usecode_value& shapeval,    // Shape to find, or -1 for any,
 		//  c_any_shapenum for any npc.
 		Usecode_value& distval,    // Distance in tiles?
-		Usecode_value& mval        // Some kind of mask?  Guessing:
+		Usecode_value& mval,       // Some kind of mask?  Guessing:
 								   //   4 == party members only.
 								   //   8 == non-party NPC's only.
 								   //  16 == something with eggs???
 								   //  32 == monsters? invisible?
+		Game_map* search_map
 ) {
 	Game_object_vector vec;    // Gets list.
 
@@ -984,12 +986,35 @@ Usecode_value Usecode_internal::find_nearby(
 
 	// It might be (tx, ty, tz).
 	const int arraysize = objval.get_array_size();
+	if (search_map) {
+		Tile_coord pos;
+		if (arraysize == 4) {
+			pos = Tile_coord(objval.get_elem(1).get_int_value(), objval.get_elem(2).get_int_value(), objval.get_elem(3).get_int_value());
+		} else if (arraysize == 3 || arraysize == 5) {
+			pos = Tile_coord(objval.get_elem(0).get_int_value(), objval.get_elem(1).get_int_value(), objval.get_elem(2).get_int_value());
+		} else {
+			Game_object* obj = get_item(objval);
+			if (!obj) return Usecode_value(0, nullptr);
+			pos = obj->get_outermost()->get_tile();
+		}
+		if (pos.tx < 0 || pos.tx >= c_num_tiles || pos.ty < 0 || pos.ty >= c_num_tiles) {
+			cerr << "find_nearby: explicit map requires a placed world origin" << endl;
+			return Usecode_value(0, nullptr);
+		}
+		const int delta = distval.get_int_value() < 0 ? 24 : distval.get_int_value();
+		const TileRect bounds((pos.tx - delta + c_num_tiles) % c_num_tiles,
+		                      (pos.ty - delta + c_num_tiles) % c_num_tiles, 1 + 2 * delta, 1 + 2 * delta);
+		Chunk_intersect_iterator next_chunk(bounds);
+		TileRect tiles;
+		int cx, cy;
+		while (next_chunk.get_next(tiles, cx, cy)) search_map->ensure_chunk_read(cx, cy);
+	}
 	if (arraysize == 4) {    // Passed result of click_on_item.
 		Game_object::find_nearby(
 				vec,
 				Tile_coord(
 						objval.get_elem(1).get_int_value(), objval.get_elem(2).get_int_value(), objval.get_elem(3).get_int_value()),
-				shapenum, distval.get_int_value(), mval.get_int_value());
+				shapenum, distval.get_int_value(), mval.get_int_value(), c_any_qual, c_any_framenum, false, search_map);
 	} else if (arraysize == 3 || arraysize == 5) {
 		// Coords(x,y,z) [qual, frame]
 		// Qual is 4th if there.
@@ -1000,14 +1025,19 @@ Usecode_value Usecode_internal::find_nearby(
 				vec,
 				Tile_coord(
 						objval.get_elem(0).get_int_value(), objval.get_elem(1).get_int_value(), objval.get_elem(2).get_int_value()),
-				shapenum, distval.get_int_value(), mval.get_int_value(), qual, frnum);
+				shapenum, distval.get_int_value(), mval.get_int_value(), qual, frnum, false, search_map);
 	} else {
 		Game_object* obj = get_item(objval);
 		if (!obj) {
 			return Usecode_value(0, nullptr);
 		}
 		obj = obj->get_outermost();    // Might be inside something.
-		obj->find_nearby(vec, shapenum, distval.get_int_value(), mval.get_int_value());
+		if (search_map) {
+			Game_object::find_nearby(vec, obj->get_tile(), shapenum, distval.get_int_value(), mval.get_int_value(),
+			                         c_any_qual, c_any_framenum, false, search_map);
+		} else {
+			obj->find_nearby(vec, shapenum, distval.get_int_value(), mval.get_int_value());
+		}
 	}
 	if (vec.size() > 1) {    // Sort right-left, near-far to fix
 		//   SI/SS cask bug.

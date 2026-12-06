@@ -40,6 +40,7 @@
 
 class Actor;
 class Barge_object;
+class Game_map;
 class Npc_actor;
 class Usecode_value;
 class Text_gump;
@@ -144,7 +145,8 @@ class Usecode_internal : public Usecode_machine {
 	Usecode_value get_party();
 	void          item_say(Usecode_value& objval, Usecode_value& strval);
 	void          activate_cached(const Tile_coord& pos);
-	Usecode_value find_nearby(Usecode_value& objval, Usecode_value& shapeval, Usecode_value& distval, Usecode_value& mval);
+	Usecode_value find_nearby(Usecode_value& objval, Usecode_value& shapeval, Usecode_value& distval, Usecode_value& mval,
+	                          Game_map* search_map = nullptr);
 	Usecode_value find_nearest(Usecode_value& objval, Usecode_value& shapeval, Usecode_value& distval);
 	Usecode_value find_direction(Usecode_value& from, Usecode_value& to);
 	Usecode_value count_objects(Usecode_value& objval, Usecode_value& shapeval, Usecode_value& qualval, Usecode_value& frameval);

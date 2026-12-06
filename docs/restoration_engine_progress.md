@@ -182,3 +182,26 @@ atomic bad-cardinality refusal, native arrival on both maps, replacement/revert,
 all three archive modes, nine no-replacement refusal cases, pending-map save/load
 and subsequent actual arrival/duty execution. Full campaign/Wait/combat/party/story
 combinations and original replacement branches remain integrated/WP6 checks.
+# Explicit-map nearby search prerequisite
+
+Validated partition mods may supply `find_nearby(origin, shape, distance, mask,
+map)` with map0 or1. Existing four-argument calls and non-partition callers retain
+their native behavior. This implements the concrete72B/shared7B2 source-scene
+query requirement; optional nearest/find_object APIs remain unimplemented because
+this unit does not establish their necessity.
+
+The map parameter is separate from all original3/4/5-element origin arrays.
+Native shape/mask/quality/frame filtering and reverse sorting remain unchanged.
+Object origins retain outermost-owner coordinates. Explicit queries load target
+superchunks through ordinary `ensure_chunk_read` and pass the map to the existing
+nearby backend; they do not switch the active map or camera. Invalid map arguments
+return an empty native array with a diagnostic. No coordinate capture or gameplay
+state is fabricated to obtain a result.
+
+The ordinary Release/x64 build and17 focused native checks pass. These cover an
+initially unloaded remote target, sameXYZ targets on both maps, all three native
+origin-array forms, quality/frame exclusion, object origins and omitted-map
+compatibility, plus Avatar/view preservation. Synthetic fixtures are not campaign
+qualification; broader ordinary regressions remain at the integrated checkpoint.
+See `docs/validation/restoration-query-map-execution.json`.
+

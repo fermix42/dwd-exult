@@ -1,0 +1,91 @@
+{
+  "scope": "Synthetic explicit-map nearby-query ABI, not campaign qualification",
+  "run": "query-map-20261206-c",
+  "checks": [
+    {
+      "check": "Remote target begins unloaded",
+      "pass": true
+    },
+    {
+      "check": "XYZ remote Map01",
+      "pass": true
+    },
+    {
+      "check": "XYZ remote Map01 preserves Avatar and native view",
+      "pass": true
+    },
+    {
+      "check": "XYZ remote Map00",
+      "pass": true
+    },
+    {
+      "check": "XYZ remote Map00 preserves Avatar and native view",
+      "pass": true
+    },
+    {
+      "check": "click-result origin Map01",
+      "pass": true
+    },
+    {
+      "check": "click-result origin Map01 preserves Avatar and native view",
+      "pass": true
+    },
+    {
+      "check": "quality/frame origin Map01",
+      "pass": true
+    },
+    {
+      "check": "quality/frame origin Map01 preserves Avatar and native view",
+      "pass": true
+    },
+    {
+      "check": "quality/frame exclusion Map00",
+      "pass": true
+    },
+    {
+      "check": "quality/frame exclusion Map00 preserves Avatar and native view",
+      "pass": true
+    },
+    {
+      "check": "object origin Map01",
+      "pass": true
+    },
+    {
+      "check": "object origin Map01 preserves Avatar and native view",
+      "pass": true
+    },
+    {
+      "check": "object origin Map00",
+      "pass": true
+    },
+    {
+      "check": "object origin Map00 preserves Avatar and native view",
+      "pass": true
+    },
+    {
+      "check": "omitted map retains current map",
+      "pass": true
+    },
+    {
+      "check": "omitted map retains current map preserves Avatar and native view",
+      "pass": true
+    }
+  ],
+  "result": {
+    "assertions": 17,
+    "failures": 0,
+    "result": "PASS",
+    "exit_code": 0,
+    "termination": "normal"
+  },
+  "build": "Ordinary Exult Release/x64/v143; same build-playable/Exult.exe and object tree",
+  "limitations": [
+    "Synthetic API mechanisms, not original quest branch or campaign qualification",
+    "No optional find_nearest or find_object API implemented",
+    "No claim of all ordering/wrapping/lifecycle scenarios tested"
+  ],
+  "failed_fixture_attempts": [
+    "Roof target obscured control; replaced by small key targets",
+    "Idle movement observation did not prove arrival; synthetic setup now places each control explicitly"
+  ]
+}
