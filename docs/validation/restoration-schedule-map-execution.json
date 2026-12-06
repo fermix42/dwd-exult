@@ -1,0 +1,169 @@
+{
+  "engine_commit": "5617d4966c1bcf38487b6e3052980977355d2191",
+  "tracked_source_clean": false,
+  "scope": "Authored synthetic native schedule behavior, not campaign qualification",
+  "checks": [
+    {
+      "name": "all581 original duties retain original NPC associations and validated maps",
+      "pass": true
+    },
+    {
+      "name": "all77 original Map01 duty assignments applied",
+      "pass": true
+    },
+    {
+      "name": "six-argument authored replacement pairs all three maps and duties",
+      "pass": true
+    },
+    {
+      "name": "native run_schedule reaches actual inactive Map01 target",
+      "pass": true
+    },
+    {
+      "name": "runtime target comparison records destination map",
+      "pass": true
+    },
+    {
+      "name": "bad sixth-argument cardinality leaves duties unchanged atomically",
+      "pass": true
+    },
+    {
+      "name": "native save explicitly contains partition-bound runtime duty maps",
+      "pass": true
+    },
+    {
+      "name": "native load preserves live replacement maps and actual actor Map01",
+      "pass": true
+    },
+    {
+      "name": "compression0 native writer retains exact runtime schedule metadata",
+      "pass": true
+    },
+    {
+      "name": "compression0 resume roundtrip retains actual map and duties",
+      "pass": true
+    },
+    {
+      "name": "compression0 native cleanup completes normally",
+      "pass": true
+    },
+    {
+      "name": "compression1 native writer retains exact runtime schedule metadata",
+      "pass": true
+    },
+    {
+      "name": "compression1 resume roundtrip retains actual map and duties",
+      "pass": true
+    },
+    {
+      "name": "compression1 native cleanup completes normally",
+      "pass": true
+    },
+    {
+      "name": "compression2 native writer retains exact runtime schedule metadata",
+      "pass": true
+    },
+    {
+      "name": "compression2 resume roundtrip retains actual map and duties",
+      "pass": true
+    },
+    {
+      "name": "compression2 native cleanup completes normally",
+      "pass": true
+    },
+    {
+      "name": "flex missing runtime state refuses before world replacement",
+      "pass": true
+    },
+    {
+      "name": "flex partition runtime state refuses before world replacement",
+      "pass": true
+    },
+    {
+      "name": "flex duty_count runtime state refuses before world replacement",
+      "pass": true
+    },
+    {
+      "name": "zip missing runtime state refuses before world replacement",
+      "pass": true
+    },
+    {
+      "name": "zip partition runtime state refuses before world replacement",
+      "pass": true
+    },
+    {
+      "name": "zip duty_count runtime state refuses before world replacement",
+      "pass": true
+    },
+    {
+      "name": "zip2 missing runtime state refuses before world replacement",
+      "pass": true
+    },
+    {
+      "name": "zip2 partition runtime state refuses before world replacement",
+      "pass": true
+    },
+    {
+      "name": "zip2 duty_count runtime state refuses before world replacement",
+      "pass": true
+    },
+    {
+      "name": "mapped modify_schedule updates all eight slots atomically",
+      "pass": true
+    },
+    {
+      "name": "sameXYZ differentMap native scheduling actually arrives on Map00",
+      "pass": true
+    },
+    {
+      "name": "visible native route retains explicit pending Map01 target",
+      "pass": true
+    },
+    {
+      "name": "mid-route native save persists pending and old target maps",
+      "pass": true
+    },
+    {
+      "name": "restored native route actually arrives on target map and starts requested duty",
+      "pass": true
+    },
+    {
+      "name": "revert_schedule restores exact original duties and original maps",
+      "pass": true
+    },
+    {
+      "name": "reverted original duty maps persist across native save load",
+      "pass": true
+    },
+    {
+      "name": "missing-state working resume refuses without replacing files/directories",
+      "pass": true
+    },
+    {
+      "name": "wrong-state-partition working resume refuses without replacing files/directories",
+      "pass": true
+    },
+    {
+      "name": "ABI2 missing original schedule table refuses before Actor read",
+      "pass": true
+    }
+  ],
+  "implementation_commit": "9093249e22ecb9b695e2b981cebfcf98dede86dc",
+  "provenance": "Tests executed against the working source that became implementation_commit; no engine source changed between final build, checks and commit. Exact integrated candidate rebuild remains pending.",
+  "checks_passed": 36,
+  "result": "PASS",
+  "normal_cleanup": true,
+  "exit_code": 0,
+  "executable_sha256": "188813587a6751555b00ddea4fbc37f9ef6a9b28a706cf097caf2a9413202cfe",
+  "partition_preflight_regression": {
+    "checks_passed": 47,
+    "result": "PASS",
+    "normal_cleanup": true
+  },
+  "not_tested": [
+    "Original runtime replacement branches and campaign timing",
+    "Full busy/Wait/combat/party/dead/story combinations",
+    "Integrated restoration campaign fidelity"
+  ],
+  "native_route_evidence": "Saved pending Map01 target during visible native route; after load, actual NPC144 arrived Map01 near197,160 and began stand duty10; no forced NPC teleport/quest flags."
+}
