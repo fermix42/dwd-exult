@@ -27,6 +27,7 @@ are generally engine 0/1 values. Unknown observations use JSON null or the expli
 | find_actors | same query bounds | Inspection. Same object schema, restricted to actors. |
 | inspect_object, inspect_actor | ref | Inspection. `object`; actor form refuses non-actor refs. |
 | inspect_tile | x,y,z world tile | Inspection. tile, resolved_tile, blocked for Avatar footprint, obstacle ref (0 if none identified), terrain_shape/frame. |
+| inspect_map_tile | x,y,map; optional load boolean | Native terrain and dungeon/ice/light metadata on the explicit map. Defaults to loaded chunks only. Explicit load reads the native superchunk while Usecode is idle; does not move Avatar or select camera/view map. Not a collision/pathfinding or gameplay-arrival assertion. |
 | path_query | x,y,z world tile | Inspection. found, blocked_destination, obstacle, steps, bounded_search, unknown_region_encountered. |
 | move_to | x,y,z world tile; timeout seconds default 10, maximum 120, minimum .001 | Gameplay. movement and destination. Native pathfinding/walking; completion requires movement_status. |
 | teleport | x,y; z optional (0); map optional (current); activate_eggs optional boolean (false) | Disposable test setup. Uses native party teleportation; reports requested/actual tile and map. Invalidates all object references and movement observations. Requires gameplay ownership with Gumps closed. |

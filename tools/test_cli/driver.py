@@ -127,6 +127,10 @@ class Driver:
    return self.raw(op,int(c.get('radius',12)),int(c.get('limit',50)),int(c.get('offset',0)),int(c.get('shape',-359)))
   if op in ('inspect_object','inspect_actor','interact_object','move_to_object','target_object'):
    return self.raw(op,int(c['ref']),0)
+  if op=='inspect_map_tile':
+   load=c.get('load',False)
+   if not isinstance(load,bool):raise ValueError('load must be boolean')
+   return self.raw(op,int(c['x']),int(c['y']),int(c['map']),int(load))
   if op in ('inspect_tile','path_query','move_to','target_tile'):
    return self.raw(op,int(c['x']),int(c['y']),int(c.get('z',0)),int(float(c.get('timeout',10))*1000))
   if op=='inspect_usecode':return self.raw(op,int(c['function']))

@@ -392,7 +392,7 @@ namespace {
 		} else if (op == "find_objects" || op == "find_actors" || op == "inspect_world") {
 			min = 2;
 			max = 4;
-		} else if (op == "inspect_tile" || op == "path_query" || op == "move_to" || op == "target_tile") {
+		} else if (op == "inspect_map_tile" || op == "inspect_tile" || op == "path_query" || op == "move_to" || op == "target_tile") {
 			min = 3;
 			max = 4;
 		} else if (
@@ -852,7 +852,7 @@ int cli_poll(bool input, void*) {
 			cli_reply(id, true, "\"category\":\"gameplay\",\"status\":\"dispatched\"");
 			ActionQuit(nullptr);
 		} else {
-			auto body = cli_world(id, op, x, y, in, input);
+			auto body = op == "inspect_map_tile" ? cli_map_tile(x, y, in, input) : cli_world(id, op, x, y, in, input);
 			if (!body.empty()) {
 				cli_reply(id, true, body);
 			}

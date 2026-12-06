@@ -1,0 +1,46 @@
+// GPL-2.0-or-later. Explicit-map metadata observations for isolated CLI sessions.
+#include "cli_world.h"
+#include "chunks.h"
+#include "gamemap.h"
+#include "gamewin.h"
+#include "ucmachine.h"
+#include <stdexcept>
+
+std::string cli_map_tile(int x, int y, std::istringstream& in, bool input) {
+        auto* w = Game_window::get_instance();
+        int mapnum = -1, load = 0;
+        in >> mapnum >> load;
+        if (x < 0 || x >= c_num_tiles || y < 0 || y >= c_num_tiles || mapnum < 0 || mapnum > 255
+            || (load != 0 && load != 1)) {
+            throw std::runtime_error("invalid_map_tile_query");
+        }
+        if (load && (input || w->get_usecode()->in_usecode())) {
+            throw std::runtime_error("map_load_requires_idle_usecode");
+        }
+		Game_map* map = nullptr;
+		for (auto* candidate : w->get_maps()) {
+			if (candidate && candidate->get_num() == mapnum) {
+				map = candidate;
+				break;
+			}
+		}
+		if (load) {
+			map = w->get_map(mapnum);
+			map->ensure_chunk_read(x / c_tiles_per_chunk, y / c_tiles_per_chunk);
+		}
+		if (!map || !map->is_chunk_read(x / c_tiles_per_chunk, y / c_tiles_per_chunk)) {
+			throw std::runtime_error("world_region_not_loaded");
+		}
+		auto* chunk = map->get_chunk(x / c_tiles_per_chunk, y / c_tiles_per_chunk);
+		const int tx = x % c_tiles_per_chunk, ty = y % c_tiles_per_chunk;
+		const auto flat = chunk->get_flat(tx, ty);
+		std::ostringstream out;
+		out << "\"category\":\"inspection\",\"map\":" << mapnum << ",\"active_map\":" << w->get_map()->get_num()
+			<< ",\"x\":" << x << ",\"y\":" << y << ",\"terrain_shape\":" << flat.get_shapenum()
+			<< ",\"terrain_frame\":" << flat.get_framenum()
+			<< ",\"dungeon_lift\":" << (chunk->has_dungeon() ? chunk->is_dungeon(tx, ty) : 0)
+			<< ",\"ice_dungeon\":" << chunk->is_ice_dungeon(tx, ty)
+			<< ",\"dungeon_lights\":" << chunk->get_dungeon_lights().size()
+			<< ",\"outside_lights\":" << chunk->get_non_dungeon_lights().size();
+		return out.str();
+	}

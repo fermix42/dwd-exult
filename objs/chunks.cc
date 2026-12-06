@@ -1442,7 +1442,9 @@ void Map_chunk::add_dungeon_levels(TileRect& tiles, unsigned int lift) {
  */
 
 void Map_chunk::setup_dungeon_levels() {
-	Game_map* gmap = gwin->get_map();
+	// IFIX may be read for an inactive map (for example a remote view or query).
+	// Dungeon coverage belongs to the map owning these objects, not the view.
+	Game_map* gmap = get_map();
 
 	Object_iterator next(objects);
 	Game_object*    each;
