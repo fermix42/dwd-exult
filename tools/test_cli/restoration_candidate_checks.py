@@ -15,6 +15,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', required=True)
     parser.add_argument('--gamedat-fixture', required=True)
+    parser.add_argument('--mod', default='sirdev')
+    parser.add_argument('--patch', type=Path)
     args = parser.parse_args()
     driver = Driver(); report = {'scope': __doc__, 'checks': [], 'events': []}
 
@@ -46,7 +48,8 @@ def main():
         return state
 
     try:
-        do('init', game='si', mod='sirdev', run=args.run, gamedat_fixture=args.gamedat_fixture)
+        options = {'patch_path': str(args.patch.resolve())} if args.patch else {}
+        do('init', game='si', mod=args.mod, run=args.run, gamedat_fixture=args.gamedat_fixture, **options)
         state = driver.state()
         check('Resumed natural opening on genuine shoreline', state['map'] == 0 and state['si_first_scene'] == 1 and not state['dont_move'])
         actors = registry()
