@@ -1,0 +1,98 @@
+{
+  "engine_commit": "fc17d5b568fe3ec4f90033e5579150cecf19d3c6",
+  "tracked_source_clean": true,
+  "scope": "Synthetic initial original actor placement; no campaign code or progress",
+  "checks": [
+    {
+      "name": "one native registry contains all356 original IDs",
+      "pass": true
+    },
+    {
+      "name": "all267 active original actors placed on validated maps",
+      "pass": true
+    },
+    {
+      "name": "all89 original unused actors remain unused and unplaced",
+      "pass": true
+    },
+    {
+      "name": "Avatar and original companions begin on Map01",
+      "pass": true
+    },
+    {
+      "name": "native inventories loaded for original actors",
+      "pass": true
+    },
+    {
+      "name": "load preserves saved Avatar Map00 instead of initial Map01",
+      "pass": true
+    },
+    {
+      "name": "save load retains original actor maps unused state and inventory counts",
+      "pass": true
+    },
+    {
+      "name": "invalid initial actor format_version rejects before Actor read",
+      "pass": true
+    },
+    {
+      "name": "invalid initial actor partition_sha256 rejects before Actor read",
+      "pass": true
+    },
+    {
+      "name": "invalid initial actor source_initgame_sha256 rejects before Actor read",
+      "pass": true
+    },
+    {
+      "name": "invalid initial actor npc_record_count rejects before Actor read",
+      "pass": true
+    },
+    {
+      "name": "invalid initial actor missingID rejects before Actor read",
+      "pass": true
+    },
+    {
+      "name": "invalid initial actor extraID rejects before Actor read",
+      "pass": true
+    },
+    {
+      "name": "invalid initial actor invalidMap rejects before Actor read",
+      "pass": true
+    },
+    {
+      "name": "invalid initial actor wrongMapType rejects before Actor read",
+      "pass": true
+    },
+    {
+      "name": "invalid initial actor malformed rejects before Actor read",
+      "pass": true
+    },
+    {
+      "name": "invalid initial actor duplicateID rejects before Actor read",
+      "pass": true
+    },
+    {
+      "name": "invalid initial actor oversized rejects before Actor read",
+      "pass": true
+    },
+    {
+      "name": "invalid initial actor missing rejects before Actor read",
+      "pass": true
+    },
+    {
+      "name": "invalid initial actor changedNPC rejects before Actor read",
+      "pass": true
+    }
+  ],
+  "checks_passed": 20,
+  "result": "PASS",
+  "normal_cleanup": true,
+  "exit_code": 0,
+  "executable_sha256": "16157a161b12dc3a6c60da2f3f76f9db493d7253038a416f5bb737f805d7a723",
+  "not_tested": [
+    "Integrated restoration world",
+    "Original opening/campaign behavior",
+    "Map-aware schedules",
+    "Cross-platform builds"
+  ]
+}
