@@ -1,0 +1,43 @@
+{
+  "tested_engine_commit": "e59404c49",
+  "tracked_source_clean": false,
+  "reason": "Demonstration harness updated to account for accepted built-in overrides; compiled engine sources unchanged during checks.",
+  "scope": "Ordinary BG and SI native demonstration regression; not restoration campaign qualification",
+  "games": {
+    "bg": {
+      "checks_passed": 8,
+      "result": "PASS",
+      "exit_code": 0,
+      "normal_cleanup": true,
+      "executable_sha256": "16157a161b12dc3a6c60da2f3f76f9db493d7253038a416f5bb737f805d7a723",
+      "checks": [
+        "dummy video and zero native engine windows",
+        "native built-ins and selected mod overrides loaded",
+        "ordinary pathfinding changes Avatar position",
+        "real save reload preserves player and clock",
+        "offscreen PNG exists",
+        "engine never owns a native desktop window at checks"
+      ]
+    },
+    "si": {
+      "checks_passed": 10,
+      "result": "PASS",
+      "exit_code": 0,
+      "normal_cleanup": true,
+      "executable_sha256": "16157a161b12dc3a6c60da2f3f76f9db493d7253038a416f5bb737f805d7a723",
+      "checks": [
+        "dummy video and zero native engine windows",
+        "native built-ins and selected mod overrides loaded",
+        "real opening owns player",
+        "opening dialogue text observed on multiple pages",
+        "opening completes through real Usecode dialogue acknowledgements",
+        "dismiss refused at answer menu without changing choices",
+        "real companion dialogue response selected and returned",
+        "real save reload preserves player and clock",
+        "offscreen PNG exists",
+        "engine never owns a native desktop window at checks"
+      ]
+    }
+  },
+  "retained_failures": "Earlier harness assumed no base-game overrides and failed on accepted built-ins before gameplay checks; corrected baseline3 BG/2 SI. Earlier failure logs retained locally."
+}

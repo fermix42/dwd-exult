@@ -16,7 +16,7 @@ def check(label,condition,evidence=None):
  if not condition:raise AssertionError(label)
 def state():return do('state')['state']
 try:
- init=do('init',game=a.game,mod=a.mod,run=a.run);s=state();check('dummy video and zero native engine windows',s['video']=='dummy' and not d.desktop()['engine_windows'],d.desktop());check('mod overrides actually loaded',(s['overrides']>0)==bool(a.mod),s['overrides'])
+ init=do('init',game=a.game,mod=a.mod,run=a.run);s=state();check('dummy video and zero native engine windows',s['video']=='dummy' and not d.desktop()['engine_windows'],d.desktop());check('native built-ins and selected mod overrides loaded',s['overrides']>(3 if a.game=='bg' else 2) if a.mod else s['overrides']==(3 if a.game=='bg' else 2),s['overrides'])
  if a.game=='si':
   check('real opening owns player',s['dont_move']==1 and s['si_first_scene']==0)
   end=time.monotonic()+90;ack=0;choices=0;text_pages=[]
