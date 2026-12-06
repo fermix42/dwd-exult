@@ -17,32 +17,43 @@ from partition_save_checks import archive_files, encode
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', required=True)
-    parser.add_argument('--world-stage', type=Path, required=True)
-    parser.add_argument('--movement-stage', type=Path, required=True)
+    parser.add_argument('--world-stage', type=Path)
+    parser.add_argument('--movement-stage', type=Path)
+    parser.add_argument('--candidate', type=Path)
+    parser.add_argument('--mod', default='')
     args = parser.parse_args()
     fixture = BASE / 'fixtures' / args.run
     patch = fixture / 'patch'
     patch.mkdir(parents=True, exist_ok=False)
-    world = json.loads((args.world_stage / 'initial-world-stage.json').read_text())
-    hashes = world['terrain_ifix']['output_sha256']
+    if args.candidate:
+        world = json.loads((args.candidate / 'candidate-manifest.json').read_text())
+        hashes = world['output_sha256']
+        source_root = args.candidate / 'patch'
+    else:
+        if not args.world_stage or not args.movement_stage:
+            parser.error('Supply --candidate or both component stages')
+        world = json.loads((args.world_stage / 'initial-world-stage.json').read_text())
+        hashes = world['terrain_ifix']['output_sha256']
+        source_root = args.world_stage
     for name, digest in hashes.items():
-        source = args.world_stage / name
+        source = source_root / name
         if hashlib.sha256(source.read_bytes()).hexdigest() != digest:
             raise ValueError('World-stage digest mismatch: ' + name)
         destination = patch / name
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, destination)
-    usecode = (args.movement_stage / 'usecode-patch').read_bytes()
-    (patch / 'usecode').write_bytes(usecode)
-    marker = json.loads((patch / 'sirpart.dat').read_text())
-    marker['usecode_abi'] = 2
-    marker['generator_rules_sha256'] = hashlib.sha256(
-        (marker['generator_rules_sha256'] + hashlib.sha256(usecode).hexdigest()).encode()).hexdigest()
-    canonical = (json.dumps(marker, sort_keys=True, separators=(',', ':')) + '\n').encode()
-    (patch / 'sirpart.dat').write_bytes(canonical)
-    files = archive_files((patch / 'initgame.dat').read_bytes())
-    files['sirpart.dat'] = canonical
-    (patch / 'initgame.dat').write_bytes(encode(files, 'flex'))
+    if not args.candidate:
+        usecode = (args.movement_stage / 'usecode-patch').read_bytes()
+        (patch / 'usecode').write_bytes(usecode)
+        marker = json.loads((patch / 'sirpart.dat').read_text())
+        marker['usecode_abi'] = 2
+        marker['generator_rules_sha256'] = hashlib.sha256(
+            (marker['generator_rules_sha256'] + hashlib.sha256(usecode).hexdigest()).encode()).hexdigest()
+        canonical = (json.dumps(marker, sort_keys=True, separators=(',', ':')) + '\n').encode()
+        (patch / 'sirpart.dat').write_bytes(canonical)
+        files = archive_files((patch / 'initgame.dat').read_bytes())
+        files['sirpart.dat'] = canonical
+        (patch / 'initgame.dat').write_bytes(encode(files, 'flex'))
     (fixture / '.incomplete').write_text('Opening integration fixture; not an installed candidate.\n')
     driver = Driver()
     report = {'scope': 'Natural converted opening; not full campaign qualification', 'events': [], 'checks': []}
@@ -59,7 +70,8 @@ def main():
         print(json.dumps(report['checks'][-1]), flush=True)
 
     try:
-        do('init', game='si', run=args.run, patch_path=str(patch.resolve()))
+        init_options = {'mod': args.mod} if args.mod else {'patch_path': str(patch.resolve())}
+        do('init', game='si', run=args.run, **init_options)
         initial = do('state')['state']
         check('Original initial staging begins on Map01', initial['map'] == 1 and initial['si_first_scene'] == 0 and initial['dont_move'] == 1)
         seen = set()

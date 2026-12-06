@@ -469,3 +469,11 @@ not change the view or the Avatar and does not certify scene/campaign fidelity.
 `old_schedule_map` and `duties` (time, type, XYZ and destination map). Map-1 means
 native current-owner semantics or no pending target; it is not a guessed map.
 These observations do not invoke a schedule or advance game time.
+
+The frontend accepts configured conventional mod titles containing ASCII letters,
+digits, hyphen or underscore (maximum64 characters). It verifies the selected
+`<mods>/<title>.cfg`; native Exult loads the mod through its normal `--mod` path.
+The existing Keyring/BG and SI Fixes/SI pairing checks remain. A `gamedat_fixture`
+must belong to a marked disposable run; for a selected mod it is copied into that
+fresh run's native `saves/mods/<title>/gamedat` rather than the base-game directory.
+No player configuration or save path is used.

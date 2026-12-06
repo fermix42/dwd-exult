@@ -18,7 +18,7 @@ class Driver:
  def init(self,c):
   if self.p: raise ValueError('already initialized; use a fresh session')
   game=c.get('game','bg'); mod=c.get('mod','')
-  if game not in ('bg','si') or mod not in ('','Keyring','sifixes'): raise ValueError('unsupported game/mod')
+  if game not in ('bg','si') or len(mod)>64 or any(not (x.isascii() and (x.isalnum() or x in '-_')) for x in mod): raise ValueError('unsupported game/mod')
   if (mod=='Keyring' and game!='bg') or (mod=='sifixes' and game!='si'): raise ValueError('mod/base mismatch')
   name=c.get('run',time.strftime('%Y%m%d-%H%M%S'))
   if not name or any(x not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_' for x in name): raise ValueError('invalid run name')
@@ -55,9 +55,11 @@ class Driver:
    if not source.is_file() or source.suffix.lower()!='.sav':raise ValueError('checkpoint must be a regular Exult save archive')
   if c.get('gamedat_fixture'):
    resume=pathlib.Path(c['gamedat_fixture']).resolve()
-   if not resume.is_dir() or resume.name!='gamedat' or not resume.is_relative_to(BASE/'runs') or not (resume.parent/'.exult-test-run').is_file():raise ValueError('gamedat_fixture must belong to a marked disposable run')
+   source_run=next((p for p in resume.parents if p.parent==BASE/'runs'),None)
+   if not resume.is_dir() or resume.name!='gamedat' or source_run is None or not (source_run/'.exult-test-run').is_file():raise ValueError('gamedat_fixture must belong to a marked disposable run')
    if any(p.is_symlink() for p in resume.rglob('*')):raise ValueError('gamedat_fixture must not contain symbolic links')
-   shutil.copytree(resume,self.run/'gamedat')
+   fixture_target=self.run/'saves'/'mods'/mod/'gamedat' if mod else self.run/'gamedat'
+   shutil.copytree(resume,fixture_target)
   env=child_environment()
   self.stdout=(self.run/'engine.log').open('w',encoding='utf8');self.stderr=(self.run/'stderr.log').open('w',encoding='utf8')
   args=[str(EXE),'--test-cli','--test-run-dir',str(self.run),'-p','--'+game,'--nomenu','-c',str(self.run/'exult.cfg')]

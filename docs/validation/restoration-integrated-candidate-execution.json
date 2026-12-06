@@ -1,0 +1,246 @@
+{
+  "opening": {
+    "run": "restoration-installed-opening-20261206-b",
+    "checks": [
+      {
+        "check": "Original initial staging begins on Map01",
+        "pass": true
+      },
+      {
+        "check": "Original dialogue progressed through native acknowledgements",
+        "pass": true
+      },
+      {
+        "check": "Original opening reaches controlled genuine Map00 shoreline",
+        "pass": true
+      },
+      {
+        "check": "Opening arrival survives native save/load",
+        "pass": true
+      }
+    ],
+    "result": {
+      "assertions": 4,
+      "failures": 0,
+      "result": "PASS",
+      "exit_code": 0,
+      "termination": "normal"
+    }
+  },
+  "travel": {
+    "run": "restoration-integrated-travel-20261206-b",
+    "checks": [
+      {
+        "check": "Resumed natural opening on genuine shoreline",
+        "pass": true
+      },
+      {
+        "check": "Exactly356 unique canonical NPC identities in integrated world",
+        "pass": true
+      },
+      {
+        "check": "T145 Map00 to Map01 actual native arrival",
+        "pass": true
+      },
+      {
+        "check": "Integrated Map01 save/load preserves actual arrival",
+        "pass": true
+      },
+      {
+        "check": "T107 Map01 to Map00 actual native arrival",
+        "pass": true
+      },
+      {
+        "check": "Integrated Map00 save/load preserves return arrival",
+        "pass": true
+      },
+      {
+        "check": "Loading both maps and saves retains356 unique global actors",
+        "pass": true
+      },
+      {
+        "check": "T067 native Map01 snowy allocation return actual native arrival",
+        "pass": true
+      }
+    ],
+    "result": {
+      "assertions": 8,
+      "failures": 0,
+      "result": "PASS",
+      "exit_code": 0,
+      "termination": "normal"
+    }
+  },
+  "environment": {
+    "run": "restoration-environment-20261206-b",
+    "checks": [
+      {
+        "check": "Genuine opening shore retains original native terrain",
+        "pass": true
+      },
+      {
+        "check": "Complete snowy allocation vacated Map00 uses approved ocean",
+        "pass": true
+      },
+      {
+        "check": "Original T067 egg remains only on Map01",
+        "pass": true
+      },
+      {
+        "check": "Actual Silver Seed lever fixup uses Map01 and original native lift2",
+        "pass": true
+      },
+      {
+        "check": "Silver Seed lever has no Map00 duplicate",
+        "pass": true
+      },
+      {
+        "check": "Inactive native metadata and fixup observations preserve Avatar/view",
+        "pass": true
+      },
+      {
+        "check": "Converted native ocean blocks Avatar walking footprint",
+        "pass": true
+      },
+      {
+        "check": "Original Silver Seed lift remains locked without its original prerequisite",
+        "pass": true
+      }
+    ],
+    "result": {
+      "assertions": 8,
+      "failures": 0,
+      "result": "PASS",
+      "exit_code": 0,
+      "termination": "normal"
+    }
+  },
+  "save_guard": {
+    "run": "restoration-installed-guard-20261206-a",
+    "checks": [
+      {
+        "check": "Installed candidate rejects real unpartitioned ordinary SI save",
+        "pass": true
+      },
+      {
+        "check": "Refusal preserves all gamedat files and directories and source save bytes",
+        "pass": true
+      },
+      {
+        "check": "Refusal preserves actual Avatar map position and control",
+        "pass": true
+      }
+    ],
+    "result": {
+      "assertions": 3,
+      "failures": 0,
+      "result": "PASS",
+      "exit_code": 0,
+      "termination": "normal"
+    }
+  },
+  "ordinary_regression": {
+    "bg": {
+      "assertions": 8,
+      "failures": 0,
+      "result": "PASS",
+      "exit_code": 0,
+      "termination": "normal"
+    },
+    "si": {
+      "assertions": 10,
+      "failures": 0,
+      "result": "PASS",
+      "exit_code": 0,
+      "termination": "normal"
+    }
+  },
+  "bounded_access_observations": {
+    "scope": "Bounded synthetic scene escape probes, not global campaign certification",
+    "observations": [
+      {
+        "tile": {
+          "id": 2,
+          "ok": true,
+          "category": "inspection",
+          "tile": {
+            "x": 671,
+            "y": 873,
+            "z": 0
+          },
+          "resolved_tile": {
+            "x": 671,
+            "y": 873,
+            "z": 0
+          },
+          "blocked": 1,
+          "obstacle": 0,
+          "terrain_shape": 48,
+          "terrain_frame": 5
+        },
+        "path": {
+          "id": 3,
+          "ok": true,
+          "category": "inspection",
+          "found": 0,
+          "blocked_destination": 1,
+          "obstacle": 0,
+          "steps": 0,
+          "bounded_search": true,
+          "unknown_region_encountered": 0
+        }
+      },
+      {
+        "tile": {
+          "id": 4,
+          "ok": true,
+          "category": "inspection",
+          "tile": {
+            "x": 647,
+            "y": 850,
+            "z": 0
+          },
+          "resolved_tile": {
+            "x": 647,
+            "y": 850,
+            "z": 0
+          },
+          "blocked": 1,
+          "obstacle": 0,
+          "terrain_shape": 48,
+          "terrain_frame": 5
+        },
+        "path": {
+          "id": 5,
+          "ok": true,
+          "category": "inspection",
+          "found": 0,
+          "blocked_destination": 1,
+          "obstacle": 0,
+          "steps": 0,
+          "bounded_search": true,
+          "unknown_region_encountered": 0
+        }
+      }
+    ],
+    "assertions": false,
+    "limits": "Two blocked void endpoints, not a global absence-of-access proof."
+  },
+  "scope": "Integrated installed native candidate checkpoint; synthetic portal/environment setup is distinct from natural opening and original campaign qualification.",
+  "engine_implementation": "29ad51b89d8dacfb0fcc375d7128fe645752912e",
+  "candidate_manifest_sha256": "f32456a8e36ed7b51db6f92248840f1ca2f558ce9561073648bf0dc596f3e4c5",
+  "integrated_assertions": 23,
+  "ordinary_assertions": 18,
+  "corrected_harness_and_packaging_findings": [
+    "Native mod descriptor required_version was missing; corrected before installed launch PASS.",
+    "Reverse T107 entrance retains its original lift1; querying lift0 is blocked.",
+    "Legacy native terrain reader masks frame to five bits; harness now matches native decoding."
+  ],
+  "not_tested": [
+    "Full campaign and all quest branches",
+    "Silver Seed unlock/lift ride and complete expansion progression",
+    "Global unintended-access absence",
+    "Detailed coast art refinement and sailing implementation",
+    "Human gameplay/listening acceptance and release readiness"
+  ]
+}
