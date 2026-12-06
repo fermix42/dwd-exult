@@ -1,0 +1,58 @@
+{
+  "scope": "Exact clean-source ordinary build and isolated installed artifact checkpoint",
+  "engine_build_commit": "0d00ad3973165b49983bad3a0464445b4e07d4ab",
+  "restoration_conversion_commit": "6461ad868aa0f821e4a39a948bbcbf7c8f35bae4",
+  "engine_sha256": "aa77323bd578a19e599699e78a235e371f8cebaa84121fc217f88977a030b4a3",
+  "candidate_manifest_sha256": "f32456a8e36ed7b51db6f92248840f1ca2f558ce9561073648bf0dc596f3e4c5",
+  "build": "Single ordinary Release/x64/v143 workflow, same object/output tree; successful process exit0",
+  "tracked_engine_tree_clean_at_build": true,
+  "native_run": "restoration-clean-build-travel-20261206-a",
+  "checks": [
+    {
+      "check": "Resumed natural opening on genuine shoreline",
+      "pass": true
+    },
+    {
+      "check": "Exactly356 unique canonical NPC identities in integrated world",
+      "pass": true
+    },
+    {
+      "check": "T145 Map00 to Map01 actual native arrival",
+      "pass": true
+    },
+    {
+      "check": "Integrated Map01 save/load preserves actual arrival",
+      "pass": true
+    },
+    {
+      "check": "T107 Map01 to Map00 actual native arrival",
+      "pass": true
+    },
+    {
+      "check": "Integrated Map00 save/load preserves return arrival",
+      "pass": true
+    },
+    {
+      "check": "Loading both maps and saves retains356 unique global actors",
+      "pass": true
+    },
+    {
+      "check": "T067 native Map01 snowy allocation return actual native arrival",
+      "pass": true
+    }
+  ],
+  "result": {
+    "assertions": 8,
+    "failures": 0,
+    "result": "PASS",
+    "exit_code": 0,
+    "termination": "normal"
+  },
+  "retained_evidence": "Earlier integrated23 assertions and ordinary BG8/SI10 plus focused subsystem receipts remain valid: C++/headers/build project sources identical to29ad51b89. Final binary has a new hash after the clean-source link; eight native arrival/identity/save checks were run on that exact artifact.",
+  "private_installation": "test-output/restoration-installed-candidate-c",
+  "not_accepted": [
+    "Full campaign fidelity",
+    "Release readiness",
+    "Owner gameplay/listening acceptance"
+  ]
+}

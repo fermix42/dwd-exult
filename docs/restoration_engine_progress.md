@@ -4,6 +4,18 @@ M1 and WP4/WP5 execution are owner-authorized. Preserve ordinary game/mod behavi
 one Release/x64 executable/build and isolated runtime configurations. No campaign,
 release, WP7 detailed coastline or WP8 sailing acceptance is implied.
 
+The integrated WP4/WP5 candidate is now installed in the private isolated
+`test-output/restoration-installed-candidate-c` application root. Exact clean build
+source `0d00ad3973165b49983bad3a0464445b4e07d4ab` and restoration conversion source
+`6461ad868aa0f821e4a39a948bbcbf7c8f35bae4` are recorded in
+`docs/validation/restoration-clean-build-execution.json`. The restoration
+repository's `docs/INTEGRATED_CANDIDATE_HANDOFF.md` contains launch/conversion
+instructions,59 structural checks,23 integrated native assertions,18 ordinary
+regression assertions, local native visuals and remaining qualification limits.
+The exact final executable adds eight native arrival/identity/save checks; earlier
+evidence is retained for unchanged engine source. Stop for owner review before
+full WP6 campaigns, WP7/WP8 or release.
+
 ## DWD issue5: owning-map IFIX dungeon metadata
 
 `Map_chunk::setup_dungeon_levels` now directs receiver writes to the chunk's owning
