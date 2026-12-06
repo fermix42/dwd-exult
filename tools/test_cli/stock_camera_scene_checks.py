@@ -3,6 +3,8 @@ import argparse
 import json
 from pathlib import Path
 import time
+import hashlib
+import shutil
 from driver import BASE, Driver
 
 
@@ -11,6 +13,11 @@ def main():
     for key in ('run', 'patch', 'gamedat', 'original-gamedat'):
         p.add_argument('--'+key, type=Path if key!='run' else str, required=True)
     p.add_argument('--native-viewer', action='store_true')
+    p.add_argument('--observe-seconds', type=float, default=0)
+    p.add_argument('--require-return', action='store_true')
+    p.add_argument('--audit-flags', action='store_true')
+    p.add_argument('--repeat-after-load', action='store_true')
+    p.add_argument('--menu-interruption', action='store_true')
     a = p.parse_args()
     report = {'scope':__doc__, 'checks':[], 'observations':{}}
     failures = 0
@@ -24,7 +31,15 @@ def main():
             objects = d.execute({'cmd':'find_objects','shape':519,'radius':8,'limit':30})['objects']
             ball = next(o for o in objects if o['tile']['x']==851 and o['tile']['y']==2691)
             before = d.state()
+            party_before=d.execute({'cmd':'inspect_npc_registry','offset':0,'limit':4})['actors']
             report['observations'][variant] = {'setup':setup,'ball':ball,'before':before}
+            def flags():
+                first=d.execute({'cmd':'inspect_global_flags','offset':0,'limit':256})
+                values=first['values']
+                for offset in range(256,first['total'],256):
+                    values+=d.execute({'cmd':'inspect_global_flags','offset':offset,'limit':256})['values']
+                return values
+            flag_before=flags() if a.audit_flags else None
             d.execute({'cmd':'interact_object','ref':ball['ref']})
             deadline = time.monotonic()+25
             trace = []
@@ -46,6 +61,110 @@ def main():
                      'avatar_map':state['map'],'camera_map':view['camera_map'],'view_map':view['view_map']}
             report['checks'].append(check)
             print(json.dumps(check),flush=True)
+            if a.observe_seconds:
+                start = time.monotonic()
+                observation = []
+                images = []
+                next_capture = 0
+                click_checked = False
+                menu_checked = False
+                while time.monotonic()-start < min(a.observe_seconds,60):
+                    elapsed = time.monotonic()-start
+                    state, current = d.state(), d.execute({'cmd':'view_state'})
+                    observation.append({'elapsed':round(elapsed,3),'view':current,
+                        'state':{k:state[k] for k in ('map','x','y','z','input_owner','dont_move',
+                                'in_usecode','scripts','game_time_tick','queue_pause_depth')}})
+                    if elapsed >= next_capture:
+                        capture = d.execute({'cmd':'screenshot'})
+                        file = d.run/capture['file']
+                        saved = d.run/f'vision-{len(images):03d}.png'
+                        shutil.copyfile(file,saved)
+                        images.append({'elapsed':round(elapsed,3),'file':saved.name,
+                                       'sha256':hashlib.sha256(saved.read_bytes()).hexdigest(),'view':current})
+                        next_capture = elapsed+2
+                    if a.require_return and elapsed>=5 and not click_checked:
+                        d.execute({'cmd':'key','key':'right'})
+                        click_checked=True
+                    if a.menu_interruption and elapsed>=10 and not menu_checked:
+                        d.execute({'cmd':'key','key':'escape'})
+                        deadline_menu=time.monotonic()+4
+                        while time.monotonic()<deadline_menu:
+                            menu=d.state()
+                            if menu['gumps'] or menu['input_owner']!='gameplay':break
+                            time.sleep(.05)
+                        else:raise TimeoutError('Native Escape did not open menu')
+                        time.sleep(1)
+                        menu_after=d.state()
+                        report['observations'][variant]['menu_interruption']={
+                            'owner':menu['input_owner'],'gumps':[g['type'] for g in menu['gumps']],
+                            'clock_advance':menu_after['game_time_tick']-menu['game_time_tick']}
+                        d.execute({'cmd':'key','key':'escape'})
+                        deadline_menu=time.monotonic()+4
+                        while time.monotonic()<deadline_menu:
+                            resumed=d.state()
+                            if resumed['input_owner']=='gameplay' and not resumed['gumps']:break
+                            time.sleep(.05)
+                        else:raise TimeoutError('Native Escape did not resume view')
+                        resumed_view=d.execute({'cmd':'view_state'})
+                        passed=resumed_view['camera_npc']!=0 and resumed_view['view_map']==resumed_view['camera_map']
+                        d.assertions+=1;d.failures+=not passed
+                        check={'check':variant+' native menu interruption resumes live scene','pass':passed}
+                        report['checks'].append(check);print(json.dumps(check),flush=True)
+                        menu_checked=True
+                    if current['camera_npc']==0 and not state['dont_move']:
+                        break
+                    time.sleep(.1)
+                report['observations'][variant]['experience'] = observation
+                report['observations'][variant]['images'] = images
+                if a.require_return:
+                    passed=current['camera_npc']==0 and current['view_map']==state['map'] and not state['dont_move']
+                    d.assertions+=1;d.failures+=not passed
+                    check={'check':variant+' native timed scene returns view and control','pass':passed,
+                           'elapsed':round(time.monotonic()-start,3)}
+                    report['checks'].append(check);print(json.dumps(check),flush=True)
+                    first_state=trace[-1]['state']
+                    passed=all(all(s['state'][k]==first_state[k] for k in ('map','x','y','z')) for s in observation)
+                    d.assertions+=1;d.failures+=not passed
+                    check={'check':variant+' Avatar position/map stays fixed throughout visible scene','pass':passed}
+                    report['checks'].append(check);print(json.dumps(check),flush=True)
+                print(json.dumps({'variant':variant,'observed_seconds':round(time.monotonic()-start,2),
+                                  'captures':len(images),'camera_npc':current['camera_npc'],
+                                  'input_owner':state['input_owner']}),flush=True)
+            if a.audit_flags:
+                after=flags()
+                report['observations'][variant]['flag_changes']=[{'flag':i,'before':x,'after':y}
+                    for i,(x,y) in enumerate(zip(flag_before,after)) if x!=y]
+            if a.require_return:
+                end_state=d.state()
+                party_after=d.execute({'cmd':'inspect_npc_registry','offset':0,'limit':4})['actors']
+                report['observations'][variant]['after_state']=end_state
+                passed=before['flags']==end_state['flags'] and all(
+                    all(x[k]==y[k] for k in ('npc','map','in_party','invisible','position_invalid'))
+                    for x,y in zip(party_before,party_after))
+                d.assertions+=1;d.failures+=not passed
+                check={'check':variant+' Avatar flags and companion membership/maps preserved','pass':passed}
+                report['checks'].append(check);print(json.dumps(check),flush=True)
+            if a.repeat_after_load and variant=='candidate':
+                d.execute({'cmd':'save','slot':7});d.execute({'cmd':'load','slot':7})
+                objects=d.execute({'cmd':'find_objects','shape':519,'radius':8,'limit':30})['objects']
+                ball=next(o for o in objects if o['tile']['x']==851 and o['tile']['y']==2691)
+                d.execute({'cmd':'interact_object','ref':ball['ref']})
+                deadline=time.monotonic()+60;seen=False;start_repeat=time.monotonic()
+                while time.monotonic()<deadline:
+                    repeated=d.state();repeat_view=d.execute({'cmd':'view_state'})
+                    if repeat_view['camera_npc']!=0:
+                        seen=True
+                        if repeat_view['view_map']!=repeat_view['camera_map'] or repeated['map']!=0:
+                            raise AssertionError('Repeated native view lost target/Avatar map')
+                    elif seen and not repeated['dont_move']:
+                        break
+                    time.sleep(.1)
+                else:raise TimeoutError('Repeated native scene failed to return')
+                passed=seen and repeat_view['view_map']==repeated['map']==0
+                d.assertions+=1;d.failures+=not passed
+                check={'check':'Native camera repeat after save/load returns normally','pass':passed,
+                       'elapsed':round(time.monotonic()-start_repeat,3)}
+                report['checks'].append(check);print(json.dumps(check),flush=True)
             if a.native_viewer and variant=='candidate':
                 report['viewer_capture'] = d.execute({'cmd':'screenshot'})
                 d.execute({'cmd':'key','key':'escape'})
@@ -70,6 +189,15 @@ def main():
             failures += d.failures
             report[variant+'_result'] = result
     fixture = BASE/'fixtures'/a.run
+    if a.audit_flags and all(v in report['observations'] and 'flag_changes' in report['observations'][v]
+                             for v in ('original','candidate')):
+        passed=report['observations']['original']['flag_changes']==report['observations']['candidate']['flag_changes']
+        report['checks'].append({'check':'Original quest flag changes match native candidate','pass':passed})
+        failures+=not passed
+    if a.menu_interruption and all('menu_interruption' in report['observations'].get(v,{}) for v in ('original','candidate')):
+        passed=report['observations']['original']['menu_interruption']==report['observations']['candidate']['menu_interruption']
+        report['checks'].append({'check':'Original menu ownership and pause behavior match candidate','pass':passed})
+        failures+=not passed
     fixture.mkdir(parents=True,exist_ok=False)
     (fixture/'result.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({'failures':failures,'errors':report.get('errors')}))

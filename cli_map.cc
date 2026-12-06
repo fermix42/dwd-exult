@@ -10,6 +10,19 @@
 #include "ucmachine.h"
 #include <stdexcept>
 
+std::string cli_global_flags(int offset, int limit) {
+    auto* uc=Game_window::get_instance()->get_usecode();
+    const int total=static_cast<int>(uc->get_num_global_flags());
+    if(offset<0 || offset>total || limit<1 || limit>256) throw std::runtime_error("invalid_flag_bounds");
+    std::ostringstream out;
+    out << "\"category\":\"inspection\",\"total\":" << total << ",\"offset\":" << offset << ",\"values\":[";
+    for(int i=offset;i<std::min(offset+limit,total);++i) {
+        if(i!=offset)out << ',';
+        out << uc->get_global_flag_bool(i);
+    }
+    out << ']';return out.str();
+}
+
 std::string cli_view_state() {
 	auto* w=Game_window::get_instance(); auto* camera=w->get_camera_actor(); auto* avatar=w->get_main_actor();
 	std::ostringstream out;

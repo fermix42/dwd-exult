@@ -449,6 +449,11 @@ default1) and `gamedat_fixture` (an existing marked disposable run's `gamedat`
 directory under the same output root). The frontend copies it into the fresh run
 before native startup; it never resumes in place. See test_cli.md for isolation.
 
+`inspect_global_flags` accepts `offset` (default0) and `limit` (default256,1..256).
+It returns `total`, `offset` and a `values` array of native global flag booleans.
+This is read-only observation, available during owned scenes as well as gameplay;
+there is no paired flag-writing command. Full flag fixtures stay local/private.
+
 `inspect_npc_registry` accepts `offset` (default0) and `limit` (default50,1..200).
 It observes the global registry, including inactive-map and unused actors, and
 returns `total`, `offset`, and `actors` with NPC ID, map/XYZ, unused/dead state,
