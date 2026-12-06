@@ -72,7 +72,7 @@ int Game_object::find_nearby(
 		int         qual,         // Quality, or c_any_qual for any.
 		int         framenum,     // Frame #, or c_any_framenum for any.
 		const Cast& obj_cast,     // Cast functor.
-		bool        exclude_okay_to_take) {
+		bool        exclude_okay_to_take, Game_map* search_map) {
 	auto mask_ = static_cast<FindMask>(find_mask);
 	// Check an object in find_nearby() against the mask.
 	auto Check_mask = [](Game_object* obj, FindMask mask) {
@@ -112,7 +112,7 @@ int Game_object::find_nearby(
 	}
 	int            vecsize = vec.size();
 	Game_window*   gwin    = Game_window::get_instance();
-	Game_map*      gmap    = gwin->get_map();
+	Game_map*      gmap    = search_map ? search_map : gwin->get_map();
 	const TileRect bounds(
 			(pos.tx - delta + c_num_tiles) % c_num_tiles, (pos.ty - delta + c_num_tiles) % c_num_tiles, 1 + 2 * delta,
 			1 + 2 * delta);

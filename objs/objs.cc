@@ -676,8 +676,8 @@ int Game_object::find_nearby_actors(Actor_vector& vec, const Tile_coord& pos, in
 
 int Game_object::find_nearby(
 		Game_object_vector& vec, const Tile_coord& pos, int shapenum, int delta, int mask, int qual, int frnum,
-		bool exclude_okay_to_take) {
-	return Game_object::find_nearby(vec, pos, shapenum, delta, mask, qual, frnum, Game_object_cast_functor(), exclude_okay_to_take);
+		bool exclude_okay_to_take, Game_map* search_map) {
+	return Game_object::find_nearby(vec, pos, shapenum, delta, mask, qual, frnum, Game_object_cast_functor(), exclude_okay_to_take, search_map);
 }
 
 int Game_object::find_nearby_eggs(Egg_vector& vec, int shapenum, int delta, int qual, int frnum) const {

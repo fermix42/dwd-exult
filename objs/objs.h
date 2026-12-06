@@ -255,14 +255,14 @@ public:
 	template <typename VecType, typename Cast>
 	static int find_nearby(
 			VecType& vec, const Tile_coord& pos, int shapenum, int delta, int mask, int qual, int framenum, const Cast& obj_cast,
-			bool exclude_okay_to_take = false);
+			bool exclude_okay_to_take = false, Game_map* search_map = nullptr);
 
 	static int find_nearby_actors(Actor_vector& vec, const Tile_coord& pos, int shapenum, int delta, int mask = 8);
 	static int find_nearby_eggs(
 			Egg_vector& vec, const Tile_coord& pos, int shapenum, int delta, int qual = c_any_qual, int frnum = c_any_framenum);
 	static int find_nearby(
 			Game_object_vector& vec, const Tile_coord& pos, int shapenum, int delta, int mask, int qual = c_any_qual,
-			int frnum = c_any_framenum, bool exclude_okay_to_take = false);
+			int frnum = c_any_framenum, bool exclude_okay_to_take = false, Game_map* search_map = nullptr);
 	static void obj_vec_to_weak(std::vector<Game_object_weak>& dest, Game_object_vector& src);
 	int         find_nearby_actors(Actor_vector& vec, int shapenum, int delta, int mask = 8) const;
 	int         find_nearby_eggs(Egg_vector& vec, int shapenum, int delta, int qual = c_any_qual, int frnum = c_any_framenum) const;

@@ -455,3 +455,7 @@ returns `total`, `offset`, and `actors` with NPC ID, map/XYZ, unused/dead state,
 native schedule type, shape and recursive inventory count. It does not load chunks,
 select a camera, move actors or certify reachability. An unused unplaced actor can
 report map-1; it is not a missing canonical NPC.
+
+`inspect_map_tile` includes `anchored_objects`, the loaded native chunk objects
+whose anchor has exactly the requested XY, with shape, frame, quality and lift.
+This is not footprint intersection, a search-radius result or hidden-region census.

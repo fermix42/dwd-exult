@@ -4,6 +4,7 @@
 #include "chunks.h"
 #include "gamemap.h"
 #include "gamewin.h"
+#include "objiter.h"
 #include "ucmachine.h"
 #include <stdexcept>
 
@@ -59,6 +60,16 @@ std::string cli_map_tile(int x, int y, std::istringstream& in, bool input) {
 			<< ",\"dungeon_lift\":" << (chunk->has_dungeon() ? chunk->is_dungeon(tx, ty) : 0)
 			<< ",\"ice_dungeon\":" << chunk->is_ice_dungeon(tx, ty)
 			<< ",\"dungeon_lights\":" << chunk->get_dungeon_lights().size()
-			<< ",\"outside_lights\":" << chunk->get_non_dungeon_lights().size();
+			<< ",\"outside_lights\":" << chunk->get_non_dungeon_lights().size()
+			<< ",\"anchored_objects\":[";
+		Object_iterator objects(chunk->get_objects()); bool comma=false;
+		while (auto* object=objects.get_next()) {
+			const auto pos=object->get_tile();
+			if (pos.tx!=x || pos.ty!=y) continue;
+			if (comma) out << ','; comma=true;
+			out << "{\"shape\":" << object->get_shapenum() << ",\"frame\":" << object->get_framenum()
+				<< ",\"quality\":" << object->get_quality() << ",\"z\":" << pos.tz << '}';
+		}
+		out << ']';
 		return out.str();
 	}

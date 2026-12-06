@@ -37,7 +37,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 Game_object* Map_patch::find() {
 	Game_object_vector vec;    // Pass mask=0xb0 to get any object.
-	Game_object::find_nearby(vec, spec.loc, spec.shapenum, 0, 0xb0, spec.quality, spec.framenum);
+	Game_object::find_nearby(vec, spec.loc, spec.shapenum, 0, 0xb0, spec.quality, spec.framenum, false, owner);
 	return vec.empty() ? nullptr : vec.front();
 }
 
@@ -72,6 +72,7 @@ bool Map_patch_modify::apply() {
 		return false;
 	}
 	Game_object_shared keep;
+	const int owner_map = obj->get_map_num();
 	obj->remove_this(&keep);    // Remove but don't delete.
 	if (mod.shapenum != c_any_shapenum) {
 		obj->set_shape(mod.shapenum);
@@ -83,7 +84,7 @@ bool Map_patch_modify::apply() {
 		obj->set_quality(mod.quality);
 	}
 	obj->set_invalid();    // To add it back correctly.
-	obj->move(mod.loc);
+	obj->move(mod.loc, owner_map);
 	return true;
 }
 
@@ -104,11 +105,12 @@ void Map_patch_collection::add(std::unique_ptr<Map_patch> p) {
  *  Apply all patches for a superchunk.
  */
 
-void Map_patch_collection::apply(int schunk) {
+void Map_patch_collection::apply(int schunk, Game_map* owner) {
 	auto it1 = patches.find(schunk);
 	if (it1 != patches.end()) {    // Found list for superchunk?
 		Map_patch_list& lst = it1->second;
 		for (auto& it2 : lst) {
+			it2->owner = owner;
 			it2->apply();    // Apply each one in list.
 		}
 	}

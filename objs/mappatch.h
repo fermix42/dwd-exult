@@ -32,6 +32,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include <memory>
 
 class Game_object;
+class Game_map;
 
 /*
  *  Specify an object by location, shape, etc.
@@ -52,6 +53,7 @@ public:
  */
 class Map_patch {
 	Object_spec spec;    // Specifies object to modify.
+	Game_map* owner = nullptr;
 public:
 	friend class Map_patch_collection;
 
@@ -96,7 +98,7 @@ class Map_patch_collection {
 
 public:
 	void add(std::unique_ptr<Map_patch> p);    // Add a patch.
-	void apply(int schunk);                    // Apply for given superchunk.
+	void apply(int schunk, Game_map* owner);    // Apply on the loading owner map.
 };
 
 #endif

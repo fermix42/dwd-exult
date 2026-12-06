@@ -98,3 +98,25 @@ no new library, network service or executable is required.
 Original schedule maps, runtime schedule persistence, BG/ordinary SI regression
 and integrated restoration candidate validation remain separate work. No campaign
 or release acceptance follows from these placement checks.
+
+## DWD issue5: native map fixups
+
+Native map-patch application now passes its loading owner to the existing nearby
+search. Optional explicit search maps retain native matching/filtering/order and
+leave existing callers' viewed-map default unchanged. A modify fixup retains the
+object's original map while temporarily removing and re-adding it. This avoids
+searching or moving objects on whichever map the player happens to view.
+
+Restoration opt-in registers Skullcrusher's two instruments/spider egg and the
+opening dock weather egg on Map01. Other SI fixups keep their existing registration.
+The Silver Seed lever correction runs only on its owning map (Map01 for opt-in,
+Map00 ordinarily), searches there explicitly and keeps that map on native move.
+No original coordinates, filters, radius, order or hatch rules are rewritten.
+
+Ten focused native checks passed with deliberately duplicated synthetic control
+objects: remote instrument removals, unaffected Map00 controls, original lever
+tile/lift and native corrected destination, unchanged Avatar/map/control and
+save/load retention. This does not certify all13 original fixups in the integrated
+candidate; remaining original target coverage belongs to integration validation.
+`inspect_map_tile` also reports native objects anchored at the exact queried XY,
+including shape/frame/quality/lift, for this direct observation.

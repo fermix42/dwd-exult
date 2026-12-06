@@ -47,6 +47,7 @@
 #include "items.h"
 #include "jawbone.h"
 #include "mappatch.h"
+#include "mod_partition.h"
 #include "objiter.cc" /* Yes we #include the .cc here on purpose! Please don't "fix" this */
 #include "objiter.h"
 #include "objs.h"
@@ -817,11 +818,11 @@ void Game_map::get_ireg_objects(int schunk    // Superchunk # (0-143).
 	const int scx = 16 * (schunk % 12);
 	read_ireg_objects(ireg.get(), scx, scy);
 	// A fixup:
-	if (schunk == 10 * 12 + 11 && Game::get_game_type() == SERPENT_ISLE) {
+	if (schunk == 10 * 12 + 11 && Game::get_game_type() == SERPENT_ISLE && num == (Mod_partition::active() ? 1 : 0)) {
 		// Lever in SilverSeed:
 		Game_object_vector vec;
-		if (Game_object::find_nearby(vec, Tile_coord(2936, 2726, 0), 787, 0, 0, c_any_qual, 5)) {
-			vec[0]->move(2937, 2727, 2);
+		if (Game_object::find_nearby(vec, Tile_coord(2936, 2726, 0), 787, 0, 0, c_any_qual, 5, false, this)) {
+			vec[0]->move(2937, 2727, 2, num);
 		}
 	}
 	if (schunk_cache[schunk]) {
@@ -1218,7 +1219,7 @@ void Game_map::get_superchunk_objects(int schunk    // Superchunk #.
 	get_ifix_objects(schunk);      // Get objects from ifix.
 	get_ireg_objects(schunk);      // Get moveable objects.
 	schunk_read[schunk] = true;    // Done this one now.
-	map_patches->apply(schunk);    // Move/delete objects.
+	map_patches->apply(schunk, this);    // Move/delete objects on their owner.
 }
 
 /*
