@@ -1,5 +1,15 @@
 # Restoration engine prerequisites — implementation progress
 
+Owner-playtest regression11 is corrected in Restoration source
+`4c1299970131a7921d96b21f07fbf363bdba7167`: storm/reunion callers explicitly bind
+Map00 and original Dupre/Shamino Wait placeholders retain Map00. Engine schedule
+defaults are unchanged. Native diagnostic/test source
+`4a2c7abc8c02f215c80116f88f25de3e22c0b015` adds read-only actor flag/placement
+observations and the natural reunion comparison. Original8/8 and corrected8/8
+assertions pass; see `docs/validation/companion-reunion-correction.json` and the
+Restoration repository's `docs/COMPANION_REUNION_REGRESSION.md` for the current
+isolated candidate. The earlier shore-only opening check did not qualify reunion.
+
 M1 and WP4/WP5 execution are owner-authorized. Preserve ordinary game/mod behavior,
 one Release/x64 executable/build and isolated runtime configurations. No campaign,
 release, WP7 detailed coastline or WP8 sailing acceptance is implied.

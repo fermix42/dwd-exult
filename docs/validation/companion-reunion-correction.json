@@ -369,6 +369,86 @@
               }
             ]
           }
+        ],
+        "before_bow_approach": [
+          {
+            "npc": 1,
+            "map": -1,
+            "x": 4080,
+            "y": 4080,
+            "z": 0,
+            "schedule": 15,
+            "in_party": 0,
+            "invisible": 0,
+            "position_invalid": 1,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": -1,
+            "duties": [
+              {
+                "time": 0,
+                "type": 15,
+                "x": 8,
+                "y": 8,
+                "z": 0,
+                "map": -1
+              }
+            ]
+          },
+          {
+            "npc": 2,
+            "map": 0,
+            "x": 625,
+            "y": 2628,
+            "z": 0,
+            "schedule": 3,
+            "in_party": 0,
+            "invisible": 0,
+            "position_invalid": 0,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": -1,
+            "duties": [
+              {
+                "time": 0,
+                "type": 3,
+                "x": 608,
+                "y": 2612,
+                "z": 0,
+                "map": -1
+              }
+            ]
+          },
+          {
+            "npc": 3,
+            "map": 0,
+            "x": 1064,
+            "y": 2503,
+            "z": 0,
+            "schedule": 29,
+            "in_party": 0,
+            "invisible": 0,
+            "position_invalid": 0,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": -1,
+            "duties": [
+              {
+                "time": 0,
+                "type": 29,
+                "x": 1064,
+                "y": 2503,
+                "z": 0,
+                "map": -1
+              }
+            ]
+          }
         ]
       }
     },
@@ -624,6 +704,86 @@
                 "type": 26,
                 "x": 2428,
                 "y": 1124,
+                "z": 0,
+                "map": 0
+              }
+            ]
+          },
+          {
+            "npc": 3,
+            "map": 0,
+            "x": 1064,
+            "y": 2503,
+            "z": 0,
+            "schedule": 29,
+            "in_party": 0,
+            "invisible": 0,
+            "position_invalid": 0,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": 0,
+            "duties": [
+              {
+                "time": 0,
+                "type": 29,
+                "x": 1064,
+                "y": 2503,
+                "z": 0,
+                "map": 0
+              }
+            ]
+          }
+        ],
+        "before_bow_approach": [
+          {
+            "npc": 1,
+            "map": -1,
+            "x": 4080,
+            "y": 4080,
+            "z": 0,
+            "schedule": 15,
+            "in_party": 0,
+            "invisible": 0,
+            "position_invalid": 1,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": 1,
+            "duties": [
+              {
+                "time": 0,
+                "type": 15,
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "map": 1
+              }
+            ]
+          },
+          {
+            "npc": 2,
+            "map": 0,
+            "x": 625,
+            "y": 2628,
+            "z": 0,
+            "schedule": 3,
+            "in_party": 0,
+            "invisible": 0,
+            "position_invalid": 0,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": 0,
+            "duties": [
+              {
+                "time": 0,
+                "type": 3,
+                "x": 609,
+                "y": 2613,
                 "z": 0,
                 "map": 0
               }
@@ -998,5 +1158,32 @@
     "Dupre and Iolo original removal/placement and equivalent reunion schedule assignments audited; not a full later-campaign reunion qualification.",
     "Earlier harness failures/cancellations retained privately; not counted as gameplay PASS.",
     "Original and corrected reference runs use the same ordinary DWD engine and accepted quiz defaults; no quiz changes."
-  ]
+  ],
+  "installed_candidate_smoke": {
+    "checks": [
+      {
+        "check": "Installed normal mod preserves Map01 initial companion placement with Map00 Wait metadata",
+        "pass": true
+      },
+      {
+        "check": "Corrected candidate rejects older owner partition without changing gamedat or save bytes",
+        "pass": true
+      },
+      {
+        "check": "Refusal preserves actual map position and input ownership",
+        "pass": true
+      }
+    ],
+    "result": {
+      "assertions": 3,
+      "failures": 0,
+      "result": "PASS",
+      "exit_code": 0,
+      "termination": "normal"
+    },
+    "scope": "Fresh conventional installed mod initializes corrected metadata and rejects an older owner partition before extraction; owner archive is copied only to the disposable run."
+  },
+  "correction_source": "4c1299970131a7921d96b21f07fbf363bdba7167",
+  "diagnostic_source": "4a2c7abc8c02f215c80116f88f25de3e22c0b015",
+  "candidate_engine_sha256": "6ceafea14ed70fed6d422416f8ce22ee55729833d507b046fe2ca7e6bdfbc284"
 }
