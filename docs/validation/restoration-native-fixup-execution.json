@@ -1,0 +1,57 @@
+{
+  "engine_commit": "6341a84710fdda58aeeddbabbe906731bfa8cc85",
+  "tracked_source_clean": true,
+  "scope": "Synthetic native fixup ownership; not original campaign",
+  "checks": [
+    {
+      "name": "Map00 control instrument remains outside relocated fixup registration",
+      "pass": true
+    },
+    {
+      "name": "inactive Map01 original instrument removal uses owning map",
+      "pass": true
+    },
+    {
+      "name": "second inactive Map01 instrument removed",
+      "pass": true
+    },
+    {
+      "name": "remote removal leaves Map00 control instrument intact",
+      "pass": true
+    },
+    {
+      "name": "Map00 duplicate lever stays at original lift and tile",
+      "pass": true
+    },
+    {
+      "name": "inactive Map01 lever leaves original tile",
+      "pass": true
+    },
+    {
+      "name": "inactive Map01 lever moves to native destination and lift",
+      "pass": true
+    },
+    {
+      "name": "remote lever fixup leaves Map00 duplicate unchanged",
+      "pass": true
+    },
+    {
+      "name": "inactive fixups preserve active map Avatar and control",
+      "pass": true
+    },
+    {
+      "name": "native save load preserves fixed Map01 lever",
+      "pass": true
+    }
+  ],
+  "checks_passed": 10,
+  "result": "PASS",
+  "normal_cleanup": true,
+  "exit_code": 0,
+  "executable_sha256": "e07fcffaef1dea1204ab8379c7ddee453901dbd24458d74d324e2807665818b8",
+  "not_tested": [
+    "All original fixup targets in integrated candidate",
+    "Original Silver Seed campaign mechanisms",
+    "Campaign fidelity"
+  ]
+}
