@@ -7,6 +7,7 @@ from map_loading_checks import ifix
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  for k in ['run','base-patch','restoration-source','movement-stage']:p.add_argument('--'+k,required=True)
+ p.add_argument('--native-schedules',action='store_true')
  a=p.parse_args();sys.path.insert(0,str(Path(a.restoration_source)/'tools'))
  from native_usecode import Function,read_functions,intrinsic_ids,intrinsic,push,local,pop,array_set
  engine=Path(__file__).resolve().parents[2];ids=intrinsic_ids(engine)
@@ -29,6 +30,7 @@ def main():
  def do(**c):
   v=driver.execute(c);report['events'].append({'request':c,'response':v});return v
  def npc():return do(cmd='inspect_npc_registry',offset=144,limit=1)['actors'][0]
+ def duty_map(actor,expected):return actor['duties'][0]['map']==(-1 if a.native_schedules else expected)
  def check(name,ok):
   report['checks'].append({'name':name,'pass':bool(ok)});driver.assertions+=1;driver.failures+=not ok;print(json.dumps(report['checks'][-1]),flush=True)
  def activate(shape,x,m=0):
@@ -40,10 +42,10 @@ def main():
    time.sleep(.03)
  try:
   report['init']=driver.init({'game':'si','run':a.run,'patch_path':str(patch)})
-  activate(690,160);r=npc();check('original9AC positive arm actually moves and schedules on Map01',r['map']==1 and r['x']==160 and r['y']==160 and r['duties'][0]['map']==1)
-  before=r;activate(692,164);r=npc();check('original9AC negative-X arm retains live Map01 position and duty map',all(r[k]==before[k] for k in ['map','x','y','z']) and r['duties'][0]['map']==1)
-  activate(691,168);r=npc();check('original9AC positive arm crosses back at identicalXYZ to Map00',r['map']==0 and r['x']==160 and r['y']==160 and r['duties'][0]['map']==0)
-  before=r;activate(693,172);r=npc();check('original9AC negative-X capture preserves Map00 rather than passed sentinel',all(r[k]==before[k] for k in ['map','x','y','z']) and r['duties'][0]['map']==0)
+  activate(690,160);r=npc();check('original9AC positive arm actually moves and schedules on Map01',r['map']==1 and r['x']==160 and r['y']==160 and duty_map(r,1))
+  before=r;activate(692,164);r=npc();check('original9AC negative-X arm retains live Map01 position and duty map',all(r[k]==before[k] for k in ['map','x','y','z']) and duty_map(r,1))
+  activate(691,168);r=npc();check('original9AC positive arm crosses back at identicalXYZ to Map00',r['map']==0 and r['x']==160 and r['y']==160 and duty_map(r,0))
+  before=r;activate(693,172);r=npc();check('original9AC negative-X capture preserves Map00 rather than passed sentinel',all(r[k]==before[k] for k in ['map','x','y','z']) and duty_map(r,0))
   activate(787,176,0);do(cmd='save',slot=2);activate(787,176,1);do(cmd='load',slot=2)
   activate(690,160,1);check('return fixture target moved to opposite map through original helper',npc()['map']==1)
   activate(694,180,1);r=npc();check('saved Map00 capture restores over changed Map01 state and returns target from Map01 independently of Avatar',r['map']==0 and r['x']==197 and r['y']==160 and driver.state()['map']==1)
