@@ -69,6 +69,7 @@
 #include "keyactions.h"
 #include "keys.h"
 #include "mappatch.h"
+#include "mod_partition.h"
 #include "monsters.h"
 #include "monstinf.h"
 #include "mouse.h"
@@ -1384,6 +1385,8 @@ string get_game_identity(const char* savename, const string& title);
  */
 
 bool Game_window::init_gamedat(bool create) {
+	// Existing incompatible gamedat must not become a fresh-game fallback.
+	if (!create && U7exists(NPC_DAT)) Mod_partition::validate_working();
 	// Create gamedat files 1st time.
 	if (create) {
 		cout << "Creating 'gamedat' files." << endl;
@@ -1443,6 +1446,7 @@ bool Game_window::init_gamedat(bool create) {
  */
 
 void Game_window::write(bool nopaint) {
+	Mod_partition::validate_working();
 	// Lets just show a nice message on screen first
 
 	const int width       = get_width();

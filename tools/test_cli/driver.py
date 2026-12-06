@@ -45,12 +45,19 @@ class Driver:
    patch_path=pathlib.Path(patch_path).resolve()
    if not (patch_path/'usecode').is_file():raise ValueError('patch_path must contain a usecode resource')
    patch_fragment='<patch>'+escape(patch_path.as_posix())+'</patch>'
-  cfg=f'''<config><disk><data_path>{escape(data_path)}</data_path><game><{g}><path>{escape(path)}</path><mods>{escape(mods_path.as_posix())}</mods>{patch_fragment}{keys_fragment}<gamedat_path>{escape(self.run.as_posix())}/gamedat</gamedat_path><savegame_path>{escape(self.run.as_posix())}/saves</savegame_path></{g}></game></disk><gameplay><skip_splash>yes</skip_splash><skip_intro>yes</skip_intro></gameplay><video><fullscreen>no</fullscreen><scale>{scale}</scale><scale_method>point</scale_method><vsync>0</vsync><display><width>640</width><height>480</height></display></video><audio><enabled>no</enabled></audio></config>'''
+  compression=int(c.get('save_compression',1))
+  if compression not in (0,1,2):raise ValueError('save_compression must be 0..2')
+  cfg=f'''<config><disk><data_path>{escape(data_path)}</data_path><save_compression_level>{compression}</save_compression_level><game><{g}><path>{escape(path)}</path><mods>{escape(mods_path.as_posix())}</mods>{patch_fragment}{keys_fragment}<gamedat_path>{escape(self.run.as_posix())}/gamedat</gamedat_path><savegame_path>{escape(self.run.as_posix())}/saves</savegame_path></{g}></game></disk><gameplay><skip_splash>yes</skip_splash><skip_intro>yes</skip_intro></gameplay><video><fullscreen>no</fullscreen><scale>{scale}</scale><scale_method>point</scale_method><vsync>0</vsync><display><width>640</width><height>480</height></display></video><audio><enabled>no</enabled></audio></config>'''
   (self.run/'exult.cfg').write_text(cfg.replace('><', '>\n<'))
   checkpoint=c.get('checkpoint')
   if checkpoint:
    source=pathlib.Path(checkpoint).resolve()
    if not source.is_file() or source.suffix.lower()!='.sav':raise ValueError('checkpoint must be a regular Exult save archive')
+  if c.get('gamedat_fixture'):
+   resume=pathlib.Path(c['gamedat_fixture']).resolve()
+   if not resume.is_dir() or resume.name!='gamedat' or not resume.is_relative_to(BASE/'runs') or not (resume.parent/'.exult-test-run').is_file():raise ValueError('gamedat_fixture must belong to a marked disposable run')
+   if any(p.is_symlink() for p in resume.rglob('*')):raise ValueError('gamedat_fixture must not contain symbolic links')
+   shutil.copytree(resume,self.run/'gamedat')
   env=child_environment()
   self.stdout=(self.run/'engine.log').open('w',encoding='utf8');self.stderr=(self.run/'stderr.log').open('w',encoding='utf8')
   args=[str(EXE),'--test-cli','--test-run-dir',str(self.run),'-p','--'+game,'--nomenu','-c',str(self.run/'exult.cfg')]

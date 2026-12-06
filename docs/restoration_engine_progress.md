@@ -46,3 +46,24 @@ Failed linker attempts reported MSPDB140/LNK1103 with stale generated incrementa
 LTCG state. Invalidating only `Release/Exult/Exult.iobj` and `Exult.ipdb`, then
 rebuilding in the same configuration resolved the failure. No source or game data
 was removed. Ordinary MSBuild required execution outside the process sandbox.
+
+## DWD issue2: opt-in partition compatibility
+
+An explicit patch `sirpart.dat` enables a bounded compatibility preflight. The
+marker identifies format, project, partition, original inputs, generator rules and
+spatial Usecode ABI. Native FLEX, flat ZIP and level2 ZIP loads validate it before
+extraction or working-data replacement. Missing, duplicate, malformed and
+mismatched markers refuse loading independently of the IDENTITY override. Both
+save Gumps display the refusal; incompatible startup exits without replacing the
+working world or attempting an emergency save. Save writers preserve the existing
+validated working marker and never synthesize it from the patch.
+
+Unmarked games follow the existing path. This guard establishes identity
+compatibility, not authenticity, cryptographic trust or gameplay correctness.
+`tools/test_cli/partition_save_checks.py` exercises real native loads, all three
+native writers, round trips, working-data resume, rejection preservation of files,
+directories and Avatar position. The expanded dirty-source run passed47 checks;
+an unmarked SI owning-map/save round trip also passed11 checks. Exact-source
+receipts follow in separate commits. BG and integrated-candidate coverage remain
+pending. Earlier negative-startup tests exposed an uncaught exception; the current
+native compatibility exception has a dedicated orderly startup refusal path.

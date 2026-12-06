@@ -443,3 +443,8 @@ calls the timer handler, advances calendar/quest progress, assigns the preferenc
 or installs another timing service. The command is unavailable in normal gameplay.
 Use the real Options controls to change duration. Existing renderer fixtures and
 ordinary natural companion gameplay separately verify actual visible speech.
+
+`init` also accepts optional frontend fields `save_compression` (integer0..2,
+default1) and `gamedat_fixture` (an existing marked disposable run's `gamedat`
+directory under the same output root). The frontend copies it into the fresh run
+before native startup; it never resumes in place. See test_cli.md for isolation.

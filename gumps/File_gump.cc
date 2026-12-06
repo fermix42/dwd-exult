@@ -41,6 +41,8 @@
 #include "exult.h"
 #include "game.h"
 #include "gamewin.h"
+#include "effects.h"
+#include "mod_partition.h"
 #include "items.h"
 #include "mouse.h"
 
@@ -394,7 +396,13 @@ void File_gump::load() {
 	if (!Yesno_gump::ask("Okay to load over your current game?")) {
 		return;
 	}
-	gwin->restore_gamedat(num);    // Aborts if unsuccessful.
+	try {
+		gwin->restore_gamedat(num);
+	} catch (const Mod_partition::Compatibility_error& error) {
+		std::cerr << error.what() << std::endl;
+		gwin->get_effects()->center_text("Cannot load an incompatible restoration save.");
+		return;
+	}
 	gwin->read();                  // And read the files in.
 	done     = true;
 	restored = 1;

@@ -111,3 +111,12 @@ output root, never in the source commit.
 For Native Wait regression commands, supported compatibility and known limits,
 see game_time_events.md and test_cli_protocol.md.
 All commands use the ordinary Exult binary; no separate CLI engine exists.
+
+### Disposable resume and native save formats
+
+The `init` frontend accepts `save_compression` (0 FLEX,1 flat ZIP,2 level2 ZIP;
+default1) and `gamedat_fixture`. The latter copies working data only from another
+marked disposable `runs/<name>/gamedat` beneath the configured output root into a
+fresh run, rejecting symbolic links. It does not permit player gamedat or saves as
+working-directory inputs. These options support native persistence checks;
+resuming a synthetic fixture does not establish campaign progress.

@@ -35,6 +35,7 @@
 #include "gamemap.h"
 #include "gamewin.h"
 #include "listfiles.h"
+#include "mod_partition.h"
 #include "party.h"
 #include "scene_layer.h"
 #include "span.h"
@@ -174,6 +175,7 @@ string get_game_identity(const char* savename, const string& title);
 
 void Game_window::restore_gamedat(const char* fname    // Name of savegame file.
 ) {
+	Mod_partition::validate_archive(fname);
 	// Check IDENTITY.
 	string       id                             = get_game_identity(fname, Game::get_gametitle());
 	const string static_identity                = get_game_identity(INITGAME, Game::get_gametitle());
@@ -336,6 +338,13 @@ void Game_window::save_gamedat(
 		savefiles = bgsavefiles;
 	} else {
 		savefiles = sisavefiles;
+	}
+	std::vector<const char*> partition_savefiles;
+	if (Mod_partition::active()) {
+		Mod_partition::validate_working();
+		partition_savefiles.assign(savefiles.begin(),savefiles.end());
+		partition_savefiles.push_back(Mod_partition::working_marker);
+		savefiles = tcb::span<const char* const>(partition_savefiles.data(),partition_savefiles.size());
 	}
 
 	// Count up #files to write.
@@ -865,6 +874,7 @@ bool Game_window::Restore_level2(unzFile& unzipfile, const char* dirname, int di
 
 bool Game_window::restore_gamedat_zip(const char* fname    // Name of savegame file.
 ) {
+	Mod_partition::validate_archive(fname);
 	// If a flex, so can't read it
 	try {
 		if (Flex::is_flex(fname)) {
@@ -1117,6 +1127,13 @@ bool Game_window::save_gamedat_zip(
 		savefiles = bgsavefiles;
 	} else {
 		savefiles = sisavefiles;
+	}
+	std::vector<const char*> partition_savefiles;
+	if (Mod_partition::active()) {
+		Mod_partition::validate_working();
+		partition_savefiles.assign(savefiles.begin(),savefiles.end());
+		partition_savefiles.push_back(Mod_partition::working_marker);
+		savefiles = tcb::span<const char* const>(partition_savefiles.data(),partition_savefiles.size());
 	}
 
 	// Name

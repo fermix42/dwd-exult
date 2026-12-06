@@ -29,6 +29,7 @@
 #include "Text_button.h"
 #include "Yesno_gump.h"
 #include "actors.h"
+#include "effects.h"
 #include "exult.h"
 #include "exult_flx.h"
 #include "game.h"
@@ -38,6 +39,7 @@
 #include "listfiles.h"
 #include "miscinf.h"
 #include "mouse.h"
+#include "mod_partition.h"
 #include "party.h"
 #include "touchui.h"
 
@@ -263,7 +265,13 @@ void Newfile_gump::load() {
 
 	// Aborts if unsuccessful.
 	if (selected != -1) {
-		gwin->restore_gamedat(games[selected].num);
+		try {
+			gwin->restore_gamedat(games[selected].num);
+		} catch (const Mod_partition::Compatibility_error& error) {
+			std::cerr << error.what() << std::endl;
+			gwin->get_effects()->center_text("Cannot load an incompatible restoration save.");
+			return;
+		}
 	}
 
 	// Read Gamedat

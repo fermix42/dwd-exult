@@ -28,6 +28,7 @@
 #endif
 
 #include "exult.h"
+#include "mod_partition.h"
 
 #include "Audio.h"
 #include "AudioMixer.h"
@@ -499,6 +500,11 @@ int main(int argc, char* argv[]) {
 		SDL_QuitSubSystem(SDL_INIT_VIDEO);
 		SDL_Quit();
 		result = 0;
+	} catch (const Mod_partition::Compatibility_error& error) {
+		// An incompatible partition is an expected refusal, not a corrupt world.
+		// Never create an emergency save or replace gamedat on this startup path.
+		cerr << error.what() << endl;
+		result = 2;
 	} catch (const exult_exception& e) {
 		cerr << "============================" << endl
 			 << "An exception occured: " << endl
