@@ -477,3 +477,8 @@ The existing Keyring/BG and SI Fixes/SI pairing checks remain. A `gamedat_fixtur
 must belong to a marked disposable run; for a selected mod it is copied into that
 fresh run's native `saves/mods/<title>/gamedat` rather than the base-game directory.
 No player configuration or save path is used.
+
+`inspect_npc_registry` additionally reports read-only `in_party`, `invisible`,
+`position_invalid` and `dont_move` for each global NPC. These distinguish a placed
+actor on another map from an invisible actor or an intentionally removed actor.
+They do not alter flags, placement, schedules or party membership.

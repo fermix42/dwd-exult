@@ -1,0 +1,1002 @@
+{
+  "issue": "https://github.com/fermix42/serpent-isle-restoration/issues/11",
+  "scope": "Owner-save diagnosis plus original/corrected natural opening and physical Shamino reunion. No teleport, flag, party or inventory workaround.",
+  "owner_runtime": [
+    {
+      "npc": 1,
+      "map": -1,
+      "x": 4080,
+      "y": 4080,
+      "z": 0,
+      "schedule": 15,
+      "in_party": 0,
+      "invisible": 0,
+      "position_invalid": 1,
+      "dont_move": 0,
+      "dead": 0,
+      "unused": 0,
+      "pending_schedule_map": -1,
+      "old_schedule_map": 1,
+      "duties": [
+        {
+          "time": 0,
+          "type": 15,
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "map": 1
+        }
+      ]
+    },
+    {
+      "npc": 2,
+      "map": 1,
+      "x": 607,
+      "y": 2611,
+      "z": 0,
+      "schedule": 3,
+      "in_party": 0,
+      "invisible": 0,
+      "position_invalid": 0,
+      "dont_move": 0,
+      "dead": 0,
+      "unused": 0,
+      "pending_schedule_map": -1,
+      "old_schedule_map": 1,
+      "duties": [
+        {
+          "time": 0,
+          "type": 3,
+          "x": 607,
+          "y": 2611,
+          "z": 0,
+          "map": 1
+        }
+      ]
+    },
+    {
+      "npc": 3,
+      "map": 1,
+      "x": 1064,
+      "y": 2503,
+      "z": 0,
+      "schedule": 29,
+      "in_party": 0,
+      "invisible": 0,
+      "position_invalid": 0,
+      "dont_move": 0,
+      "dead": 0,
+      "unused": 0,
+      "pending_schedule_map": -1,
+      "old_schedule_map": 1,
+      "duties": [
+        {
+          "time": 0,
+          "type": 29,
+          "x": 1064,
+          "y": 2503,
+          "z": 0,
+          "map": 1
+        }
+      ]
+    }
+  ],
+  "owner_save_preservation": {
+    "files_copied_and_hash_verified": 309,
+    "private_snapshot_retained": true
+  },
+  "natural_comparison": {
+    "original": {
+      "run": "companion-original-20261206-g",
+      "checks": [
+        {
+          "check": "All original initial companions share the opening stage map",
+          "pass": true
+        },
+        {
+          "check": "Natural storm reaches genuine Map00 shoreline",
+          "pass": true
+        },
+        {
+          "check": "Original storm removes Dupre without placing him at a fake landing",
+          "pass": true
+        },
+        {
+          "check": "Shamino storm duty targets the genuine Map00 reunion location",
+          "pass": true
+        },
+        {
+          "check": "Iolo storm placement and authored duty belong on Map00",
+          "pass": true
+        },
+        {
+          "check": "Shamino physically reunites through original dialogue and party logic",
+          "pass": true
+        },
+        {
+          "check": "Shamino remains physically present at owner-reported bow area",
+          "pass": true
+        },
+        {
+          "check": "Reunion party/map/visibility persist through native save load",
+          "pass": true
+        }
+      ],
+      "result": {
+        "assertions": 8,
+        "failures": 0,
+        "result": "PASS",
+        "exit_code": 0,
+        "termination": "normal"
+      },
+      "snapshots": {
+        "after_storm": [
+          {
+            "npc": 1,
+            "map": -1,
+            "x": 4080,
+            "y": 4080,
+            "z": 0,
+            "schedule": 15,
+            "in_party": 0,
+            "invisible": 0,
+            "position_invalid": 1,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": -1,
+            "duties": [
+              {
+                "time": 0,
+                "type": 15,
+                "x": 8,
+                "y": 8,
+                "z": 0,
+                "map": -1
+              }
+            ]
+          },
+          {
+            "npc": 2,
+            "map": 0,
+            "x": 395,
+            "y": 2477,
+            "z": 1,
+            "schedule": 32,
+            "in_party": 0,
+            "invisible": 0,
+            "position_invalid": 0,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": -1,
+            "duties": [
+              {
+                "time": 0,
+                "type": 10,
+                "x": 607,
+                "y": 2611,
+                "z": 0,
+                "map": -1
+              }
+            ]
+          },
+          {
+            "npc": 3,
+            "map": 0,
+            "x": 1064,
+            "y": 2503,
+            "z": 0,
+            "schedule": 29,
+            "in_party": 0,
+            "invisible": 0,
+            "position_invalid": 0,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": -1,
+            "duties": [
+              {
+                "time": 0,
+                "type": 29,
+                "x": 1064,
+                "y": 2503,
+                "z": 0,
+                "map": -1
+              }
+            ]
+          }
+        ],
+        "reunited": [
+          {
+            "npc": 1,
+            "map": -1,
+            "x": 4080,
+            "y": 4080,
+            "z": 0,
+            "schedule": 15,
+            "in_party": 0,
+            "invisible": 0,
+            "position_invalid": 1,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": -1,
+            "duties": [
+              {
+                "time": 0,
+                "type": 15,
+                "x": 8,
+                "y": 8,
+                "z": 0,
+                "map": -1
+              }
+            ]
+          },
+          {
+            "npc": 2,
+            "map": 0,
+            "x": 644,
+            "y": 2675,
+            "z": 0,
+            "schedule": 31,
+            "in_party": 1,
+            "invisible": 0,
+            "position_invalid": 0,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": -1,
+            "duties": [
+              {
+                "time": 0,
+                "type": 26,
+                "x": 2428,
+                "y": 1124,
+                "z": 0,
+                "map": -1
+              }
+            ]
+          },
+          {
+            "npc": 3,
+            "map": 0,
+            "x": 1064,
+            "y": 2503,
+            "z": 0,
+            "schedule": 29,
+            "in_party": 0,
+            "invisible": 0,
+            "position_invalid": 0,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": -1,
+            "duties": [
+              {
+                "time": 0,
+                "type": 29,
+                "x": 1064,
+                "y": 2503,
+                "z": 0,
+                "map": -1
+              }
+            ]
+          }
+        ],
+        "reloaded": [
+          {
+            "npc": 1,
+            "map": -1,
+            "x": 4080,
+            "y": 4080,
+            "z": 0,
+            "schedule": 15,
+            "in_party": 0,
+            "invisible": 0,
+            "position_invalid": 1,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": -1,
+            "duties": [
+              {
+                "time": 0,
+                "type": 15,
+                "x": 8,
+                "y": 8,
+                "z": 0,
+                "map": -1
+              }
+            ]
+          },
+          {
+            "npc": 2,
+            "map": 0,
+            "x": 644,
+            "y": 2675,
+            "z": 0,
+            "schedule": 31,
+            "in_party": 1,
+            "invisible": 0,
+            "position_invalid": 0,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": -1,
+            "duties": [
+              {
+                "time": 0,
+                "type": 26,
+                "x": 2428,
+                "y": 1124,
+                "z": 0,
+                "map": -1
+              }
+            ]
+          },
+          {
+            "npc": 3,
+            "map": 0,
+            "x": 1064,
+            "y": 2503,
+            "z": 0,
+            "schedule": 29,
+            "in_party": 0,
+            "invisible": 0,
+            "position_invalid": 0,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": -1,
+            "duties": [
+              {
+                "time": 0,
+                "type": 29,
+                "x": 1064,
+                "y": 2503,
+                "z": 0,
+                "map": -1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "corrected": {
+      "run": "companion-corrected-20261206-g",
+      "checks": [
+        {
+          "check": "All original initial companions share the opening stage map",
+          "pass": true
+        },
+        {
+          "check": "Natural storm reaches genuine Map00 shoreline",
+          "pass": true
+        },
+        {
+          "check": "Original storm removes Dupre without placing him at a fake landing",
+          "pass": true
+        },
+        {
+          "check": "Shamino storm duty targets the genuine Map00 reunion location",
+          "pass": true
+        },
+        {
+          "check": "Iolo storm placement and authored duty belong on Map00",
+          "pass": true
+        },
+        {
+          "check": "Shamino physically reunites through original dialogue and party logic",
+          "pass": true
+        },
+        {
+          "check": "Shamino remains physically present at owner-reported bow area",
+          "pass": true
+        },
+        {
+          "check": "Reunion party/map/visibility persist through native save load",
+          "pass": true
+        }
+      ],
+      "result": {
+        "assertions": 8,
+        "failures": 0,
+        "result": "PASS",
+        "exit_code": 0,
+        "termination": "normal"
+      },
+      "snapshots": {
+        "after_storm": [
+          {
+            "npc": 1,
+            "map": -1,
+            "x": 4080,
+            "y": 4080,
+            "z": 0,
+            "schedule": 15,
+            "in_party": 0,
+            "invisible": 0,
+            "position_invalid": 1,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": 1,
+            "duties": [
+              {
+                "time": 0,
+                "type": 15,
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "map": 1
+              }
+            ]
+          },
+          {
+            "npc": 2,
+            "map": 1,
+            "x": 395,
+            "y": 2477,
+            "z": 1,
+            "schedule": 32,
+            "in_party": 0,
+            "invisible": 0,
+            "position_invalid": 0,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": 0,
+            "old_schedule_map": 0,
+            "duties": [
+              {
+                "time": 0,
+                "type": 10,
+                "x": 607,
+                "y": 2611,
+                "z": 0,
+                "map": 0
+              }
+            ]
+          },
+          {
+            "npc": 3,
+            "map": 0,
+            "x": 1064,
+            "y": 2503,
+            "z": 0,
+            "schedule": 29,
+            "in_party": 0,
+            "invisible": 0,
+            "position_invalid": 0,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": 0,
+            "duties": [
+              {
+                "time": 0,
+                "type": 29,
+                "x": 1064,
+                "y": 2503,
+                "z": 0,
+                "map": 0
+              }
+            ]
+          }
+        ],
+        "reunited": [
+          {
+            "npc": 1,
+            "map": -1,
+            "x": 4080,
+            "y": 4080,
+            "z": 0,
+            "schedule": 15,
+            "in_party": 0,
+            "invisible": 0,
+            "position_invalid": 1,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": 1,
+            "duties": [
+              {
+                "time": 0,
+                "type": 15,
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "map": 1
+              }
+            ]
+          },
+          {
+            "npc": 2,
+            "map": 0,
+            "x": 644,
+            "y": 2675,
+            "z": 0,
+            "schedule": 31,
+            "in_party": 1,
+            "invisible": 0,
+            "position_invalid": 0,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": 0,
+            "duties": [
+              {
+                "time": 0,
+                "type": 26,
+                "x": 2428,
+                "y": 1124,
+                "z": 0,
+                "map": 0
+              }
+            ]
+          },
+          {
+            "npc": 3,
+            "map": 0,
+            "x": 1064,
+            "y": 2503,
+            "z": 0,
+            "schedule": 29,
+            "in_party": 0,
+            "invisible": 0,
+            "position_invalid": 0,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": 0,
+            "duties": [
+              {
+                "time": 0,
+                "type": 29,
+                "x": 1064,
+                "y": 2503,
+                "z": 0,
+                "map": 0
+              }
+            ]
+          }
+        ],
+        "reloaded": [
+          {
+            "npc": 1,
+            "map": -1,
+            "x": 4080,
+            "y": 4080,
+            "z": 0,
+            "schedule": 15,
+            "in_party": 0,
+            "invisible": 0,
+            "position_invalid": 1,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": 1,
+            "duties": [
+              {
+                "time": 0,
+                "type": 15,
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "map": 1
+              }
+            ]
+          },
+          {
+            "npc": 2,
+            "map": 0,
+            "x": 644,
+            "y": 2675,
+            "z": 0,
+            "schedule": 31,
+            "in_party": 1,
+            "invisible": 0,
+            "position_invalid": 0,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": 0,
+            "duties": [
+              {
+                "time": 0,
+                "type": 26,
+                "x": 2428,
+                "y": 1124,
+                "z": 0,
+                "map": 0
+              }
+            ]
+          },
+          {
+            "npc": 3,
+            "map": 0,
+            "x": 1064,
+            "y": 2503,
+            "z": 0,
+            "schedule": 29,
+            "in_party": 0,
+            "invisible": 0,
+            "position_invalid": 0,
+            "dont_move": 0,
+            "dead": 0,
+            "unused": 0,
+            "pending_schedule_map": -1,
+            "old_schedule_map": 0,
+            "duties": [
+              {
+                "time": 0,
+                "type": 29,
+                "x": 1064,
+                "y": 2503,
+                "z": 0,
+                "map": 0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "structural_validation": {
+    "scope": "Integrated native resource composition and independent component readback; not campaign qualification",
+    "pass": true,
+    "composition_checks": [
+      {
+        "check": "two complete candidate manifests identical",
+        "pass": true
+      },
+      {
+        "check": "exact296 native patch resources and no unexpected payloads",
+        "pass": true
+      },
+      {
+        "check": "all final resources match declared digest and second output",
+        "pass": true
+      },
+      {
+        "check": "composition retains every world resource outside explicit partition marker updates",
+        "pass": true
+      },
+      {
+        "check": "native initgame member order and every non-marker payload unchanged",
+        "pass": true
+      },
+      {
+        "check": "one identical ABI2 partition marker in patch and initgame",
+        "pass": true
+      },
+      {
+        "check": "actor and original-duty map metadata bind the composed partition",
+        "pass": true
+      },
+      {
+        "check": "all generator and inventory input hashes match actual sources",
+        "pass": true
+      },
+      {
+        "check": "all engine code-generation input hashes match actual sources",
+        "pass": true
+      },
+      {
+        "check": "installed usecode is exactly the sparse patch preserving accepted native overrides",
+        "pass": true
+      },
+      {
+        "check": "candidate explicitly excludes campaign and release acceptance",
+        "pass": true
+      }
+    ],
+    "component_reports": {
+      "terrain": {
+        "pass": true,
+        "scope": "Native-format structural readback and repeatability, no engine gameplay/campaign PASS",
+        "checks": [
+          {
+            "check": "two fresh conversion output manifests are identical",
+            "pass": true
+          },
+          {
+            "check": "all291 native resources are byte-identical across runs",
+            "pass": true
+          },
+          {
+            "check": "all emitted resources match their declared SHA256",
+            "pass": true
+          },
+          {
+            "check": "complete original Map01 terrain pointers retained",
+            "pass": true
+          },
+          {
+            "check": "complete original terrain pool prefix retained",
+            "pass": true
+          },
+          {
+            "check": "native terrain template capacity respected",
+            "pass": true
+          },
+          {
+            "check": "all3000606 selected native cells read back as source ocean",
+            "pass": true
+          },
+          {
+            "check": "all6436578 protected/unselected cells retain original values",
+            "pass": true
+          },
+          {
+            "check": "Map0 native independent IFIX readback retains all shapes frames XYZ and multiplicities",
+            "pass": true
+          },
+          {
+            "check": "Map0 IFIX original record count retained",
+            "pass": true
+          },
+          {
+            "check": "Map1 native independent IFIX readback retains all shapes frames XYZ and multiplicities",
+            "pass": true
+          },
+          {
+            "check": "Map1 IFIX original record count retained",
+            "pass": true
+          },
+          {
+            "check": "component stage is not mislabeled as integrated candidate",
+            "pass": true
+          }
+        ],
+        "terrain": {
+          "original_templates": 3072,
+          "derived_templates": 75,
+          "total_templates": 3147,
+          "native_capacity": 65536,
+          "changed_map00_chunks": 11201,
+          "ocean_cells": 3000606,
+          "ocean_reference_xy": [
+            64,
+            2304
+          ],
+          "ocean_native_shape_frame_word": 8200,
+          "complete_map01_pointer_bytes_unchanged": true,
+          "original_template_bytes_unchanged": true,
+          "outputs": {
+            "u7chunks": "0e303988ca0f5ecf5ca6de277611161750a820ae2614e6b6bff2658a0de33c8e",
+            "u7map": "54108f60fe24d8a7859404f1abcac70fb19a44e25a9e542e7ca7fc9be0458a01",
+            "map01/u7map": "c6d4592f841cb71f4a09b80b2379ff28a8d0a3ffc4729f3d5b0a7787cd2c9488"
+          }
+        },
+        "ifix_counts": [
+          42949,
+          29037
+        ]
+      },
+      "world": {
+        "pass": true,
+        "scope": "Native-format initial world readback/identity/repeatability; no engine gameplay or campaign certification",
+        "checks": [
+          {
+            "check": "two fresh initial-world stage manifests identical",
+            "pass": true
+          },
+          {
+            "check": "all295 native/metadata outputs byte-identical",
+            "pass": true
+          },
+          {
+            "check": "private provenance is deterministic",
+            "pass": true
+          },
+          {
+            "check": "all36400 IREG source identities represented exactly once",
+            "pass": true
+          },
+          {
+            "check": "every IREG descendant and world root follows canonical ownership",
+            "pass": true
+          },
+          {
+            "check": "Map0 native IREG counts match original ownership",
+            "pass": true
+          },
+          {
+            "check": "Map0 native shape/frame/XYZ and contained coordinates preserved",
+            "pass": true
+          },
+          {
+            "check": "Map0 root/contained/barge record cardinalities preserved",
+            "pass": true
+          },
+          {
+            "check": "Map1 native IREG counts match original ownership",
+            "pass": true
+          },
+          {
+            "check": "Map1 native shape/frame/XYZ and contained coordinates preserved",
+            "pass": true
+          },
+          {
+            "check": "Map1 root/contained/barge record cardinalities preserved",
+            "pass": true
+          },
+          {
+            "check": "one original global NPC resource unchanged",
+            "pass": true
+          },
+          {
+            "check": "one original global schedule resource unchanged",
+            "pass": true
+          },
+          {
+            "check": "all opaque original initgame resources byte-preserved",
+            "pass": true
+          },
+          {
+            "check": "archive and patch partition marker identical",
+            "pass": true
+          },
+          {
+            "check": "initial actor and schedule metadata bind same partition",
+            "pass": true
+          },
+          {
+            "check": "all356 actors and581 duties represented once",
+            "pass": true
+          },
+          {
+            "check": "native88 egg conversions accounted with234 unchanged links",
+            "pass": true
+          },
+          {
+            "check": "stage remains explicitly incomplete and not installed",
+            "pass": true
+          }
+        ],
+        "ireg_records": 36400,
+        "ireg_maps": {
+          "0": 24860,
+          "1": 11540
+        },
+        "canonical_world_ireg_roots": 33069,
+        "contained_records": 3331,
+        "barge_world_attachments": 27,
+        "output_fingerprints": {
+          "initgame.dat": "dbb8a6a788163d5ddafb554cc3ef67ce37a10a12998530428c6efce06d7960f5",
+          "sirpart.dat": "c2eed1212017e1676f4807870e750f9c65565dc9eccc1465c9f92053bca9d60e",
+          "sirnpc.map": "4a8b7ab92636259523428e8d77a2bd7d4a92bff9bb4af93436c2a80078ca9eb5",
+          "sirsch.map": "bcef846f0da95da0a607e3b7ed3118008b6b207fe14a8263ccb5b04e97c5d05a"
+        }
+      },
+      "usecode": {
+        "pass": true,
+        "scope": "Native classifier/policy/sparse-patch structural reconciliation; not campaign qualification",
+        "checks": [
+          {
+            "check": "two fresh complete resources reports and sparse patches identical",
+            "pass": true
+          },
+          {
+            "check": "actual source and output digests match manifest",
+            "pass": true
+          },
+          {
+            "check": "all1237 original functions plus eight new functions read natively",
+            "pass": true
+          },
+          {
+            "check": "original strings and external tables remain byte-identical",
+            "pass": true
+          },
+          {
+            "check": "only declared9AC and993 map arguments added",
+            "pass": true
+          },
+          {
+            "check": "only declared appended locals added",
+            "pass": true
+          },
+          {
+            "check": "all unselected functions unchanged",
+            "pass": true
+          },
+          {
+            "check": "ordinary sparse patch contains exactly changed and new functions",
+            "pass": true
+          },
+          {
+            "check": "accepted native calendar-light and quiz overrides are not shadowed",
+            "pass": true
+          },
+          {
+            "check": "dormant8F2 and legacy packed decoder8F7 remain identical",
+            "pass": true
+          },
+          {
+            "check": "original intrinsic calls retained with declared owner captures and schedule arities",
+            "pass": true
+          },
+          {
+            "check": "every emitted native branch targets a valid instruction boundary",
+            "pass": true
+          },
+          {
+            "check": "all9437184 emitted policy cells exactly match accepted stencil",
+            "pass": true
+          },
+          {
+            "check": "policy is an ordinary bounded native extended function",
+            "pass": true
+          },
+          {
+            "check": "all263 movement sites accounted and classifier callers closed",
+            "pass": true
+          },
+          {
+            "check": "output remains incomplete and uninstalled",
+            "pass": true
+          }
+        ],
+        "validated_policy_cells": 9437184,
+        "selected_policy_cells": 3000606,
+        "policy_native_bytes": 470196,
+        "native_branch_edges": 51253,
+        "original_functions": 1237,
+        "sparse_patch_functions": 174,
+        "full_resource_sha256": "5655fd1919d74d4670d7046f2c6a8abc2045e3f92c81574f443432dd96c1462e",
+        "sparse_patch_sha256": "b31a338db78f043dbacd35a0a00ab5877315a52b7e1d058255541e3cc0a72091"
+      }
+    },
+    "structural_checks": 59,
+    "candidate_manifest_sha256": "f31e949a7ad8262d24430885f175fbfc75757f1496bd7447c3866d32bf294f5f",
+    "patch_files": 296
+  },
+  "evidence_reuse": "Passing native tests used correction-a. Final correction-c differs only in sirpart marker metadata; every other patch resource and every non-marker initgame member is byte-identical. No native gameplay evidence is inferred from metadata-only changes.",
+  "correction": {
+    "runtime_sites_added": [
+      "759:287",
+      "759:2A4",
+      "401:22E",
+      "402:290"
+    ],
+    "existing_equivalent_iolo_site": "403:341",
+    "original_wait_rows_corrected": [
+      0,
+      1
+    ],
+    "wait_npcs": [
+      1,
+      2
+    ],
+    "original_duty_map_counts": {
+      "0": 506,
+      "1": 75
+    },
+    "native_world_geography_changed": false,
+    "fresh_start_required": true
+  },
+  "limits": [
+    "Dupre and Iolo original removal/placement and equivalent reunion schedule assignments audited; not a full later-campaign reunion qualification.",
+    "Earlier harness failures/cancellations retained privately; not counted as gameplay PASS.",
+    "Original and corrected reference runs use the same ordinary DWD engine and accepted quiz defaults; no quiz changes."
+  ]
+}

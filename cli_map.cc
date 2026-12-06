@@ -2,6 +2,7 @@
 #include "cli_world.h"
 #include "actors.h"
 #include "chunks.h"
+#include "flags.h"
 #include "gamemap.h"
 #include "gamewin.h"
 #include "objiter.h"
@@ -31,6 +32,8 @@ std::string cli_npc_registry(int offset, int limit) {
 		out << "{\"npc\":" << i << ",\"map\":" << npc->get_map_num() << ",\"x\":" << tile.tx
 			<< ",\"y\":" << tile.ty << ",\"z\":" << tile.tz << ",\"unused\":" << npc->is_unused()
 			<< ",\"dead\":" << npc->is_dead() << ",\"schedule\":" << int(npc->get_schedule_type())
+			<< ",\"in_party\":" << npc->is_in_party() << ",\"invisible\":" << npc->get_flag(Obj_flags::invisible)
+			<< ",\"position_invalid\":" << npc->is_pos_invalid() << ",\"dont_move\":" << npc->get_flag(Obj_flags::dont_move)
 			<< ",\"shape\":" << npc->get_shapenum() << ",\"inventory_count\":" << npc->count_objects(c_any_shapenum)
 			<< ",\"pending_schedule_map\":" << npc->get_pending_schedule_map() << ",\"old_schedule_map\":" << npc->get_old_schedule_map()
 			<< ",\"duties\":[";
