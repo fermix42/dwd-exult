@@ -18,6 +18,18 @@ def main():
     p.add_argument('--audit-flags', action='store_true')
     p.add_argument('--repeat-after-load', action='store_true')
     p.add_argument('--menu-interruption', action='store_true')
+    p.add_argument('--object-shape', type=int, default=519)
+    p.add_argument('--object-x', type=int, default=851)
+    p.add_argument('--object-y', type=int, default=2691)
+    p.add_argument('--origin-map', type=int, default=0,
+                   help='Candidate allocation; original SI uses Map00')
+    p.add_argument('--approach-x', type=int, default=853)
+    p.add_argument('--approach-y', type=int, default=2693)
+    p.add_argument('--approach-z', type=int, default=0)
+    p.add_argument('--seek-foreign-target', action='store_true',
+                   help='Try up to four additional natural random views on the candidate')
+    p.add_argument('--candidate-target-map', type=int,
+                   help='Assert approved destination ownership, not just camera/view agreement')
     a = p.parse_args()
     report = {'scope':__doc__, 'checks':[], 'observations':{}}
     failures = 0
@@ -27,9 +39,10 @@ def main():
             options = {'patch_path':str(a.patch.resolve())} if variant=='candidate' else {}
             d.init({'game':'si','run':a.run+'-'+variant,'gamedat_fixture':str(
                 (a.gamedat if variant=='candidate' else a.original_gamedat).resolve()), **options})
-            setup = d.execute({'cmd':'teleport','map':0,'x':853,'y':2693,'z':0,'activate_eggs':False})
-            objects = d.execute({'cmd':'find_objects','shape':519,'radius':8,'limit':30})['objects']
-            ball = next(o for o in objects if o['tile']['x']==851 and o['tile']['y']==2691)
+            origin_map = a.origin_map if variant=='candidate' else 0
+            setup = d.execute({'cmd':'teleport','map':origin_map,'x':a.approach_x,'y':a.approach_y,'z':a.approach_z,'activate_eggs':False})
+            objects = d.execute({'cmd':'find_objects','shape':a.object_shape,'radius':8,'limit':30})['objects']
+            ball = next(o for o in objects if o['tile']['x']==a.object_x and o['tile']['y']==a.object_y)
             before = d.state()
             party_before=d.execute({'cmd':'inspect_npc_registry','offset':0,'limit':4})['actors']
             report['observations'][variant] = {'setup':setup,'ball':ball,'before':before}
@@ -54,7 +67,8 @@ def main():
                 time.sleep(.05)
             else:raise TimeoutError('Original crystal-ball remote camera not reached')
             report['observations'][variant] = {'setup':setup,'ball':ball,'before':before,'trace':trace}
-            passed = view['view_map']==view['camera_map']
+            passed = view['view_map']==view['camera_map'] and (variant!='candidate'
+                or a.candidate_target_map is None or view['camera_map']==a.candidate_target_map)
             d.assertions += 1
             d.failures += not passed
             check = {'check':variant+' original crystal-ball view follows actual target map','pass':passed,
@@ -144,23 +158,53 @@ def main():
                 d.assertions+=1;d.failures+=not passed
                 check={'check':variant+' Avatar flags and companion membership/maps preserved','pass':passed}
                 report['checks'].append(check);print(json.dumps(check),flush=True)
+            if a.seek_foreign_target and variant=='candidate':
+                cycles=[]
+                for attempt in range(4):
+                    objects=d.execute({'cmd':'find_objects','shape':a.object_shape,'radius':8,'limit':30})['objects']
+                    ball=next(o for o in objects if o['tile']['x']==a.object_x and o['tile']['y']==a.object_y)
+                    position=d.state()
+                    d.execute({'cmd':'interact_object','ref':ball['ref']})
+                    deadline=time.monotonic()+35;seen=False;remote=None;fixed=True
+                    while time.monotonic()<deadline:
+                        current=d.execute({'cmd':'view_state'});state=d.state()
+                        if current['camera_npc']!=0:
+                            seen=True;remote=current
+                            fixed &= all(state[k]==position[k] for k in ('map','x','y','z'))
+                            if current['view_map']!=current['camera_map']:
+                                raise AssertionError('Natural random camera uses wrong viewing map')
+                            if a.candidate_target_map is not None and current['camera_map']!=a.candidate_target_map:
+                                raise AssertionError('Natural random camera has wrong destination ownership')
+                        elif seen and not state['dont_move']:
+                            break
+                        if state['input_owner']=='acknowledgement':d.execute({'cmd':'continue'})
+                        time.sleep(.1)
+                    else:raise TimeoutError('Natural random view failed to return')
+                    passed=fixed and current['view_map']==current['camera_map']==origin_map
+                    d.assertions+=1;d.failures+=not passed
+                    check={'check':'Natural random view returns and preserves Avatar position','pass':passed,
+                           'attempt':attempt,'remote':remote,'origin_map':origin_map}
+                    report['checks'].append(check);cycles.append(check);print(json.dumps(check),flush=True)
+                    if remote['camera_map']!=origin_map:break
+                report['observations'][variant]['random_foreign_coverage']={
+                    'tested':any(c['remote']['camera_map']!=origin_map for c in cycles),'cycles':len(cycles)}
             if a.repeat_after_load and variant=='candidate':
                 d.execute({'cmd':'save','slot':7});d.execute({'cmd':'load','slot':7})
-                objects=d.execute({'cmd':'find_objects','shape':519,'radius':8,'limit':30})['objects']
-                ball=next(o for o in objects if o['tile']['x']==851 and o['tile']['y']==2691)
+                objects=d.execute({'cmd':'find_objects','shape':a.object_shape,'radius':8,'limit':30})['objects']
+                ball=next(o for o in objects if o['tile']['x']==a.object_x and o['tile']['y']==a.object_y)
                 d.execute({'cmd':'interact_object','ref':ball['ref']})
                 deadline=time.monotonic()+60;seen=False;start_repeat=time.monotonic()
                 while time.monotonic()<deadline:
                     repeated=d.state();repeat_view=d.execute({'cmd':'view_state'})
                     if repeat_view['camera_npc']!=0:
                         seen=True
-                        if repeat_view['view_map']!=repeat_view['camera_map'] or repeated['map']!=0:
+                        if repeat_view['view_map']!=repeat_view['camera_map'] or repeated['map']!=origin_map:
                             raise AssertionError('Repeated native view lost target/Avatar map')
                     elif seen and not repeated['dont_move']:
                         break
                     time.sleep(.1)
                 else:raise TimeoutError('Repeated native scene failed to return')
-                passed=seen and repeat_view['view_map']==repeated['map']==0
+                passed=seen and repeat_view['view_map']==repeated['map']==origin_map
                 d.assertions+=1;d.failures+=not passed
                 check={'check':'Native camera repeat after save/load returns normally','pass':passed,
                        'elapsed':round(time.monotonic()-start_repeat,3)}
