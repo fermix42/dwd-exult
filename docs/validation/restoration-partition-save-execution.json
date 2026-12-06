@@ -1,0 +1,211 @@
+{
+  "engine_commit": "54aa3955a94eaf8976d79f97c0906a6e1d58fa40",
+  "tracked_source_clean": true,
+  "scope": "Synthetic native save compatibility, not campaign qualification",
+  "checks": [
+    {
+      "name": "marked native initgame loads",
+      "pass": true
+    },
+    {
+      "name": "flex matching partition loads",
+      "pass": true
+    },
+    {
+      "name": "flex missing marker rejects before files/directories change",
+      "pass": true
+    },
+    {
+      "name": "flex missing marker preserves Avatar map/position",
+      "pass": true
+    },
+    {
+      "name": "flex duplicate marker rejects before files/directories change",
+      "pass": true
+    },
+    {
+      "name": "flex duplicate marker preserves Avatar map/position",
+      "pass": true
+    },
+    {
+      "name": "zip matching partition loads",
+      "pass": true
+    },
+    {
+      "name": "zip missing marker rejects before files/directories change",
+      "pass": true
+    },
+    {
+      "name": "zip missing marker preserves Avatar map/position",
+      "pass": true
+    },
+    {
+      "name": "zip duplicate marker rejects before files/directories change",
+      "pass": true
+    },
+    {
+      "name": "zip duplicate marker preserves Avatar map/position",
+      "pass": true
+    },
+    {
+      "name": "level2 matching partition loads",
+      "pass": true
+    },
+    {
+      "name": "level2 missing marker rejects before files/directories change",
+      "pass": true
+    },
+    {
+      "name": "level2 missing marker preserves Avatar map/position",
+      "pass": true
+    },
+    {
+      "name": "level2 duplicate marker rejects before files/directories change",
+      "pass": true
+    },
+    {
+      "name": "level2 duplicate marker preserves Avatar map/position",
+      "pass": true
+    },
+    {
+      "name": "partition_sha256 rejects before files/directories change",
+      "pass": true
+    },
+    {
+      "name": "partition_sha256 preserves Avatar map/position",
+      "pass": true
+    },
+    {
+      "name": "inputs_sha256 rejects before files/directories change",
+      "pass": true
+    },
+    {
+      "name": "inputs_sha256 preserves Avatar map/position",
+      "pass": true
+    },
+    {
+      "name": "generator_rules_sha256 rejects before files/directories change",
+      "pass": true
+    },
+    {
+      "name": "generator_rules_sha256 preserves Avatar map/position",
+      "pass": true
+    },
+    {
+      "name": "format_version rejects before files/directories change",
+      "pass": true
+    },
+    {
+      "name": "format_version preserves Avatar map/position",
+      "pass": true
+    },
+    {
+      "name": "project rejects before files/directories change",
+      "pass": true
+    },
+    {
+      "name": "project preserves Avatar map/position",
+      "pass": true
+    },
+    {
+      "name": "usecode_abi rejects before files/directories change",
+      "pass": true
+    },
+    {
+      "name": "usecode_abi preserves Avatar map/position",
+      "pass": true
+    },
+    {
+      "name": "malformed JSON rejects before files/directories change",
+      "pass": true
+    },
+    {
+      "name": "malformed JSON preserves Avatar map/position",
+      "pass": true
+    },
+    {
+      "name": "duplicate JSON keys rejects before files/directories change",
+      "pass": true
+    },
+    {
+      "name": "duplicate JSON keys preserves Avatar map/position",
+      "pass": true
+    },
+    {
+      "name": "oversized marker rejects before files/directories change",
+      "pass": true
+    },
+    {
+      "name": "oversized marker preserves Avatar map/position",
+      "pass": true
+    },
+    {
+      "name": "native save writer explicitly retains partition member",
+      "pass": true
+    },
+    {
+      "name": "native round trip loads marked state",
+      "pass": true
+    },
+    {
+      "name": "missing working marker is not silently synthesized on save",
+      "pass": true
+    },
+    {
+      "name": "compression0 native writer retains marker",
+      "pass": true
+    },
+    {
+      "name": "compression0 uses native FLEX",
+      "pass": true
+    },
+    {
+      "name": "compression0 native round trip and working resume",
+      "pass": true
+    },
+    {
+      "name": "compression1 native writer retains marker",
+      "pass": true
+    },
+    {
+      "name": "compression1 uses expected ZIP layout",
+      "pass": true
+    },
+    {
+      "name": "compression1 native round trip and working resume",
+      "pass": true
+    },
+    {
+      "name": "compression2 native writer retains marker",
+      "pass": true
+    },
+    {
+      "name": "compression2 uses expected ZIP layout",
+      "pass": true
+    },
+    {
+      "name": "compression2 native round trip and working resume",
+      "pass": true
+    },
+    {
+      "name": "unmarked working resume rejects without new-game replacement",
+      "pass": true
+    }
+  ],
+  "tested_engine_tree": "e4e9b8dcbad828bedf52cb087e88cb51a1e2d0a3",
+  "executable_sha256": "526dd5b8afdff454da954277737fa3065e2dac06dd3707d0c0aab7e903199845",
+  "checks_passed": 47,
+  "result": "PASS",
+  "exit_code": 0,
+  "normal_cleanup": true,
+  "unmarked_si_regression": {
+    "checks_passed": 11,
+    "result": "PASS"
+  },
+  "not_tested": [
+    "Ordinary BG regression",
+    "Converted restoration candidate",
+    "Campaign fidelity"
+  ],
+  "retained_failures": "Earlier negative-startup fixture exposed uncaught exception; fixed by native compatibility exception and dedicated orderly refusal. A later rerun used an incorrect fixture marker path and failed before engine startup; corrected fresh run passed."
+}
