@@ -1,10 +1,28 @@
 // GPL-2.0-or-later. Explicit-map metadata observations for isolated CLI sessions.
 #include "cli_world.h"
+#include "actors.h"
 #include "chunks.h"
 #include "gamemap.h"
 #include "gamewin.h"
 #include "ucmachine.h"
 #include <stdexcept>
+
+std::string cli_npc_registry(int offset, int limit) {
+	auto* w=Game_window::get_instance();
+	if (offset<0 || offset>w->get_num_npcs() || limit<1 || limit>200) throw std::runtime_error("invalid_registry_bounds");
+	std::ostringstream out;
+	out << "\"category\":\"inspection\",\"total\":" << w->get_num_npcs() << ",\"offset\":" << offset << ",\"actors\":[";
+	bool comma=false;
+	for (int i=offset;i<std::min(offset+limit,w->get_num_npcs());++i) {
+		auto* npc=w->get_npc(i); if (comma) out << ','; comma=true;
+		const auto tile=npc->get_tile();
+		out << "{\"npc\":" << i << ",\"map\":" << npc->get_map_num() << ",\"x\":" << tile.tx
+			<< ",\"y\":" << tile.ty << ",\"z\":" << tile.tz << ",\"unused\":" << npc->is_unused()
+			<< ",\"dead\":" << npc->is_dead() << ",\"schedule\":" << int(npc->get_schedule_type())
+			<< ",\"shape\":" << npc->get_shapenum() << ",\"inventory_count\":" << npc->count_objects(c_any_shapenum) << '}';
+	}
+	out << ']'; return out.str();
+}
 
 std::string cli_map_tile(int x, int y, std::istringstream& in, bool input) {
         auto* w = Game_window::get_instance();

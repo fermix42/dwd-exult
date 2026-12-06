@@ -1391,6 +1391,7 @@ bool Game_window::init_gamedat(bool create) {
 	if (create) {
 		cout << "Creating 'gamedat' files." << endl;
 		if (is_system_path_defined("<PATCH>") && U7exists(PATCH_INITGAME)) {
+			if (Mod_partition::original_actor_source()) Game::set_new_game();
 			restore_gamedat(PATCH_INITGAME);
 		} else {
 			// Flag that we're reading U7 file.

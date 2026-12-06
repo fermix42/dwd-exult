@@ -387,6 +387,8 @@ namespace {
 				op == "key" || op == "move" || op == "interact" || op == "click" || op == "control_at" || op == "target_at"
 				|| op == "spellbook_cast") {
 			min = max = 2;
+		} else if (op == "inspect_npc_registry") {
+			min = max = 2;
 		} else if (op == "teleport") {
 			min = max = 5;
 		} else if (op == "find_objects" || op == "find_actors" || op == "inspect_world") {
@@ -852,7 +854,8 @@ int cli_poll(bool input, void*) {
 			cli_reply(id, true, "\"category\":\"gameplay\",\"status\":\"dispatched\"");
 			ActionQuit(nullptr);
 		} else {
-			auto body = op == "inspect_map_tile" ? cli_map_tile(x, y, in, input) : cli_world(id, op, x, y, in, input);
+			auto body = op == "inspect_map_tile" ? cli_map_tile(x, y, in, input)
+				: op == "inspect_npc_registry" ? cli_npc_registry(x,y) : cli_world(id, op, x, y, in, input);
 			if (!body.empty()) {
 				cli_reply(id, true, body);
 			}

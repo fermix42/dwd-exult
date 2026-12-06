@@ -67,3 +67,34 @@ an unmarked SI owning-map/save round trip also passed11 checks. Exact-source
 receipts follow in separate commits. BG and integrated-candidate coverage remain
 pending. Earlier negative-startup tests exposed an uncaught exception; the current
 native compatibility exception has a dedicated orderly startup refusal path.
+
+## DWD issue3: original actor map assignment
+
+Fresh opt-in initgame archives containing original NPC bytes retain native
+original-format fixups. Before the first Actor::read, bounded `sirnpc.map`
+validation checks format, partition, original initgame SHA-256, exact original
+NPC bytes, native count and complete original ID coverage. Each validated map is
+selected before npcmap lookup, inventory reading or placement. Native unused
+handling remains unchanged. Native Exult-format checkpoint patches retain their
+own actor format; a declared original actor table with changed NPC bytes refuses.
+Saved actor maps remain authoritative on load; the initial table is not reapplied.
+
+The focused fixture overrides campaign functions with explicit no-ops, preserving
+original actor records and native loading/saving. It is not opening/campaign
+validation.20 native checks passed:356 unique registry IDs,267 active placements,
+89 unused/unplaced actors, Avatar/companions on Map01, inventory counts, saved
+Map00 override and roundtrip, plus13 malformed/missing/identity/count/ID/map/source
+rejections. An empty usecode fixture hung in the existing native reader and was
+replaced with valid no-op functions; that failed fixture is retained locally.
+
+`inspect_npc_registry` is a bounded read-only global registry observation. It
+reports native map/XYZ, unused/dead state, schedule, shape and recursive inventory
+count without loading regions, moving actors or resolving screenshot identities.
+The small generated metadata parser accepts bounded ASCII-token JSON objects,
+arrays and nonnegative integers, rejects duplicate keys and limits nesting/nodes.
+A portable SHA-256 implementation verifies the original local resource digest;
+no new library, network service or executable is required.
+
+Original schedule maps, runtime schedule persistence, BG/ordinary SI regression
+and integrated restoration candidate validation remain separate work. No campaign
+or release acceptance follows from these placement checks.

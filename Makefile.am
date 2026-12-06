@@ -60,6 +60,8 @@ EXULTSOURCES =	\
 	cli_driver.h	\
 	cli_map.cc	\
 	mod_partition.cc	\
+	mod_actor_maps.cc	\
+	mod_metadata.h	\
 	mod_partition.h	\
 	cli_world.cc	\
 	cli_world.h	\

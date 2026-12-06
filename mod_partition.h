@@ -17,4 +17,9 @@ bool active();
 // No extraction, directory creation, file replacement or world mutation.
 void validate_archive(const char* filename);
 void validate_working();
+// Fresh opt-in initgame containing original NPC bytes needs native original-format
+// fixups. Validation completes before the first Actor::read or inventory placement.
+bool original_actor_source();
+void prepare_actor_maps(int count);
+int initial_actor_map(int npc, int native_map);
 }

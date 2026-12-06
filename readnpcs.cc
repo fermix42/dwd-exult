@@ -30,6 +30,7 @@
 #include "gamewin.h"
 #include "miscinf.h"
 #include "monsters.h"
+#include "mod_partition.h"
 #include "schedule.h"
 #include "ucmachine.h"
 #include "utils.h"
@@ -61,6 +62,7 @@ void Game_window::read_npcs() {
 		if (nfile.good()) {
 			num_npcs1 = nfile.read2();    // Get counts.
 			num_npcs  = num_npcs1 + nfile.read2();
+			Mod_partition::prepare_actor_maps(num_npcs);
 			main_actor->read(&nfile, 0, false, fix_unused);
 		} else {
 			if (!Game::is_editing()) {

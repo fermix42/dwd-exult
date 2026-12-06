@@ -29,6 +29,7 @@
 #include "gamemap.h"
 #include "gamewin.h"
 #include "monsters.h"
+#include "mod_partition.h"
 #include "monstinf.h"
 #include "npctime.h"
 #include "objiter.h"
@@ -99,7 +100,7 @@ void Actor::read(
 	// For multi-map:
 	int map_num = nfile->read1();
 	if (fix_first) {
-		map_num = 0;
+		map_num = Mod_partition::initial_actor_map(num, 0);
 	}
 	Game_map* npcmap = gwin->get_map(map_num);
 	const int usefun = nfile->read2();    // Get usecode function #.

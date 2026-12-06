@@ -448,3 +448,10 @@ ordinary natural companion gameplay separately verify actual visible speech.
 default1) and `gamedat_fixture` (an existing marked disposable run's `gamedat`
 directory under the same output root). The frontend copies it into the fresh run
 before native startup; it never resumes in place. See test_cli.md for isolation.
+
+`inspect_npc_registry` accepts `offset` (default0) and `limit` (default50,1..200).
+It observes the global registry, including inactive-map and unused actors, and
+returns `total`, `offset`, and `actors` with NPC ID, map/XYZ, unused/dead state,
+native schedule type, shape and recursive inventory count. It does not load chunks,
+select a camera, move actors or certify reachability. An unused unplaced actor can
+report map-1; it is not a missing canonical NPC.
