@@ -464,3 +464,8 @@ This is not footprint intersection, a search-radius result or hidden-region cens
 `scroll_x`, `scroll_y` from native runtime state. It is read-only and available
 while text input owns control, to observe authored scripted remote views. It does
 not change the view or the Avatar and does not certify scene/campaign fidelity.
+
+`inspect_npc_registry` also exposes each actor's `pending_schedule_map`,
+`old_schedule_map` and `duties` (time, type, XYZ and destination map). Map-1 means
+native current-owner semantics or no pending target; it is not a guessed map.
+These observations do not invoke a schedule or advance game time.

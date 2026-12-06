@@ -31,6 +31,7 @@
 #include "miscinf.h"
 #include "monsters.h"
 #include "mod_partition.h"
+#include "mod_schedule.h"
 #include "schedule.h"
 #include "ucmachine.h"
 #include "utils.h"
@@ -63,6 +64,7 @@ void Game_window::read_npcs() {
 			num_npcs1 = nfile.read2();    // Get counts.
 			num_npcs  = num_npcs1 + nfile.read2();
 			Mod_partition::prepare_actor_maps(num_npcs);
+			Mod_schedule::begin_read(num_npcs);
 			main_actor->read(&nfile, 0, false, fix_unused);
 		} else {
 			if (!Game::is_editing()) {
@@ -90,7 +92,7 @@ void Game_window::read_npcs() {
 				Game_object_shared keep;
 				npc->remove_this(&keep);
 				npc->set_schedule_type(Schedule::wait);
-			} else {
+			} else if (!Mod_schedule::active()) {
 				npc->restore_schedule();
 			}
 			cycle_load_palette();
@@ -135,6 +137,12 @@ void Game_window::read_npcs() {
 		set_moving_barge(b);
 	}
 	read_schedules();    // Now get their schedules.
+	if (Mod_schedule::active()) {
+		for (auto& npc : npcs) {
+			Mod_schedule::restore_actor(npc.get());
+			if (npc.get()!=main_actor && !npc->is_unused()) npc->restore_schedule();
+		}
+	}
 	center_view(main_actor->get_tile());
 }
 
@@ -216,20 +224,23 @@ std::unique_ptr<short[]> Set_to_read_schedules(
  *  Read one NPC's schedule.
  */
 
-void Read_a_schedule(IStreamDataSource& sfile, int index, Actor* npc, int entsize, const short* offsets) {
+void Read_a_schedule(IStreamDataSource& sfile, int index, Actor* npc, int entsize, const short* offsets, bool original) {
 	const int cnt = offsets[index] - offsets[index - 1];
 	// Read schedules into this array.
 	Actor::Schedule_list list(cnt);
 	unsigned char        ent[10];
+	int slot=0;
 	if (entsize == 4) {    // U7 format?
 		for (auto& sched : list) {
 			sfile.read(reinterpret_cast<char*>(ent), 4);
 			sched.set4(ent);
+			sched.set_map(Mod_schedule::duty_map(index,offsets[index-1]+slot,slot,true)); ++slot;
 		}
 	} else {    // Exult formats.
 		for (auto& sched : list) {
 			sfile.read(reinterpret_cast<char*>(ent), 8);
 			sched.set8(ent);
+			sched.set_map(Mod_schedule::duty_map(index,offsets[index-1]+slot,slot,original)); ++slot;
 		}
 	}
 	if (npc != nullptr) {    // Store in NPC.
@@ -276,7 +287,7 @@ void Game_window::read_schedules() {
 	for (int i = 0; i < num_npcs - 1; i++) {    // Do each NPC, except Avatar.
 		// Avatar isn't included here.
 		Actor* npc = get_npc(i + 1);
-		Read_a_schedule(*sfile, i + 1, npc, entsize, offsets.get());
+		Read_a_schedule(*sfile, i + 1, npc, entsize, offsets.get(), entsize == 4);
 		cycle_load_palette();
 	}
 	cout.flush();
@@ -329,6 +340,7 @@ void Game_window::write_schedules() {
 			sfile.write(reinterpret_cast<char*>(ent), 8);
 		}
 	}
+	Mod_schedule::write_state();
 }
 
 void Game_window::revert_schedules(Actor* npc) {
@@ -353,5 +365,5 @@ void Game_window::revert_schedules(Actor* npc) {
 	// Seek to the right place
 	sfile.skip(offsets[npc->get_npc_num() - 1] * std::streamoff(entsize));
 
-	Read_a_schedule(sfile, npc->get_npc_num(), npc, entsize, offsets.get());
+	Read_a_schedule(sfile, npc->get_npc_num(), npc, entsize, offsets.get(), true);
 }

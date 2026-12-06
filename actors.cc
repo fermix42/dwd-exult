@@ -56,6 +56,7 @@
 #include "items.h"
 #include "miscinf.h"
 #include "monsters.h"
+#include "mod_schedule.h"
 #include "monstinf.h"
 #include "npcdollinf.h"
 #include "npctime.h"
@@ -1789,7 +1790,7 @@ void Actor::restore_schedule() {
 	// Activate schedule if not in party.
 	if (olist && !is_in_party()) {
 		if (next_schedule != 255 && schedule_type == Schedule::walk_to_schedule) {
-			set_schedule_and_loc(next_schedule, schedule_loc);
+			set_schedule_and_loc(next_schedule, schedule_loc, -1, schedule_map);
 		} else {
 			old_schedule_loc  = schedule_loc;
 			restored_schedule = schedule_type;
@@ -1948,9 +1949,10 @@ void Actor::set_schedule_type(
 
 	// Reset Next Schedule
 	schedule_loc  = Tile_coord(0, 0, 0);
+	schedule_map = -1;
 	next_schedule = 255;
 
-	if (!gmap->is_chunk_read(get_cx(), get_cy())) {
+	if ((Mod_schedule::active() && get_map() != gmap) || !gmap->is_chunk_read(get_cx(), get_cy())) {
 		dormant = true;    // Chunk hasn't been read in yet.
 		if (schedule) {
 			schedule->im_dormant();
@@ -1972,19 +1974,20 @@ void Actor::cache_out() {
 	}
 }
 
-bool Actor::teleport_offscreen_to_schedule(const Tile_coord& dest, int dist) {
+bool Actor::teleport_offscreen_to_schedule(const Tile_coord& dest, int dist, int target_map) {
 	int mapnum = get_map_num();
 	if (mapnum < 0) {
 		mapnum = gmap->get_num();
 	}
 	if ((mapnum != gmap->get_num())
 		|| (!gmap->is_chunk_read(get_cx(), get_cy())
-			&& !gmap->is_chunk_read(dest.tx / c_tiles_per_chunk, dest.ty / c_tiles_per_chunk))) {
+			&& ((target_map >= 0 && target_map != gmap->get_num())
+				|| !gmap->is_chunk_read(dest.tx / c_tiles_per_chunk, dest.ty / c_tiles_per_chunk)))) {
 		// Not on current map, or
 		//   src, dest. are off the screen
 		// Teleport if more than dist tiles from target
-		if (distance(dest) > dist) {
-			move(dest.tx, dest.ty, dest.tz, mapnum);
+		if (distance(dest) > dist || (target_map >= 0 && target_map != mapnum)) {
+			move(dest.tx, dest.ty, dest.tz, target_map >= 0 ? target_map : mapnum);
 			change_frame(get_dir_framenum(Actor::standing));
 		}
 		return true;
@@ -1997,10 +2000,13 @@ bool Actor::teleport_offscreen_to_schedule(const Tile_coord& dest, int dist) {
  */
 
 void Actor::set_schedule_and_loc(int new_schedule_type, const Tile_coord& dest,
-								 int delay) {    // -1 for random delay.
+								 int delay, int target_map) {    // -1 for random delay.
+	if (!Mod_schedule::active()) target_map = -1;
+	if (target_map < 0 && Mod_schedule::active()) target_map = get_map_num();
 	// If NPC already has the target schedule type, is busy, and is
 	// reasonably close to the destination, don't interrupt them.
-	if (schedule && schedule_type == new_schedule_type && schedule->is_busy() && distance(dest) <= 16) {
+	if (schedule && schedule_type == new_schedule_type && schedule->is_busy() && distance(dest) <= 16
+		&& (target_map < 0 || target_map == get_map_num())) {
 		return;    // Let them finish what they're doing.
 	}
 	stop();            // Stop moving.
@@ -2008,18 +2014,20 @@ void Actor::set_schedule_and_loc(int new_schedule_type, const Tile_coord& dest,
 		schedule->ending(new_schedule_type);
 	}
 	old_schedule_loc = dest;
-	if (teleport_offscreen_to_schedule(dest, 12)) {
+	old_schedule_map = target_map;
+	if (teleport_offscreen_to_schedule(dest, 12, target_map)) {
 		set_schedule_type(new_schedule_type);
 		return;
 	}
 	// Going to walk there.
 	schedule_loc  = dest;
+	schedule_map = target_map;
 	next_schedule = new_schedule_type;
 	if (schedule_type == Schedule::walk_to_schedule) {
 		set_action(nullptr);    // Force NPC to go to the right place.
 	}
 	schedule_type = Schedule::walk_to_schedule;
-	schedule      = std::make_unique<Walk_to_schedule>(this, dest, next_schedule, delay);
+	schedule      = std::make_unique<Walk_to_schedule>(this, dest, next_schedule, delay, target_map);
 	dormant       = false;
 	schedule->now_what();
 }
@@ -5119,7 +5127,8 @@ void Npc_actor::update_schedule(
 			return;
 		}
 		if ((schedule_type == sched->get_type() || restored_schedule == sched->get_type())
-			&& old_schedule_loc == sched->get_pos()) {
+			&& old_schedule_loc == sched->get_pos()
+			&& (!Mod_schedule::active() || old_schedule_map == sched->get_map())) {
 			restored_schedule = -1;
 			// Already in it.
 			return;
@@ -5127,8 +5136,9 @@ void Npc_actor::update_schedule(
 	}
 	restored_schedule       = -1;
 	old_schedule_loc        = sched->get_pos();
+	old_schedule_map        = sched->get_map();
 	const Tile_coord newloc = (pos != nullptr) ? *pos : sched->get_pos();
-	set_schedule_and_loc(sched->get_type(), newloc, delay);
+	set_schedule_and_loc(sched->get_type(), newloc, delay, sched->get_map());
 }
 
 /*
@@ -5442,7 +5452,8 @@ bool Npc_actor::schedule_transition_uses_usecode(int hour3) {
         // update_schedule only skips unchanged fallback entries. An explicit
         // entry still reconstructs the schedule, even at the same type/location.
         if ((schedule_type == desired->get_type() || restored_schedule == desired->get_type())
-            && old_schedule_loc == desired->get_pos()) return false;
+            && old_schedule_loc == desired->get_pos()
+            && (!Mod_schedule::active() || old_schedule_map == desired->get_map())) return false;
     }
     return dynamic_cast<Scripted_schedule*>(schedule.get()) != nullptr
         || desired->get_type() >= Schedule::first_scripted_schedule;

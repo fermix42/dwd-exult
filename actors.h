@@ -117,6 +117,8 @@ protected:
 	unsigned char schedule_type;       // Schedule type (Schedule_type).
 	Tile_coord    schedule_loc;        // Location (x,y) of Shedule
 	Tile_coord    old_schedule_loc;    // Location (x,y) of old Shedule
+	int schedule_map = -1;
+	int old_schedule_map = -1;
 	unsigned char next_schedule;       // Used so correct schedule type
 	//   will be saved
 	std::unique_ptr<Schedule>    schedule;             // Current schedule.
@@ -467,8 +469,11 @@ public:
 	// Set new schedule.
 	void set_schedule_type(int new_schedule_type, std::unique_ptr<Schedule> newsched = nullptr);
 	// Change to new schedule at loc
-	virtual void set_schedule_and_loc(int new_schedule_type, const Tile_coord& dest, int delay = -1);
-	bool         teleport_offscreen_to_schedule(const Tile_coord& dest, int dist);
+	virtual void set_schedule_and_loc(int new_schedule_type, const Tile_coord& dest, int delay = -1, int map = -1);
+	int get_pending_schedule_map() const { return schedule_map; }
+	int get_old_schedule_map() const { return old_schedule_map; }
+	void restore_schedule_maps(int pending, int old) { schedule_map=pending; old_schedule_map=old; }
+	bool         teleport_offscreen_to_schedule(const Tile_coord& dest, int dist, int map = -1);
 
 	int get_schedule_type() const {
 		return schedule_type;

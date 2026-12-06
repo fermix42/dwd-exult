@@ -61,6 +61,8 @@ EXULTSOURCES =	\
 	cli_map.cc	\
 	mod_partition.cc	\
 	mod_actor_maps.cc	\
+	mod_schedule.cc	\
+	mod_schedule.h	\
 	mod_metadata.h	\
 	mod_partition.h	\
 	cli_world.cc	\

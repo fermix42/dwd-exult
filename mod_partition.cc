@@ -3,6 +3,9 @@
 #include <config.h>
 #endif
 #include "mod_partition.h"
+#include "mod_schedule.h"
+#include "game.h"
+#include "fnames.h"
 #include "databuf.h"
 #include "utils.h"
 #ifdef HAVE_ZIP_SUPPORT
@@ -18,7 +21,7 @@
 
 namespace Mod_partition {
 namespace {
-constexpr size_t max_marker = 4096;
+constexpr size_t max_marker = 1024*1024;
 using Fields = std::map<std::string, std::string>;
 
 // This marker schema contains only ASCII tokens and nonnegative integers.
@@ -71,12 +74,13 @@ public:
 			if (result.size() >= 6) throw Compatibility_error("unexpected manifest fields");
 		}
 		space();
-		if (pos != text.size() || result.size() != 6) throw Compatibility_error("incomplete manifest");
+		if (text.size()>4096 || pos != text.size() || result.size() != 6) throw Compatibility_error("incomplete manifest");
 		if (result["format_version"] != "i:1" || result["project"] != "s:serpent-isle-restoration")
 			throw Compatibility_error("unsupported manifest format/project");
 		const auto abi = result.find("usecode_abi");
 		if (abi == result.end() || abi->second.compare(0,2,"i:") || abi->second == "i:0")
 			throw Compatibility_error("invalid spatial-state ABI");
+		if (abi->second!="i:1" && abi->second!="i:2") throw Compatibility_error("unsupported spatial-state ABI");
 		for (const char* key : {"partition_sha256", "inputs_sha256", "generator_rules_sha256"}) {
 			const auto it = result.find(key);
 			if (it == result.end() || it->second.size() != 66 || it->second.compare(0,2,"s:")
@@ -90,7 +94,7 @@ public:
 std::string read_marker(const char* name) {
 	IFileDataSource source(name);
 	const size_t length = source.getSize();
-	if (!source.good() || !length || length > max_marker) throw Compatibility_error("missing/oversized manifest");
+	if (!source.good() || !length || length > 4096) throw Compatibility_error("missing/oversized manifest");
 	std::string result(length, '\0');
 	source.read(result.data(), length);
 	if (!source.good()) throw Compatibility_error("truncated manifest");
@@ -99,6 +103,7 @@ std::string read_marker(const char* name) {
 
 std::string folded(std::string name) {
 	for (char& c : name) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+	while (!name.empty() && (name.back()=='.' || name.back()==' ')) name.pop_back();
 	return name;
 }
 
@@ -108,7 +113,7 @@ void record_marker(std::vector<std::string>& markers, std::string value) {
 	markers.push_back(std::move(value));
 }
 
-bool flex_marker(IDataSource& source, std::vector<std::string>& markers) {
+bool flex_marker(IDataSource& source, std::vector<std::string>& markers, const std::string& desired) {
 	if (source.getSize() < 128) return false;
 	source.seek(80);
 	if (source.read4() != 0xffff1a00U) return false;
@@ -123,7 +128,7 @@ bool flex_marker(IDataSource& source, std::vector<std::string>& markers) {
 		source.seek(offset);
 		char name[14] = {};
 		source.read(name,13);
-		if (folded(name) != "sirpart.dat") continue;
+		if (folded(name) != desired) continue;
 		if (length-13 > max_marker) throw Compatibility_error("oversized archive manifest");
 		std::string value(length-13,'\0');
 		source.read(value.data(),value.size());
@@ -149,7 +154,7 @@ void zip_skip(unz_s* zip, size_t length) {
 		zip_read(zip,discard.data(),size); length-=size;
 	}
 }
-void level2_marker(unz_s* zip, size_t size, std::vector<std::string>& markers) {
+void level2_marker(unz_s* zip, size_t size, std::vector<std::string>& markers, const std::string& desired) {
 	bool ended=false;
 	while (size >= 12) {
 		char name[13]={}; zip_read(zip,name,12); size-=12;
@@ -158,7 +163,7 @@ void level2_marker(unz_s* zip, size_t size, std::vector<std::string>& markers) {
 		unsigned char bytes[4]; zip_read(zip,bytes,4); size-=4;
 		const uint32 length=uint32(bytes[0])|(uint32(bytes[1])<<8)|(uint32(bytes[2])<<16)|(uint32(bytes[3])<<24);
 		if (length > size) throw Compatibility_error("invalid level2 member");
-		if (folded(name) == "sirpart.dat") {
+		if (folded(name) == desired) {
 			if (length > max_marker) throw Compatibility_error("oversized archive manifest");
 			std::string value(length,'\0'); zip_read(zip,value.data(),length);
 			record_marker(markers,std::move(value));
@@ -167,7 +172,7 @@ void level2_marker(unz_s* zip, size_t size, std::vector<std::string>& markers) {
 	}
 	if (!ended || size) throw Compatibility_error("invalid level2 terminator");
 }
-void zip_marker(IDataSource& source, std::vector<std::string>& markers) {
+void zip_marker(IDataSource& source, std::vector<std::string>& markers, const std::string& desired) {
 	source.seek(0);
 	unzFile zip = unzOpen(&source);
 	if (!zip || unzGoToFirstFile(zip) != UNZ_OK) throw Compatibility_error("unsupported save archive");
@@ -179,11 +184,11 @@ void zip_marker(IDataSource& source, std::vector<std::string>& markers) {
 			throw Compatibility_error("unreadable ZIP directory");
 		while (!name.empty() && !name.back()) name.pop_back();
 		name=folded(name);
-		if (name != "sirpart.dat" && name != "gamedat") continue;
+		if (name != desired && name != "gamedat") continue;
 		if (info.uncompressed_size > 512U*1024U*1024U) throw Compatibility_error("oversized ZIP gamedat");
 		if (unzOpenCurrentFile(zip) != UNZ_OK) throw Compatibility_error("unreadable ZIP manifest");
 		try {
-			if (name == "gamedat") level2_marker(zip,info.uncompressed_size,markers);
+			if (name == "gamedat") level2_marker(zip,info.uncompressed_size,markers,desired);
 			else {
 				if (info.uncompressed_size > max_marker) throw Compatibility_error("oversized archive manifest");
 				std::string value(info.uncompressed_size,'\0'); zip_read(zip,value.data(),value.size());
@@ -204,18 +209,25 @@ bool active() {
 void validate_archive(const char* filename) {
 	if (!active()) return;
 	const Fields expected=Marker_parser(read_marker(patch_marker)).parse();
-	IFileDataSource source(filename);
-	if (!source.good()) throw Compatibility_error("unreadable save archive");
-	std::vector<std::string> markers;
-	if (!flex_marker(source,markers)) {
+	auto member=[&](const std::string& desired) {
+ IFileDataSource source(filename);
+ if (!source.good()) throw Compatibility_error("unreadable save archive");
+ std::vector<std::string> markers;
+ if (!flex_marker(source,markers,desired)) {
 #ifdef HAVE_ZIP_SUPPORT
-		zip_marker(source,markers);
+  zip_marker(source,markers,desired);
 #else
-		throw Compatibility_error("unsupported save archive");
+  throw Compatibility_error("unsupported save archive");
 #endif
-	}
+ }
+ if (markers.size()!=1) throw Compatibility_error("missing/duplicate archive metadata: "+desired);
+ return markers.front();
+ };
+ std::vector<std::string> markers{member("sirpart.dat")};
 	if (markers.size() != 1 || Marker_parser(markers.front()).parse() != expected)
 		throw Compatibility_error("save belongs to a different or unmarked partition");
+ if (Mod_schedule::active() && !(Game::is_new_game() && std::string(filename)==PATCH_INITGAME))
+  Mod_schedule::validate_state(member("sirsched.dat"),member("schedule.dat"));
 }
 
 void validate_working() {

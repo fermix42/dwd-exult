@@ -141,3 +141,44 @@ The fixture uses no-op campaign overrides; original Moon Eye branches/timing,
 interruption and integrated scenes remain integration checks, not claimed PASS.
 The read-only `view_state` observation reports native viewed/Avatar/camera maps,
 camera NPC ID and scroll coordinates, independently of proximity searches.
+
+## DWD issue4: map-aware original/runtime duties and native persistence
+
+Original `sirsch.map` rows validate against the original schedule resource digest,
+native offsets, exact581-row coverage and NPC associations before Actor::read.
+Native duties carry explicit map targets separately from unchanged original/native
+schedule record bytes. Restoration actor schedule restoration is deferred until
+validated duties and saved target maps have been attached; unused, party, dead and
+native schedule eligibility checks remain native. Inactive actors remain dormant
+under their owning-map schedule state instead of running against a viewed map.
+
+The optional sixth set_new_schedules argument supplies one map per replacement
+duty (scalar for scalar time, exact array cardinality for array time); bad maps or
+cardinality return before mutation. Legacy calls retain existing behavior; opt-in
+same-owner replacements capture the actual actor map. An explicit fourth
+modify_schedule location element supplies a map with atomic duty/location update.
+Type-only changes preserve existing target maps. Revert reloads original duties
+and validated original maps together. Existing intrinsic IDs and guards remain.
+
+Pending, old/restored and busy/unchanged target comparisons include map identity.
+Native offscreen schedule relocation, walk/retry/fallback and arrival handling use
+the explicit destination map. No portal walker, continuous geographic seam,
+pursuit/combat system or quest-flag override is added. Focused tests observe actual
+native arrival, including equalXYZ/differentMap and save/load during a pending
+visible route; they do not establish original visible-route campaign fidelity.
+
+Versioned partition-bound `sirsched.dat` stores live duty maps and pending/old
+maps for the global actor registry. Native actor/schedule bytes still carry XYZ
+and existing control/type state. FLEX and both ZIP writers include the sidecar;
+loads validate actor/count/map coverage against native schedule offsets before
+extraction. Working resume validates the sidecar before fallback/world reading.
+Missing/malformed/incompatible runtime state cannot reset to initial duties.
+Spatial ABI2 requires schedule metadata even if a table is missing; ABI1 remains
+available for earlier isolated engine fixtures. Completed candidates use ABI2.
+
+The expanded ABI2 authored fixture passed36 assertions including cleanup and
+missing-table/working-resume protection:581 original duties including77 Map01, three replacement duties on Map01,
+atomic bad-cardinality refusal, native arrival on both maps, replacement/revert,
+all three archive modes, nine no-replacement refusal cases, pending-map save/load
+and subsequent actual arrival/duty execution. Full campaign/Wait/combat/party/story
+combinations and original replacement branches remain integrated/WP6 checks.

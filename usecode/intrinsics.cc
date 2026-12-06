@@ -24,6 +24,7 @@
 
 #include "game_time.h"
 #include "mod_partition.h"
+#include "mod_schedule.h"
 #include "native_orb_chart.h"
 #include "Audio.h"
 #include "Book_gump.h"
@@ -3608,6 +3609,17 @@ USECODE_INTRINSIC(set_new_schedules) {
 	}
 
 	const size_t count = parms[1].is_array() ? parms[1].get_array_size() : 1;
+	std::vector<int> destination_maps;
+	if (Mod_schedule::active() && parms.size()>5) {
+		const auto& maps=parms[5];
+		if ((parms[1].is_array() && (!maps.is_array() || maps.get_array_size()!=count))
+			|| (!parms[1].is_array() && !maps.is_int())) return no_ret;
+		for (size_t i=0;i<count;++i) {
+			const auto& map=maps.is_array() ? maps.get_elem(i) : maps;
+			if (!map.is_int() || map.get_int_value()<0 || map.get_int_value()>255) return no_ret;
+			destination_maps.push_back(map.get_int_value());
+		}
+	}
 	if (!parms[3].is_array()) {
 		cerr << "set_new_schedules: parameter 4 is not an array!" << endl;
 		num_errors++;
@@ -3695,6 +3707,9 @@ USECODE_INTRINSIC(set_new_schedules) {
 		}
 	}
 
+	if (Mod_schedule::active()) {
+		for (size_t i=0;i<list.size();++i) list[i].set_map(destination_maps.empty() ? actor->get_map_num() : destination_maps[i]);
+	}
 	actor->set_schedules(std::move(list));
 	return no_ret;
 }
@@ -3742,6 +3757,25 @@ USECODE_INTRINSIC(modify_schedule) {
 	const int ty    = parms[3].get_elem(1).get_int_value();
 	// Optional z coordinate (defaults to 0 for backward compatibility).
 	const int tz = (parms[3].get_array_size() >= 3) ? parms[3].get_elem(2).get_int_value() : 0;
+	if (Mod_schedule::active()) {
+		int map=actor->get_map_num();
+		if (parms[3].get_array_size()==4) {
+			const auto& value=parms[3].get_elem(3);
+			if (!value.is_int() || value.get_int_value()<0 || value.get_int_value()>255) return no_ret;
+			map=value.get_int_value();
+		}
+		Actor::Schedule_list list;
+		if (const auto* current=actor->get_schedules()) list=*current;
+		auto found=std::find_if(list.begin(),list.end(),[time](const auto& duty){return duty.get_time()==time;});
+		if (found==list.end()) {
+			list.emplace_back(time,sched,Tile_coord(tx,ty,tz)); list.back().set_map(map);
+		} else {
+			found->set(tx,ty,tz,sched,time);
+			if (parms[3].get_array_size()==4 || found->get_map()<0) found->set_map(map);
+		}
+		actor->set_schedules(std::move(list));
+		return no_ret;
+	}
 
 	actor->set_schedule_time_type(time, sched);
 	actor->set_schedule_time_location(time, tx, ty, tz);

@@ -5945,9 +5945,10 @@ Walk_to_schedule::Walk_to_schedule(
 		Actor*            n,
 		const Tile_coord& d,            // Destination.
 		int               new_sched,    // Schedule when we get there.
-		int               delay         // Msecs, or -1 for random delay.
+		int               delay,        // Msecs, or -1 for random delay.
+		int               map
 		)
-		: Schedule(n), dest(d), new_schedule(new_sched), retries(0), legs(0) {
+		: Schedule(n), dest(d), destination_map(map), new_schedule(new_sched), retries(0), legs(0) {
 	// Delay 0-5 secs.
 	first_delay = delay >= 0 ? delay : (rand() % 5000);
 }
@@ -5973,7 +5974,7 @@ void Walk_to_schedule::now_what() {
 			return;
 		}
 	}
-	if (npc->distance(dest) <= 3) {
+	if (npc->distance(dest) <= 3 && (destination_map < 0 || npc->get_map_num() == destination_map)) {
 		// Close enough!
 		npc->set_schedule_type(new_schedule);
 		return;
@@ -5982,7 +5983,7 @@ void Walk_to_schedule::now_what() {
 									   //   Patterson takes about 30.)
 	{
 		// Going to jump there.
-		npc->move(dest.tx, dest.ty, dest.tz);
+		npc->move(dest.tx, dest.ty, dest.tz, destination_map);
 		// Force actor to sit down/lie down again
 		npc->change_frame(npc->get_dir_framenum(Actor::standing));
 		npc->set_schedule_type(new_schedule);

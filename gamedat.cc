@@ -36,6 +36,7 @@
 #include "gamewin.h"
 #include "listfiles.h"
 #include "mod_partition.h"
+#include "mod_schedule.h"
 #include "party.h"
 #include "scene_layer.h"
 #include "span.h"
@@ -344,6 +345,7 @@ void Game_window::save_gamedat(
 		Mod_partition::validate_working();
 		partition_savefiles.assign(savefiles.begin(),savefiles.end());
 		partition_savefiles.push_back(Mod_partition::working_marker);
+		if (Mod_schedule::active()) partition_savefiles.push_back(Mod_schedule::state_file);
 		savefiles = tcb::span<const char* const>(partition_savefiles.data(),partition_savefiles.size());
 	}
 
@@ -1133,6 +1135,7 @@ bool Game_window::save_gamedat_zip(
 		Mod_partition::validate_working();
 		partition_savefiles.assign(savefiles.begin(),savefiles.end());
 		partition_savefiles.push_back(Mod_partition::working_marker);
+		if (Mod_schedule::active()) partition_savefiles.push_back(Mod_schedule::state_file);
 		savefiles = tcb::span<const char* const>(partition_savefiles.data(),partition_savefiles.size());
 	}
 

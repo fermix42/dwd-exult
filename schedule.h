@@ -851,6 +851,7 @@ public:
  */
 class Walk_to_schedule : public Schedule {
 	Tile_coord dest;            // Where we're going.
+	int destination_map = -1;
 	int        first_delay;     // Starting delay (1/1000's sec.)
 	int        new_schedule;    // Schedule to set when we get there.
 	int        retries;         // # failures at finding path.
@@ -859,7 +860,7 @@ class Walk_to_schedule : public Schedule {
 	void walk_off_screen(TileRect& screen, Tile_coord& goal);
 
 public:
-	Walk_to_schedule(Actor* n, const Tile_coord& d, int new_sched, int delay = -1);
+	Walk_to_schedule(Actor* n, const Tile_coord& d, int new_sched, int delay = -1, int map = -1);
 	void now_what() override;      // Now what should NPC do?
 	void im_dormant() override;    // Just went dormant.
 	// For Usecode intrinsic.
@@ -876,6 +877,7 @@ class Schedule_change {
 	unsigned char                   days = 0x7f;     // A bit for each day (0-6).  We don't
 	//   yet use this.
 	Tile_coord pos;    // Location.
+	int destination_map = -1;    // Explicit opt-in target; -1 keeps native actor map.
 public:
 	Schedule_change() = default;
 
@@ -903,6 +905,8 @@ public:
 	Tile_coord get_pos() const {
 		return pos;
 	}
+	int get_map() const { return destination_map; }
+	void set_map(int map) { destination_map = map; }
 
 	static const char* get_script_name(int ty) {
 		return ty >= Schedule::first_scripted_schedule ? script_names[ty - Schedule::first_scripted_schedule].c_str() : nullptr;

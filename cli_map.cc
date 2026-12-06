@@ -5,6 +5,7 @@
 #include "gamemap.h"
 #include "gamewin.h"
 #include "objiter.h"
+#include "schedule.h"
 #include "ucmachine.h"
 #include <stdexcept>
 
@@ -30,7 +31,16 @@ std::string cli_npc_registry(int offset, int limit) {
 		out << "{\"npc\":" << i << ",\"map\":" << npc->get_map_num() << ",\"x\":" << tile.tx
 			<< ",\"y\":" << tile.ty << ",\"z\":" << tile.tz << ",\"unused\":" << npc->is_unused()
 			<< ",\"dead\":" << npc->is_dead() << ",\"schedule\":" << int(npc->get_schedule_type())
-			<< ",\"shape\":" << npc->get_shapenum() << ",\"inventory_count\":" << npc->count_objects(c_any_shapenum) << '}';
+			<< ",\"shape\":" << npc->get_shapenum() << ",\"inventory_count\":" << npc->count_objects(c_any_shapenum)
+			<< ",\"pending_schedule_map\":" << npc->get_pending_schedule_map() << ",\"old_schedule_map\":" << npc->get_old_schedule_map()
+			<< ",\"duties\":[";
+		bool duty_comma=false;
+		if (const auto* duties=npc->get_schedules()) for (const auto& duty:*duties) {
+			if (duty_comma) out << ','; duty_comma=true;const auto pos=duty.get_pos();
+			out << "{\"time\":" << duty.get_time() << ",\"type\":" << duty.get_type() << ",\"x\":" << pos.tx
+				<< ",\"y\":" << pos.ty << ",\"z\":" << pos.tz << ",\"map\":" << duty.get_map() << '}';
+		}
+		out << "]}";
 	}
 	out << ']'; return out.str();
 }
