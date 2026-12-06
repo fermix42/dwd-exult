@@ -1,0 +1,70 @@
+{
+  "engine_commit": "767a14cfe909065617e4cc5ab40c5b1230b740be",
+  "tracked_source_clean": true,
+  "scope": "Authored synthetic camera Usecode, not original campaign",
+  "checks": [
+    {
+      "name": "690 authored intrinsic selects actual target Map01",
+      "pass": true
+    },
+    {
+      "name": "690 remote view preserves actual Avatar Map00 XYZ",
+      "pass": true
+    },
+    {
+      "name": "set_camera follows target actor on Map01",
+      "pass": true
+    },
+    {
+      "name": "690 authored return restores live Avatar map and camera",
+      "pass": true
+    },
+    {
+      "name": "692 authored intrinsic selects actual target Map01",
+      "pass": true
+    },
+    {
+      "name": "692 remote view preserves actual Avatar Map00 XYZ",
+      "pass": true
+    },
+    {
+      "name": "692 authored return restores live Avatar map and camera",
+      "pass": true
+    },
+    {
+      "name": "787 authored intrinsic selects actual target Map01",
+      "pass": true
+    },
+    {
+      "name": "787 remote view preserves actual Avatar Map00 XYZ",
+      "pass": true
+    },
+    {
+      "name": "787 authored return restores live Avatar map and camera",
+      "pass": true
+    },
+    {
+      "name": "equalXYZ remote actor uses Map01 while Avatar remains Map00",
+      "pass": true
+    },
+    {
+      "name": "equalXYZ return selects Avatar map despite identical chunk coordinates",
+      "pass": true
+    },
+    {
+      "name": "native load restores Avatar camera and owning map",
+      "pass": true
+    }
+  ],
+  "checks_passed": 13,
+  "result": "PASS",
+  "exit_code": 0,
+  "normal_cleanup": true,
+  "executable_sha256": "8b1f5824e2dab8238727dee052464158ff9b55f97fb0f0948de177218f578d1c",
+  "native_images": "Local only; three authored remote captures; actor-view capture visually inspected.",
+  "not_tested": [
+    "Original Moon Eye/camera scenes and timings",
+    "Interruption mid-view",
+    "Integrated campaign fidelity"
+  ]
+}
