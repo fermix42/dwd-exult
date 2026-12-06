@@ -10,6 +10,19 @@ other experiments, or resuming paused work.
 
 ## Default automated gameplay testing
 
+### Restoration compatibility host — owner clarification December6
+
+Use the existing unified CLI for Restoration portability development in a separate
+worktree at `dcf7e4f9f1ffd7a6b02cfbf27235de155ddb3b62`, preceding Restoration
+production engine changes. Verify its provenance and absence of those changes.
+Newer CLI-only diagnostics are authorized if they add no Restoration runtime
+behavior. Preserve current branches, executable, candidate and saves; build this
+authorized baseline normally with isolated outputs. Do not control the owner's
+desktop for gameplay tests or create another test framework. Verify required
+intrinsics, formats and behavior against official source, and exclude unrelated
+DWD enhancements as mod dependencies. CLI-assisted compatibility testing is
+distinct from final owner manual acceptance on an official executable.
+
 Use the integrated unified CLI by default for BG/SI, Keyring/SI Fixes and other
 supported conventional mods: Usecode/scripts, NPCs/schedules/world behavior,
 movement/pathfinding/collision, combat/targeting, inventory/object interactions,
