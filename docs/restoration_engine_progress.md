@@ -204,4 +204,3 @@ origin-array forms, quality/frame exclusion, object origins and omitted-map
 compatibility, plus Avatar/view preservation. Synthetic fixtures are not campaign
 qualification; broader ordinary regressions remain at the integrated checkpoint.
 See `docs/validation/restoration-query-map-execution.json`.
-
