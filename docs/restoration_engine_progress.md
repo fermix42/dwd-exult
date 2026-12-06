@@ -120,3 +120,24 @@ save/load retention. This does not certify all13 original fixups in the integrat
 candidate; remaining original target coverage belongs to integration validation.
 `inspect_map_tile` also reports native objects anchored at the exact queried XY,
 including shape/frame/quality/lift, for this direct observation.
+
+## DWD issue6: authored native remote viewing
+
+Restoration opt-in camera actors select their actual owner map before native
+scroll/loading/rendering. Avatar return includes map identity in the existing
+cache boundary comparison, including equal chunk coordinates on different maps.
+Object-centered set_camera/center_view similarly select the outermost target's
+map before existing cached activation. Legacy view_tile arrays keep their meaning;
+a restoration-only four-element `[x,y,z,map]` location selects an explicit map
+(the existing native view remains XY-centered). No Avatar transfer or alternate
+renderer is involved. Ordinary unmarked behavior remains unchanged.
+
+Thirteen focused assertions passed via real native item activation of authored
+synthetic Usecode, with normal text input holding the remote view for observation.
+They cover set_camera, center_view, explicit mapped view_tile, live Avatar map/XYZ
+preservation, return, equalXYZ/differentMap, and native load's Avatar camera reset.
+Native offscreen images are retained locally and one remote capture was inspected.
+The fixture uses no-op campaign overrides; original Moon Eye branches/timing,
+interruption and integrated scenes remain integration checks, not claimed PASS.
+The read-only `view_state` observation reports native viewed/Avatar/camera maps,
+camera NPC ID and scroll coordinates, independently of proximity searches.

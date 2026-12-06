@@ -130,6 +130,7 @@ class Driver:
    s=self.state();expected=c['state'];ok=all(s.get(k)==v for k,v in expected.items());self.assertions+=1
    if not ok:self.failures+=1
    return {'ok':ok,'category':'inspection','assertion':c.get('label',expected),'expected':expected,'state':s}
+  if op=='view_state':return self.raw(op)
   if op=='inspect_npc_registry':return self.raw(op,int(c.get('offset',0)),int(c.get('limit',50)))
   if op in ('find_objects','find_actors','inspect_world'):
    return self.raw(op,int(c.get('radius',12)),int(c.get('limit',50)),int(c.get('offset',0)),int(c.get('shape',-359)))

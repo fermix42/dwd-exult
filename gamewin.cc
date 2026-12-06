@@ -1171,11 +1171,13 @@ void Game_window::center_view(const Tile_coord& t) {
 void Game_window::set_camera_actor(Actor* a) {
 	if (a == main_actor &&    // Setting back to main actor?
 		camera_actor &&       // Change in chunk?
-		(camera_actor->get_cx() != main_actor->get_cx() || camera_actor->get_cy() != main_actor->get_cy())) {
+		(camera_actor->get_cx() != main_actor->get_cx() || camera_actor->get_cy() != main_actor->get_cy()
+		 || (Mod_partition::active() && camera_actor->get_map() != main_actor->get_map()))) {
 		// Cache out temp. objects.
 		emulate_cache(camera_actor->get_chunk(), main_actor->get_chunk());
 	}
 	camera_actor       = a;
+	if (Mod_partition::active() && a->get_map_num() >= 0) set_map(a->get_map_num());
 	const Tile_coord t = a->get_tile();
 	set_scrolls(t);    // Set scrolling around position,
 	// and read in map there.

@@ -459,3 +459,8 @@ report map-1; it is not a missing canonical NPC.
 `inspect_map_tile` includes `anchored_objects`, the loaded native chunk objects
 whose anchor has exactly the requested XY, with shape, frame, quality and lift.
 This is not footprint intersection, a search-radius result or hidden-region census.
+
+`view_state` reports `view_map`, `avatar_map`, `camera_npc`, `camera_map`,
+`scroll_x`, `scroll_y` from native runtime state. It is read-only and available
+while text input owns control, to observe authored scripted remote views. It does
+not change the view or the Avatar and does not certify scene/campaign fidelity.

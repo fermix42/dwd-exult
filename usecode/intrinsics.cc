@@ -23,6 +23,7 @@
 #endif
 
 #include "game_time.h"
+#include "mod_partition.h"
 #include "native_orb_chart.h"
 #include "Audio.h"
 #include "Book_gump.h"
@@ -3298,6 +3299,8 @@ USECODE_INTRINSIC(set_camera) {
 		Game_object* obj = get_item(parms[0]);
 		if (obj) {
 			const Tile_coord t = obj->get_tile();
+			if (Mod_partition::active() && obj->get_outermost()->get_map_num() >= 0)
+				gwin->set_map(obj->get_outermost()->get_map_num());
 			gwin->center_view(t);
 			activate_cached(t);    // Mar-10-01 - For Test of Love.
 		}
@@ -3317,6 +3320,8 @@ USECODE_INTRINSIC(center_view) {
 	Game_object* obj = get_item(parms[0]);
 	if (obj) {
 		const Tile_coord t = obj->get_tile();
+		if (Mod_partition::active() && obj->get_outermost()->get_map_num() >= 0)
+			gwin->set_map(obj->get_outermost()->get_map_num());
 		gwin->center_view(t);
 		activate_cached(t);    // Mar-10-01 - For Test of Love.
 	}
@@ -3330,6 +3335,11 @@ USECODE_INTRINSIC(view_tile) {
 		return no_ret;
 	} else {
 		t = Tile_coord(parms[0].get_elem(0).get_int_value(), parms[0].get_elem(1).get_int_value(), 0);
+	}
+	if (Mod_partition::active() && parms[0].get_array_size() == 4) {
+		const auto& map = parms[0].get_elem(3);
+		if (!map.is_int() || map.get_int_value() < 0 || map.get_int_value() > 255) return no_ret;
+		gwin->set_map(map.get_int_value());
 	}
 	gwin->center_view(t);
 	return no_ret;

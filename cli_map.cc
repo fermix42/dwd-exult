@@ -8,6 +8,16 @@
 #include "ucmachine.h"
 #include <stdexcept>
 
+std::string cli_view_state() {
+	auto* w=Game_window::get_instance(); auto* camera=w->get_camera_actor(); auto* avatar=w->get_main_actor();
+	std::ostringstream out;
+	out << "\"category\":\"inspection\",\"view_map\":" << w->get_map()->get_num()
+		<< ",\"avatar_map\":" << avatar->get_map_num() << ",\"camera_npc\":" << (camera ? camera->get_npc_num() : -1)
+		<< ",\"camera_map\":" << (camera ? camera->get_map_num() : -1)
+		<< ",\"scroll_x\":" << w->get_scrolltx() << ",\"scroll_y\":" << w->get_scrollty();
+	return out.str();
+}
+
 std::string cli_npc_registry(int offset, int limit) {
 	auto* w=Game_window::get_instance();
 	if (offset<0 || offset>w->get_num_npcs() || limit<1 || limit>200) throw std::runtime_error("invalid_registry_bounds");

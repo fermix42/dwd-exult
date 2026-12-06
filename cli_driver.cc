@@ -403,7 +403,7 @@ namespace {
 			min = 1;
 			max = 2;
 		} else if (
-				op != "state" && op != "ui_state" && op != "exit" && op != "continue" && op != "dismiss" && op != "combat"
+				op != "state" && op != "ui_state" && op != "view_state" && op != "exit" && op != "continue" && op != "dismiss" && op != "combat"
 				&& op != "test_exposure" && op != "test_orb_chart_item" && op != "test_virtue_case"
 				&& op != "test_virtue_case_labels" && op != "test_case_commission_food" && op != "test_case_commission_start"
 				&& op != "text_effects" && op != "case_breadcrumbs_state" && op != "case_commission_state"
@@ -855,7 +855,8 @@ int cli_poll(bool input, void*) {
 			ActionQuit(nullptr);
 		} else {
 			auto body = op == "inspect_map_tile" ? cli_map_tile(x, y, in, input)
-				: op == "inspect_npc_registry" ? cli_npc_registry(x,y) : cli_world(id, op, x, y, in, input);
+				: op == "inspect_npc_registry" ? cli_npc_registry(x,y)
+				: op == "view_state" ? cli_view_state() : cli_world(id, op, x, y, in, input);
 			if (!body.empty()) {
 				cli_reply(id, true, body);
 			}
