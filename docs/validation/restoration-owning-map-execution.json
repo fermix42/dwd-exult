@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "tested_engine_commit": "d9d774f76a870d36b48ec24de854e86c400306d7",
+  "tested_engine_tree": "49e7a19585b0dbe34e8f5290180f2ad07cd0c230",
+  "tracked_source_clean": true,
+  "scope": "Native synthetic inactive-map loading; not campaign validation",
+  "executable_sha256": "6d214a5775cb391821507ae2eac40b4b2e5f42f94b2226a8978465a2137c6291",
+  "checks": [
+    {
+      "name": "active map baseline has no roof at shared coordinates",
+      "pass": true
+    },
+    {
+      "name": "inactive normal roof metadata belongs to Map1",
+      "pass": true
+    },
+    {
+      "name": "remote normal roof does not contaminate active map",
+      "pass": true
+    },
+    {
+      "name": "inactive snow roof metadata belongs to Map2",
+      "pass": true
+    },
+    {
+      "name": "remote snow roof does not contaminate active map",
+      "pass": true
+    },
+    {
+      "name": "normal roof metadata survives other-map loading",
+      "pass": true
+    },
+    {
+      "name": "remote loading preserves actual Avatar coordinates map and input owner",
+      "pass": true
+    },
+    {
+      "name": "reverse direction loads owner metadata without changing active map",
+      "pass": true
+    },
+    {
+      "name": "reverse direction does not contaminate viewed map",
+      "pass": true
+    },
+    {
+      "name": "repeated explicit reads preserve owner metadata",
+      "pass": true
+    },
+    {
+      "name": "save load preserves active map and rebuilt remote metadata",
+      "pass": true
+    }
+  ],
+  "checks_passed": 11,
+  "result": "PASS",
+  "exit_code": 0,
+  "normal_cleanup": true,
+  "build": "Ordinary Release/x64 v143, same Exult solution/object tree and build-playable executable; no alternate engine",
+  "not_tested": [
+    "Cross-chunk edge/light combination coverage",
+    "Converted restoration candidate",
+    "Moon Eye remote view script behavior",
+    "Full ordinary BG/SI regression suite",
+    "Campaign fidelity"
+  ],
+  "retained_failures": "Earlier fixture save failed because its new Map2 directory was absent from the older checkpoint; fixture prerequisite corrected, failed evidence retained locally."
+}
