@@ -1,5 +1,14 @@
 # Restoration engine prerequisites — implementation progress
 
+Restoration's permanent owner objective is a standalone mod for official Exult.
+This fork remains a development/reference host. The focused upstream audit in the
+Restoration repository's `docs/OFFICIAL_EXULT_COMPATIBILITY.md` separates native
+and ordinary-mod replacements from genuinely generic engine gaps. The working
+candidate is preserved; no engine/resource change is made by this source audit.
+Unmodified upstream runtime qualification is a required future gate, NOT TESTED.
+Track the compatibility strategy in Restoration issue12; current DWD prerequisite
+implementation status does not establish official-version support.
+
 Owner-playtest regression11 is corrected in Restoration source
 `4c1299970131a7921d96b21f07fbf363bdba7167`: storm/reunion callers explicitly bind
 Map00 and original Dupre/Shamino Wait placeholders retain Map00. Engine schedule
