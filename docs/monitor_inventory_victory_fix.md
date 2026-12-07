@@ -63,3 +63,12 @@ The validation receipt records exact test/binary provenance and installation
 preservation separately. Existing ground items are not removed from any save.
 The existing offscreen speech correction remains in the source ancestry. No
 release, tag or default-branch merge is implied.
+
+## Installed candidate receipt
+
+[Exact-build and preservation receipt](validation/monitor_inventory_victory.json):
+40 focused checks and6 installed-executable checks pass. Build source is
+`05684d4b2b3a35ed2a96f0ad402edfb3f4189175`; later receipt/documentation commits
+do not change that executable. All3,124 other pre-existing installed files are
+byte-identical. Only Exult.exe and local-build.json changed; their originals are
+backed up. Installed smoke checks use disposable fresh/mod and copied-owner state.

@@ -1,0 +1,308 @@
+{
+  "date": "2026-12-06",
+  "timezone": "America/Phoenix",
+  "status": "PASS",
+  "unpublished_owner_candidate": true,
+  "build_source_revision": "05684d4b2b3a35ed2a96f0ad402edfb3f4189175",
+  "executable_sha256": "5595c8dc7b17e27d98e029ecc3d03c90e3265f6f664eb814fd86a2ba407051be",
+  "upstream_weapon_swap_backport": "c280e76db3333e2d86a74495acc2ab28d3374f36",
+  "production_changes": [
+    "Exact upstream non-party inventory retention fix",
+    "Native game-aware background-track cleanup with no-track guard"
+  ],
+  "mod_resources_changed": false,
+  "synthesizer_implementations_changed": false,
+  "desktop_control_used": false,
+  "focused_runs": [
+    {
+      "run": "monitor-final-OPL3Stereo-b",
+      "driver": "OPL3Stereo",
+      "checks": [
+        {
+          "check": "original tower guard is present and has a weapon",
+          "pass": true
+        },
+        {
+          "check": "original tower guard retains unreadied inventory",
+          "pass": true
+        },
+        {
+          "check": "original walk reaches Monitor approach",
+          "pass": true
+        },
+        {
+          "check": "original weather is clear",
+          "pass": true
+        },
+        {
+          "check": "original victory uses native SI track6",
+          "pass": true
+        },
+        {
+          "check": "original victory survives background ticks for at least4 seconds",
+          "pass": true
+        },
+        {
+          "check": "original guard and retained unreadied items persist after save/load",
+          "pass": true
+        },
+        {
+          "check": "original normal engine cleanup",
+          "pass": true
+        },
+        {
+          "check": "original MIDI sequence completes without active-track stop",
+          "pass": true
+        },
+        {
+          "check": "original no dynamic NPC weapon-swap inventory spills",
+          "pass": true
+        },
+        {
+          "check": "restoration tower guard is present and has a weapon",
+          "pass": true
+        },
+        {
+          "check": "restoration tower guard retains unreadied inventory",
+          "pass": true
+        },
+        {
+          "check": "restoration walk reaches Monitor approach",
+          "pass": true
+        },
+        {
+          "check": "restoration weather is clear",
+          "pass": true
+        },
+        {
+          "check": "restoration victory uses native SI track6",
+          "pass": true
+        },
+        {
+          "check": "restoration victory survives background ticks for at least4 seconds",
+          "pass": true
+        },
+        {
+          "check": "restoration guard and retained unreadied items persist after save/load",
+          "pass": true
+        },
+        {
+          "check": "restoration normal engine cleanup",
+          "pass": true
+        },
+        {
+          "check": "restoration MIDI sequence completes without active-track stop",
+          "pass": true
+        },
+        {
+          "check": "restoration no dynamic NPC weapon-swap inventory spills",
+          "pass": true
+        }
+      ],
+      "observations": {
+        "original": {
+          "guard_count": 1,
+          "last_observed_playing_seconds": 5.135,
+          "native_end_state_observed": true,
+          "victory_stop_events": [
+            {
+              "event": "music_stop",
+              "requested": 6,
+              "active": -1
+            }
+          ],
+          "dynamic_npc_spills": 0,
+          "normal_cleanup": true,
+          "exit_code": 0
+        },
+        "restoration": {
+          "guard_count": 1,
+          "last_observed_playing_seconds": 5.107,
+          "native_end_state_observed": true,
+          "victory_stop_events": [
+            {
+              "event": "music_stop",
+              "requested": 6,
+              "active": -1
+            }
+          ],
+          "dynamic_npc_spills": 0,
+          "normal_cleanup": true,
+          "exit_code": 0
+        }
+      },
+      "pass": true
+    },
+    {
+      "run": "monitor-final-OriginalOPL2-b",
+      "driver": "OriginalOPL2",
+      "checks": [
+        {
+          "check": "original tower guard is present and has a weapon",
+          "pass": true
+        },
+        {
+          "check": "original tower guard retains unreadied inventory",
+          "pass": true
+        },
+        {
+          "check": "original walk reaches Monitor approach",
+          "pass": true
+        },
+        {
+          "check": "original weather is clear",
+          "pass": true
+        },
+        {
+          "check": "original victory uses native SI track6",
+          "pass": true
+        },
+        {
+          "check": "original victory survives background ticks for at least4 seconds",
+          "pass": true
+        },
+        {
+          "check": "original guard and retained unreadied items persist after save/load",
+          "pass": true
+        },
+        {
+          "check": "original normal engine cleanup",
+          "pass": true
+        },
+        {
+          "check": "original MIDI sequence completes without active-track stop",
+          "pass": true
+        },
+        {
+          "check": "original no dynamic NPC weapon-swap inventory spills",
+          "pass": true
+        },
+        {
+          "check": "restoration tower guard is present and has a weapon",
+          "pass": true
+        },
+        {
+          "check": "restoration tower guard retains unreadied inventory",
+          "pass": true
+        },
+        {
+          "check": "restoration walk reaches Monitor approach",
+          "pass": true
+        },
+        {
+          "check": "restoration weather is clear",
+          "pass": true
+        },
+        {
+          "check": "restoration victory uses native SI track6",
+          "pass": true
+        },
+        {
+          "check": "restoration victory survives background ticks for at least4 seconds",
+          "pass": true
+        },
+        {
+          "check": "restoration guard and retained unreadied items persist after save/load",
+          "pass": true
+        },
+        {
+          "check": "restoration normal engine cleanup",
+          "pass": true
+        },
+        {
+          "check": "restoration MIDI sequence completes without active-track stop",
+          "pass": true
+        },
+        {
+          "check": "restoration no dynamic NPC weapon-swap inventory spills",
+          "pass": true
+        }
+      ],
+      "observations": {
+        "original": {
+          "guard_count": 1,
+          "last_observed_playing_seconds": 5.018,
+          "native_end_state_observed": true,
+          "victory_stop_events": [
+            {
+              "event": "music_stop",
+              "requested": 6,
+              "active": -1
+            }
+          ],
+          "dynamic_npc_spills": 0,
+          "normal_cleanup": true,
+          "exit_code": 0
+        },
+        "restoration": {
+          "guard_count": 1,
+          "last_observed_playing_seconds": 5.013,
+          "native_end_state_observed": true,
+          "victory_stop_events": [
+            {
+              "event": "music_stop",
+              "requested": 6,
+              "active": -1
+            }
+          ],
+          "dynamic_npc_spills": 0,
+          "normal_cleanup": true,
+          "exit_code": 0
+        }
+      },
+      "pass": true
+    }
+  ],
+  "focused_checks": 40,
+  "focused_failures": 0,
+  "installed_host_checks": [
+    {
+      "check": "fresh installed conventional mod Usecode selected",
+      "pass": true
+    },
+    {
+      "check": "fresh fresh Map01 startup",
+      "pass": true
+    },
+    {
+      "check": "fresh normal engine cleanup",
+      "pass": true
+    },
+    {
+      "check": "owner-copy installed conventional mod Usecode selected",
+      "pass": true
+    },
+    {
+      "check": "owner-copy preserved owner fixture resumes Map00",
+      "pass": true
+    },
+    {
+      "check": "owner-copy normal engine cleanup",
+      "pass": true
+    }
+  ],
+  "preservation": {
+    "existing_files_checked": 3126,
+    "unchanged_existing_files": 3124,
+    "changed_existing_files": [
+      "Exult.exe",
+      "local-build.json"
+    ],
+    "unexpected_changes": [],
+    "config_byte_identical": true,
+    "existing_settings_mods_saves_data_dlls_unchanged": true,
+    "prior_executable_and_provenance_backed_up": true,
+    "backup_relative_path": "backups/monitor-inventory-victory-20261206-05684d4b2",
+    "post_installed_smoke_reverified": true
+  },
+  "fixture_scope": "Disposable marked original SI and Restoration copies; relevant superchunk dynamic state reset from matching initial resources; synthetic geographic setup followed by normal engine walking, spawn Usecode, equipment and save/load. Native victory playback is started directly through Audio::game_music, not an actual combat win.",
+  "not_tested": [
+    "Audible listening on owner output device",
+    "Actual combat-win trigger in this focused run",
+    "MT-32/OGG playback",
+    "Full campaign and Silver Seed fidelity",
+    "New local Avatar/party overflow check (exact upstream branch preserved; upstream reported coverage)"
+  ],
+  "accepted_evidence_retained": "Earlier passing and failed/incomplete diagnostic runs remain local; no cancelled or failed run is counted as PASS.",
+  "restoration_policy": "General optional-host corrections, not Restoration engine contracts. Official executable acceptance and owner map-separation fidelity remain separate pending gates."
+}
