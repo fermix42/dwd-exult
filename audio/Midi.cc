@@ -17,6 +17,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 */
 
 // Includes Pentagram headers so we must include pent_include.h
+#include "cli_driver.h"
 #include "pent_include.h"
 
 #include "Midi.h"
@@ -557,6 +558,10 @@ void MyMidiPlayer::load_timbres() {
 }
 
 void MyMidiPlayer::stop_music(bool quitting) {
+	if (cli_enabled && current_track >= 0) {
+		std::cout << "@OBS {\"event\":\"music_stop\",\"requested\":" << std::dec << current_track
+			<< ",\"active\":" << get_current_track() << "}" << std::endl;
+	}
 	if (!ogg_enabled && !midi_driver && !quitting && !init_device(false)) {
 		return;
 	}

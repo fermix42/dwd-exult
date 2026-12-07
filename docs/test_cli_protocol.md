@@ -440,7 +440,9 @@ State exposes `weather`, `music_track`, `music_playing`, and
 `music_requested_track`. Natural sequence completion retains the requested track
 while reporting inactive playback; explicit stop clears it. Actor inspection
 adds recursive `inventory_count` and direct `unreadied_inventory_count`.
-Isolated CLI `@OBS` events identify weapon-swap drops and food/gold creation.
+Isolated CLI `@OBS` events identify weapon-swap drops, food/gold creation, and
+explicit music stops with requested/actually-active track IDs. The latter
+distinguishes post-completion cleanup from stopping an active sequence.
 
 `teleport` is isolated synthetic setup using ordinary party teleportation. It
 accepts map, x/y/z, and `activate_eggs` (false by default), and invalidates refs.

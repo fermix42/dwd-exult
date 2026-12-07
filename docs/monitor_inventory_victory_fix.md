@@ -44,11 +44,14 @@ subsequent walking, egg usecode, equipment, music and save/load run normally.
 The test checks a real armed tower guard with unreadied items, retains those
 items after save/load, and observes no new dynamic-NPC weapon-swap spills.
 Movement outcomes are inspected; the initial guard activation can interrupt a
-waypoint, while arrival at the final Monitor approach is required.
+waypoint; bounded native retries are allowed, while arrival at both waypoints is
+required.
 
 Enhanced OPL3 Stereo and Original OPL2 playback checks observe native SI track6
 surviving background ticks and completing naturally, with the requested track
-retained after native MIDI playback ends. Pre-fix playback stopped after about
+retained after native MIDI playback ends, or a CLI stop trace proving that the
+sequence was already inactive before cleanup cleared that ID. No active victory
+sequence may be stopped. Pre-fix playback stopped after about
 0.8..3.3 seconds; fixed sequences finish around5 seconds. Tests use SDL dummy
 audio, not the owner's desktop/audio device. Actual combat wins and audible
 listening are not certified by this focused playback test. MT-32/OGG playback,

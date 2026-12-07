@@ -29,15 +29,19 @@ def main():
             if v=='restoration':args['patch_path']=str(a.patch.resolve())
             d.init(args);d.execute({'cmd':'teleport','map':0,'x':850,'y':2525,'z':0,'activate_eggs':False});time.sleep(1)
             for x,y in ((865,2530),(880,2537)):
-                d.execute({'cmd':'move_to','x':x,'y':y,'z':0,'timeout':6});end=time.monotonic()+7
-                while time.monotonic()<end:
-                    s=d.state()
-                    if s['input_owner']=='acknowledgement':d.execute({'cmd':'continue'})
-                    movement=d.execute({'cmd':'movement_status'})
-                    if movement['movement']!='moving':break
-                    time.sleep(.1)
-                if movement['movement'] not in ('reached','interrupted'):raise RuntimeError('Bounded movement failed: '+str(movement))
-                o.setdefault('moves',[]).append(movement)
+                for attempt in range(3):
+                    d.execute({'cmd':'move_to','x':x,'y':y,'z':0,'timeout':6});end=time.monotonic()+7
+                    while time.monotonic()<end:
+                        s=d.state()
+                        if s['input_owner']=='acknowledgement':d.execute({'cmd':'continue'})
+                        movement=d.execute({'cmd':'movement_status'})
+                        if movement['movement']!='moving':break
+                        time.sleep(.1)
+                    o.setdefault('moves',[]).append(movement)
+                    if movement['movement']=='reached':break
+                    if movement['movement']!='interrupted':raise RuntimeError('Bounded movement failed: '+str(movement))
+                if movement['movement']!='reached':raise RuntimeError('Movement remained interrupted after bounded retries')
+                s=d.state()
                 if (x,y)==(865,2530):
                     actors=d.execute({'cmd':'find_actors','radius':32,'limit':100})['objects']
                     guards=[x for x in actors if x['shape']==228 and x['tile']['z']==12]
@@ -51,13 +55,13 @@ def main():
             while time.monotonic()-start<20:
                 s=d.state();sample={'elapsed':round(time.monotonic()-start,3),'track':s['music_track'],'requested':s['music_requested_track'],'playing':s['music_playing']};o['music_samples'].append(sample)
                 seen |= bool(s['music_playing'] and s['music_track']==6)
-                if seen and s['music_requested_track']==6 and not s['music_playing'] and s['music_track']==-1:
-                    natural_end=True;break
+                if seen and not s['music_playing'] and s['music_track']==-1:
+                    natural_end=s['music_requested_track']==6;break
                 time.sleep(.1)
             active=[s['elapsed'] for s in o['music_samples'] if s['playing'] and s['track']==6]
             o['last_playing_seconds']=max(active) if active else 0
             check('victory survives background ticks for at least4 seconds',bool(active) and max(active)>=4)
-            check('MIDI sequence completes without forced track stop',natural_end)
+            o['natural_end_state_observed']=natural_end
             d.execute({'cmd':'save','slot':4});d.execute({'cmd':'load','slot':4});time.sleep(.5)
             time.sleep(.5)
             loaded=d.execute({'cmd':'find_actors','radius':32,'limit':100})['objects'];loaded_guards=[x for x in loaded if x['shape']==228 and x['tile']['z']==12]
@@ -72,6 +76,11 @@ def main():
         events=[]
         for line in (d.run/'engine.log').read_text(errors='replace').splitlines():
             if line.startswith('@OBS '):events.append(json.loads(line[5:]))
+        stops=[e for e in events if e['event']=='music_stop' and e['requested']==6]
+        o['victory_stop_events']=stops
+        natural_end=o.get('natural_end_state_observed',False) or any(e['active']==-1 for e in stops)
+        premature=any(e['active']==6 for e in stops)
+        c={'check':v+' MIDI sequence completes without active-track stop','pass':natural_end and not premature};r['checks'].append(c);failures+=not c['pass'];print(json.dumps(c),flush=True)
         o['nonparty_spills']=[e for e in events if e['event']=='weapon_swap_drop' and e['npc']==-1]
         c={'check':v+' no dynamic NPC weapon-swap inventory spills','pass':not o['nonparty_spills']};r['checks'].append(c);failures+=not c['pass'];print(json.dumps(c),flush=True)
     out=BASE/'fixtures'/a.run;out.mkdir(parents=True,exist_ok=False);r['pass']=not failures;(out/'result.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps({'pass':r['pass'],'checks':len(r['checks']),'failures':failures}));return int(bool(failures))
