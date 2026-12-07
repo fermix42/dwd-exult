@@ -168,7 +168,10 @@ namespace {
 			int          points = 0, shape = 0;
 			Game_object* weapon = nullptr;
 			auto*        wi     = n->get_weapon(points, shape, weapon);
-			out << ",\"food\":" << n->get_property(Actor::food_level) << ",\"npc\":" << n->get_npc_num() << ",\"health\":" << n->get_property(Actor::health)
+			out << ",\"strength\":" << n->get_property(Actor::strength)
+                << ",\"dexterity\":" << n->get_property(Actor::dexterity)
+                << ",\"intelligence\":" << n->get_property(Actor::intelligence)
+                << ",\"food\":" << n->get_property(Actor::food_level) << ",\"npc\":" << n->get_npc_num() << ",\"health\":" << n->get_property(Actor::health)
 				<< ",\"schedule\":" << int(n->get_schedule_type())
                 << ",\"scheduled_type_at_calendar\":" << (planned ? int(planned->get_type()) : -1)
                 << ",\"effective_schedule\":" << (schedule ? schedule->get_actual_type(n) : n->get_schedule_type())
@@ -776,6 +779,18 @@ std::string cli_world(int sequence, const std::string& op, int x, int y, std::is
             }
         }
         if (sx < 0) throw std::runtime_error("object_occluded_or_offscreen");
+        // Native map drops place the sprite hotspot, not the grabbed pixel.
+        // Preserve the native grab offset when aiming at the requested tile.
+        if (source) {
+            int gx=sx, gy=sy, px=0, py=0;
+            if (!w->get_gump_man()->map_game_to_gump(source,sx,sy,gx,gy))
+                throw std::runtime_error("source_gump_mapping_unavailable");
+            source->get_shape_location(o.get(),px,py);
+            dx += gx-px; dy += gy-py;
+        }
+        if (dx<0 || dy<0 || dx>=win->get_full_width() || dy>=win->get_full_height()
+            || w->get_gump_man()->find_gump(dx,dy))
+            throw std::runtime_error("drop_target_occluded_or_offscreen");
         cli_reply(sequence, true, "\"category\":\"gameplay\",\"status\":\"dispatched\"");
         if (w->start_dragging(sx, sy)) { w->drag(dx, dy); w->drop_dragged(dx, dy, true); }
         return {};

@@ -36,6 +36,7 @@
 #include "ShortcutBar_gump.h"
 #include "Sign_gump.h"
 #include "actions.h"
+#include "cli_driver.h"
 #include "animate.h"
 #include "barge.h"
 #include "cheat.h"
@@ -2559,6 +2560,7 @@ USECODE_INTRINSIC(start_speech) {
 			show_npc_face(sh, fr);
 			int x;
 			int y;    // Wait for click.
+			Cli_speech_scope cli_speech;
 			Get_click(x, y, Mouse::hand);
 			remove_npc_face(sh);
 		}

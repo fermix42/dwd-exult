@@ -11,6 +11,17 @@ void               cli_require_write_path(const std::string&);
 bool               cli_config_isolated(const std::string&);
 void               cli_cleanup_complete(bool cancelled);
 extern void*       cli_input_paint;
+extern bool        cli_speech_ack;
+
+struct Cli_speech_scope {
+    bool saved;
+    Cli_speech_scope() : saved(cli_speech_ack) {
+        if (cli_enabled) cli_speech_ack=true;
+    }
+    ~Cli_speech_scope() {
+        if (cli_enabled) cli_speech_ack=saved;
+    }
+};
 
 struct Cli_input_scope {
 	void* saved;
