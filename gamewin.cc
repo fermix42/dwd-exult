@@ -261,8 +261,8 @@ void Background_noise::handle_event(unsigned long curtime, uintptr udata) {
 	// Tests to see if background sfx tracks are playing,
 	// possible when the game has been restored
 	// and the Audio option was changed from OGG/MT32 to something else
-	if (player && !play_bg_tracks
-		&& ((player->get_current_track() >= 4 && player->get_current_track() <= 7) || player->get_current_track() == 52)) {
+	if (player && !play_bg_tracks && player->get_current_track() >= 0
+		&& gwin->is_background_track(player->get_current_track())) {
 		player->stop_music();
 	}
 	Main_actor* ava = gwin->get_main_actor();

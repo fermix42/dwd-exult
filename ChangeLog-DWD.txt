@@ -3,6 +3,19 @@ Version History
 ==================================================
 
 Unreleased changes (after 1.0.0-rc.2)
+Date: December 6, 2026 (America/Phoenix)
+
+    - Backport upstream Exult c280e76db3333e2d86a74495acc2ab28d3374f36:
+      non-party NPCs retain items displaced while readying weapons, preventing
+      Monitor pikemen from spilling inventory at each spawn. Avatar and party
+      overflow behavior is preserved.
+    - Identify ambient music using native game-specific track conversion, so SI
+      victory music is not mistaken for BG outdoor ambience and stopped.
+      Synthesizer implementations and player music selections are unchanged.
+    - Add opt-in isolated CLI dummy-audio playback and read-only music/inventory
+      observations. Normal gameplay does not activate CLI diagnostics.
+      See docs/monitor_inventory_victory_fix.md for focused validation.
+
 Date: November 5, 2026 (America/Phoenix)
 
     - Hide distant ambient world text instead of clamping it into the view.

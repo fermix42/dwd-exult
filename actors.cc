@@ -24,6 +24,7 @@
 #endif
 
 #include "actors.h"
+#include "cli_driver.h"
 
 #include "Astar.h"
 #include "Audio.h"
@@ -686,6 +687,8 @@ bool Actor::ready_best_weapon() {
 		if (drop.tx == -1) {
 			drop = pos;
 		}
+        if (cli_enabled) std::cout << "@OBS {\"event\":\"weapon_swap_drop\",\"npc\":" << std::dec << get_npc_num()
+            << ",\"shape\":" << obj->get_shapenum() << ",\"map\":" << get_map_num() << ",\"x\":" << drop.tx << ",\"y\":" << drop.ty << ",\"z\":" << drop.tz << "}" << std::endl;
 		obj->move(drop.tx, drop.ty, drop.tz, get_map_num());
 		Audio::get_ptr()->play_sound_effect(Audio::game_sfx(74));
 	};

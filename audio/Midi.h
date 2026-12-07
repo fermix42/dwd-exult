@@ -38,6 +38,7 @@ namespace Pentagram {
 
 class MyMidiPlayer : nonreplicatable {
 	friend class SoundTester;
+    friend class CliDriver; // Read-only playback diagnostics in explicit CLI mode.
 
 public:
 	enum TimbreLibrary {

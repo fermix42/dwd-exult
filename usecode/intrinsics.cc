@@ -36,6 +36,7 @@
 #include "ShortcutBar_gump.h"
 #include "Sign_gump.h"
 #include "actions.h"
+#include "cli_driver.h"
 #include "animate.h"
 #include "barge.h"
 #include "cheat.h"
@@ -516,6 +517,14 @@ USECODE_INTRINSIC(get_party_list) {
 USECODE_INTRINSIC(create_new_object) {
 	// create_new_object(shapenum).   Stores it in 'last_created'.
 	const int                shapenum = parms[0].get_int_value();
+    if (cli_enabled && (shapenum==377 || shapenum==644)) {
+        auto* caller=this->frame ? this->frame->caller_item.get() : nullptr;
+        const Tile_coord origin=caller ? caller->get_tile() : Tile_coord(-1,-1,-1);
+        std::cout << "@OBS {\"event\":\"usecode_item_creation\",\"function\":" << std::dec << (this->frame ? this->frame->function->id : -1)
+                  << ",\"shape\":" << shapenum << ",\"caller_x\":" << origin.tx << ",\"caller_y\":" << origin.ty << ",\"caller_z\":" << origin.tz
+                  << ",\"view_map\":" << gwin->get_map()->get_num() << ",\"weather\":" << gwin->get_effects()->get_weather() << "}" << std::endl;
+    }
+
 	const Game_object_shared obj      = create_object(shapenum, false);
 	Usecode_value            u(obj.get());
 	return u;
@@ -526,6 +535,14 @@ USECODE_INTRINSIC(create_new_object2) {
 	// Pretty sure this is for creating monsters with equipment!
 
 	const int shapenum = parms[0].get_int_value();
+    if (cli_enabled && (shapenum==377 || shapenum==644)) {
+        auto* caller=this->frame ? this->frame->caller_item.get() : nullptr;
+        const Tile_coord origin=caller ? caller->get_tile() : Tile_coord(-1,-1,-1);
+        std::cout << "@OBS {\"event\":\"usecode_item_creation\",\"function\":" << std::dec << (this->frame ? this->frame->function->id : -1)
+                  << ",\"shape\":" << shapenum << ",\"caller_x\":" << origin.tx << ",\"caller_y\":" << origin.ty << ",\"caller_z\":" << origin.tz
+                  << ",\"view_map\":" << gwin->get_map()->get_num() << ",\"weather\":" << gwin->get_effects()->get_weather() << "}" << std::endl;
+    }
+
 	const int frame    = (parms.size() >= 3) ? parms[2].get_int_value() : -1;
 
 	// Create regular object, and equip if monster.

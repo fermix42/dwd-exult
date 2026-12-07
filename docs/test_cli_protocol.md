@@ -426,3 +426,23 @@ calls the timer handler, advances calendar/quest progress, assigns the preferenc
 or installs another timing service. The command is unavailable in normal gameplay.
 Use the real Options controls to change duration. Existing renderer fixtures and
 ordinary natural companion gameplay separately verify actual visible speech.
+
+## Focused Monitor and music diagnostics (unpublished)
+
+`init` accepts `audio: true` with `music_driver: OPL3Stereo`, `OriginalOPL2` or
+`FMOpl` for opt-in synthesis through SDL dummy audio. Default CLI audio stays
+disabled. Player configuration and real output devices are not used.
+`test_music` takes `logical_track` (0..70), maps it through `Audio::game_music`,
+and starts a non-looping native sequence. This is synthetic test setup, not
+evidence of a combat victory.
+
+State exposes `weather`, `music_track`, `music_playing`, and
+`music_requested_track`. Natural sequence completion retains the requested track
+while reporting inactive playback; explicit stop clears it. Actor inspection
+adds recursive `inventory_count` and direct `unreadied_inventory_count`.
+Isolated CLI `@OBS` events identify weapon-swap drops and food/gold creation.
+
+`teleport` is isolated synthetic setup using ordinary party teleportation. It
+accepts map, x/y/z, and `activate_eggs` (false by default), and invalidates refs.
+`gamedat_fixture` copies a marked disposable CLI run. Neither operation certifies
+natural travel or quest progression.

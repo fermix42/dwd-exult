@@ -554,7 +554,7 @@ int exult_main(const char* runpath) {
 
     dwd_configure_paths(*config);
 
-if(cli_enabled){config->set("config/audio/enabled","no",false);config->set("config/video/fullscreen","no",false);}
+if(cli_enabled){bool diagnostic_audio=false;config->value("config/test_cli/audio",diagnostic_audio,false);config->set("config/audio/enabled",diagnostic_audio ? "yes" : "no",false);config->set("config/video/fullscreen","no",false);}
 #if defined _WIN32
 	// Install the crash handler after we've loaded config
 	extern void WindowsInstallCrashHandler();

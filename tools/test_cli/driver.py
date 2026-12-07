@@ -18,7 +18,7 @@ class Driver:
  def init(self,c):
   if self.p: raise ValueError('already initialized; use a fresh session')
   game=c.get('game','bg'); mod=c.get('mod','')
-  if game not in ('bg','si') or mod not in ('','Keyring','sifixes'): raise ValueError('unsupported game/mod')
+  if game not in ('bg','si') or len(mod)>64 or any(not (x.isascii() and (x.isalnum() or x in '-_')) for x in mod): raise ValueError('unsupported game/mod')
   if (mod=='Keyring' and game!='bg') or (mod=='sifixes' and game!='si'): raise ValueError('mod/base mismatch')
   name=c.get('run',time.strftime('%Y%m%d-%H%M%S'))
   if not name or any(x not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_' for x in name): raise ValueError('invalid run name')
@@ -45,12 +45,25 @@ class Driver:
    patch_path=pathlib.Path(patch_path).resolve()
    if not (patch_path/'usecode').is_file():raise ValueError('patch_path must contain a usecode resource')
    patch_fragment='<patch>'+escape(patch_path.as_posix())+'</patch>'
-  cfg=f'''<config><disk><data_path>{escape(data_path)}</data_path><game><{g}><path>{escape(path)}</path><mods>{escape(mods_path.as_posix())}</mods>{patch_fragment}{keys_fragment}<gamedat_path>{escape(self.run.as_posix())}/gamedat</gamedat_path><savegame_path>{escape(self.run.as_posix())}/saves</savegame_path></{g}></game></disk><gameplay><skip_splash>yes</skip_splash><skip_intro>yes</skip_intro></gameplay><video><fullscreen>no</fullscreen><scale>{scale}</scale><scale_method>point</scale_method><vsync>0</vsync><display><width>640</width><height>480</height></display></video><audio><enabled>no</enabled></audio></config>'''
+  compression=int(c.get('save_compression',1))
+  if compression not in (0,1,2):raise ValueError('save_compression must be 0..2')
+  cfg=f'''<config><disk><data_path>{escape(data_path)}</data_path><save_compression_level>{compression}</save_compression_level><game><{g}><path>{escape(path)}</path><mods>{escape(mods_path.as_posix())}</mods>{patch_fragment}{keys_fragment}<gamedat_path>{escape(self.run.as_posix())}/gamedat</gamedat_path><savegame_path>{escape(self.run.as_posix())}/saves</savegame_path></{g}></game></disk><gameplay><skip_splash>yes</skip_splash><skip_intro>yes</skip_intro></gameplay><video><fullscreen>no</fullscreen><scale>{scale}</scale><scale_method>point</scale_method><vsync>0</vsync><display><width>640</width><height>480</height></display></video><audio><enabled>no</enabled></audio></config>'''
+  if c.get('audio'):
+   driver=c.get('music_driver','OPL3Stereo')
+   if driver not in ('OPL3Stereo','OriginalOPL2','FMOpl'):raise ValueError('Unsupported diagnostic music driver')
+   cfg=cfg.replace('<audio><enabled>no</enabled></audio>', '<audio><enabled>yes</enabled><midi><enabled>yes</enabled><driver>'+driver+'</driver><use_oggs>no</use_oggs></midi><effects><enabled>no</enabled></effects></audio><test_cli><audio>yes</audio></test_cli>')
   (self.run/'exult.cfg').write_text(cfg.replace('><', '>\n<'))
   checkpoint=c.get('checkpoint')
   if checkpoint:
    source=pathlib.Path(checkpoint).resolve()
    if not source.is_file() or source.suffix.lower()!='.sav':raise ValueError('checkpoint must be a regular Exult save archive')
+  if c.get('gamedat_fixture'):
+   resume=pathlib.Path(c['gamedat_fixture']).resolve()
+   source_run=next((p for p in resume.parents if p.parent==BASE/'runs'),None)
+   if not resume.is_dir() or resume.name!='gamedat' or source_run is None or not (source_run/'.exult-test-run').is_file():raise ValueError('gamedat_fixture must belong to a marked disposable run')
+   if any(p.is_symlink() for p in resume.rglob('*')):raise ValueError('gamedat_fixture must not contain symbolic links')
+   fixture_target=self.run/'saves'/'mods'/mod/'gamedat' if mod else self.run/'gamedat'
+   shutil.copytree(resume,fixture_target)
   env=child_environment()
   self.stdout=(self.run/'engine.log').open('w',encoding='utf8');self.stderr=(self.run/'stderr.log').open('w',encoding='utf8')
   args=[str(EXE),'--test-cli','--test-run-dir',str(self.run),'-p','--'+game,'--nomenu','-c',str(self.run/'exult.cfg')]
@@ -129,7 +142,12 @@ class Driver:
    return self.raw(op,int(c['ref']),0)
   if op in ('inspect_tile','path_query','move_to','target_tile'):
    return self.raw(op,int(c['x']),int(c['y']),int(c.get('z',0)),int(float(c.get('timeout',10))*1000))
+  if op=='test_music':return self.raw(op,int(c['logical_track']))
   if op=='inspect_usecode':return self.raw(op,int(c['function']))
+  if op=='teleport':
+   activate=c.get('activate_eggs',False)
+   if not isinstance(activate,bool):raise ValueError('activate_eggs must be boolean')
+   return self.raw(op,int(c['x']),int(c['y']),int(c.get('z',0)),int(c.get('map',-1)),int(activate))
   if op in ('inspect_inventory','interact_inventory'):return self.raw(op,int(c.get('ref',0)))
   if op=='key':
    names={'w':119,'escape':27,'enter':13,'backspace':8,'left':0x40000050,'right':0x4000004f,'up':0x40000052,'down':0x40000051,'home':0x4000004a,'end':0x4000004d}

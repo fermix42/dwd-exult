@@ -5,6 +5,8 @@
 
 #include "Configuration.h"
 #include "effects.h"
+#include "Audio.h"
+#include "Midi.h"
 #include "Text_button.h"
 #include "Gump.h"
 #include "Gump_button.h"
@@ -175,6 +177,8 @@ struct CliDriver {
 		auto* c         = w->get_usecode()->cli_conversation();
 		auto  t         = a->get_tile();
 		auto* uc        = dynamic_cast<Usecode_internal*>(w->get_usecode());
+		auto* music=Audio::get_ptr() ? Audio::get_ptr()->get_midi() : nullptr;
+		const int music_track=music ? music->get_current_track() : -1;
 		int   overrides = 0;
 		for (auto& g : uc->funs) {
 			for (auto* f : g) {
@@ -248,7 +252,10 @@ struct CliDriver {
 							 ? dynamic_cast<Text_gump*>(static_cast<Paintable*>(cli_input_paint))->cli_text()
 							 : "")
 		  << ",\"faces\":" << c->get_num_faces_on_screen() << ",\"scripts\":" << Usecode_script::get_count()
-		  << ",\"si_first_scene\":" << uc->get_global_flag_bool(Usecode_machine::si_did_first_scene)
+		  << ",\"music_requested_track\":" << (music ? music->current_track : -1)
+          << ",\"music_track\":" << music_track << ",\"music_playing\":" << (music && music_track>=0 && music->is_track_playing(music_track))
+          << ",\"weather\":" << w->get_effects()->get_weather()
+          << ",\"si_first_scene\":" << uc->get_global_flag_bool(Usecode_machine::si_did_first_scene)
 		  << ",\"overhead_text_duration\":" << w->get_overhead_text_duration()
 		  << ",\"queue_entries\":" << w->get_tqueue()->data.size() << ",\"choices_active\":" << c->cli_choices_active()
 		  << ",\"choices\":[";
@@ -379,7 +386,7 @@ namespace {
 				op == "test_light_item" || op == "test_remove_fuel_receiver" || op == "test_stall" || op == "test_equipment"
 				|| op == "test_stale_event_metadata" || op == "test_legacy_clock" || op == "test_time_rate"
 				|| op == "test_temporary_effect" || op == "native_wait" || op == "inspect_inventory" || op == "interact_inventory"
-				|| op == "inspect_usecode" || op == "test_case_commission_items" || op == "test_case_companion_start"
+				|| op == "inspect_usecode" || op == "test_music" || op == "test_case_commission_items" || op == "test_case_companion_start"
 				|| op == "test_case_breadcrumb_items" || op == "test_case_spell_setup" || op == "text_character"
 				|| op == "aim_object" || op == "test_text_lifetime") {
 			min = max = 1;
@@ -387,7 +394,9 @@ namespace {
 				op == "key" || op == "move" || op == "interact" || op == "click" || op == "control_at" || op == "target_at"
 				|| op == "spellbook_cast") {
 			min = max = 2;
-		} else if (op == "find_objects" || op == "find_actors" || op == "inspect_world") {
+		} else if (op == "teleport") {
+            min = max = 5;
+        } else if (op == "find_objects" || op == "find_actors" || op == "inspect_world") {
 			min = 2;
 			max = 4;
 		} else if (op == "inspect_tile" || op == "path_query" || op == "move_to" || op == "target_tile") {
@@ -545,6 +554,12 @@ int cli_poll(bool input, void*) {
                 throw std::runtime_error("chart_fixture_requires_gameplay");
             const bool supplied = Orb_chart::give();
             cli_reply(id, supplied, "\"category\":\"test_setup\",\"chart_supplied\":" + std::to_string(supplied));
+        } else if (op == "test_music") {
+            if (input || w->get_usecode()->in_usecode() || w->main_actor_dont_move()) throw std::runtime_error("owned_test_context");
+            if (x<0 || x>70 || !Audio::get_ptr() || !Audio::get_ptr()->is_music_enabled()) throw std::runtime_error("music_fixture_unavailable");
+            const int track=Audio::game_music(x);
+            const bool started=Audio::get_ptr()->start_music(track,false);
+            cli_reply(id,started,"\"category\":\"test_setup\",\"music_track\":"+std::to_string(track));
         } else if (op == "inspect_usecode") {
             cli_reply(id, true, CliDriver::inspect_usecode(x));
         } else if (op == "state" || op == "ui_state") {
@@ -883,7 +898,9 @@ bool cli_validate_paths() {
 		cli_reply(0, false, "\"category\":\"lifecycle\",\"error\":\"CLI save paths must be inside --test-run-dir\"");
 		std::exit(64);
 	}
-	config->set("config/audio/enabled", "no", false);
+	bool test_audio=false;
+    config->value("config/test_cli/audio",test_audio,false);
+    config->set("config/audio/enabled",test_audio ? "yes" : "no",false);
 	return true;
 }
 

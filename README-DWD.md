@@ -1,5 +1,12 @@
 # Dark Wraith Dragon's Exult
 
+Unpublished owner-test fixes on `codex/monitor-inventory-victory-fix` preserve
+non-party NPC inventory during weapon swaps (upstream Exult backport
+`c280e76db3333e2d86a74495acc2ab28d3374f36`) and use game-specific ambient
+track IDs, preventing Serpent Isle victory music from being stopped prematurely.
+These general engine corrections do not change Restoration mod resources.
+See [focused validation](docs/monitor_inventory_victory_fix.md).
+
 Unreleased fix on `codex/offscreen-bark-visibility`: distant ambient
 speech is hidden. Nearby off-screen speech remains readable within the engine's
 ten-tile proximity margin; actors approaching to talk or arrest retain their
