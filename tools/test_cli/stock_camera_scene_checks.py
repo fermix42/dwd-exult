@@ -1,4 +1,4 @@
-"""Exercise an original crystal ball; native entrance setup, no quest overrides."""
+"""Exercise an original crystal ball using separately disclosed disposable prerequisites."""
 import argparse
 import json
 from pathlib import Path
@@ -15,8 +15,13 @@ def main():
     p.add_argument('--native-viewer', action='store_true')
     p.add_argument('--observe-seconds', type=float, default=0)
     p.add_argument('--require-return', action='store_true')
+    p.add_argument('--no-input-probe', action='store_true')
+    p.add_argument('--watch-npcs', type=int, nargs='*', default=[])
+    p.add_argument('--preload-tile', type=int, nargs=3, metavar=('MAP','X','Y'))
     p.add_argument('--audit-flags', action='store_true')
+    p.add_argument('--audit-actors', action='store_true', help='Observe native registry duties before/after scene and save roundtrip')
     p.add_argument('--repeat-after-load', action='store_true')
+    p.add_argument('--save-after-return', action='store_true')
     p.add_argument('--menu-interruption', action='store_true')
     p.add_argument('--object-shape', type=int, default=519)
     p.add_argument('--object-x', type=int, default=851)
@@ -53,6 +58,17 @@ def main():
                     values+=d.execute({'cmd':'inspect_global_flags','offset':offset,'limit':256})['values']
                 return values
             flag_before=flags() if a.audit_flags else None
+            def registry():
+                first=d.execute({'cmd':'inspect_npc_registry','offset':0,'limit':128})
+                actors=first['actors']
+                for offset in range(128,356,128):
+                    actors+=d.execute({'cmd':'inspect_npc_registry','offset':offset,'limit':128})['actors']
+                return actors
+            actors_before=registry() if a.audit_actors else None
+            avatar_before=d.execute({'cmd':'inspect_actor','ref':d.execute({'cmd':'inspect_world'})['avatar']}) if a.audit_actors else None
+            if a.preload_tile:
+                m,x,y=a.preload_tile
+                d.execute({'cmd':'inspect_map_tile','map':m,'x':x,'y':y,'load':True})
             d.execute({'cmd':'interact_object','ref':ball['ref']})
             deadline = time.monotonic()+25
             trace = []
@@ -82,9 +98,12 @@ def main():
                 next_capture = 0
                 click_checked = False
                 menu_checked = False
-                while time.monotonic()-start < min(a.observe_seconds,60):
+                while time.monotonic()-start < min(a.observe_seconds,180):
                     elapsed = time.monotonic()-start
                     state, current = d.state(), d.execute({'cmd':'view_state'})
+                    if a.watch_npcs and (not observation or int(elapsed)//2 > int(observation[-1]['elapsed'])//2):
+                        watched=[d.execute({'cmd':'inspect_npc_registry','offset':n,'limit':1})['actors'][0] for n in a.watch_npcs]
+                        report['observations'][variant].setdefault('watched_actors',[]).append({'elapsed':round(elapsed,3),'actors':watched})
                     observation.append({'elapsed':round(elapsed,3),'view':current,
                         'state':{k:state[k] for k in ('map','x','y','z','input_owner','dont_move',
                                 'in_usecode','scripts','game_time_tick','queue_pause_depth')}})
@@ -96,7 +115,7 @@ def main():
                         images.append({'elapsed':round(elapsed,3),'file':saved.name,
                                        'sha256':hashlib.sha256(saved.read_bytes()).hexdigest(),'view':current})
                         next_capture = elapsed+2
-                    if a.require_return and elapsed>=5 and not click_checked:
+                    if a.require_return and not a.no_input_probe and elapsed>=5 and not click_checked:
                         d.execute({'cmd':'key','key':'right'})
                         click_checked=True
                     if a.menu_interruption and elapsed>=10 and not menu_checked:
@@ -158,6 +177,32 @@ def main():
                 d.assertions+=1;d.failures+=not passed
                 check={'check':variant+' Avatar flags and companion membership/maps preserved','pass':passed}
                 report['checks'].append(check);print(json.dumps(check),flush=True)
+            if a.audit_actors:
+                actors_after=registry()
+                fields=('npc','map','schedule','in_party','invisible','position_invalid')
+                changes=[{'npc':x['npc'],'fields':[k for k in fields if x[k]!=y[k]]} for x,y in zip(actors_before,actors_after) if any(x[k]!=y[k] for k in fields)]
+                moved=[x['npc'] for x,y in zip(actors_before,actors_after) if any(x[k]!=y[k] for k in ('x','y','z'))]
+                report['observations'][variant]['actor_audit']={'registry_count':len(actors_after),'duty_changes':changes,'physically_moved_npcs':moved,'avatar_action_before':avatar_before['object']['action']}
+                passed=len(actors_after)==356 and not changes
+                d.assertions+=1;d.failures+=not passed
+                report['checks'].append({'check':variant+' scene preserves all356 actor duty/map/membership states','pass':passed})
+                d.execute({'cmd':'save','slot':6});d.execute({'cmd':'load','slot':6})
+                restored=registry()
+                restore_changes=[{'npc':x['npc'],'fields':[k for k in fields if x[k]!=y[k]]} for x,y in zip(actors_after,restored) if any(x[k]!=y[k] for k in fields)]
+                report['observations'][variant]['actor_audit']['restore_duty_changes']=restore_changes
+                report['observations'][variant]['actor_audit']['restore_position_changes']=[x['npc'] for x,y in zip(actors_after,restored) if any(x[k]!=y[k] for k in ('x','y','z'))]
+                passed=len(restored)==356 and not restore_changes
+                d.assertions+=1;d.failures+=not passed
+                report['checks'].append({'check':variant+' post-scene actor duty/map/membership persists through native save/load','pass':passed})
+            if a.save_after_return:
+                actor_state=[d.execute({'cmd':'inspect_npc_registry','offset':n,'limit':1})['actors'][0] for n in a.watch_npcs]
+                d.execute({'cmd':'save','slot':5});d.execute({'cmd':'load','slot':5})
+                loaded=[d.execute({'cmd':'inspect_npc_registry','offset':n,'limit':1})['actors'][0] for n in a.watch_npcs]
+                fields=('npc','shape','schedule','in_party','invisible','position_invalid','unused')
+                passed=all(all(x[k]==y[k] for k in fields) and (x['position_invalid'] or x['map']==y['map']) for x,y in zip(actor_state,loaded))
+                d.assertions+=1;d.failures+=not passed
+                report['checks'].append({'check':variant+' post-vision actor placement/duty state persists','pass':passed})
+                report['observations'][variant]['post_return_save']={'before':actor_state,'after':loaded}
             if a.seek_foreign_target and variant=='candidate':
                 cycles=[]
                 for attempt in range(4):

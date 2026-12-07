@@ -47,6 +47,7 @@
 bool        cli_enabled = false;
 std::string cli_run_dir;
 void*       cli_input_paint = nullptr;
+bool        cli_speech_ack = false;
 bool SaveIMG_RW(SDL_Surface*, SDL_IOStream*, bool, int);
 
 namespace {
@@ -185,7 +186,9 @@ struct CliDriver {
 		}
 		std::string legal = "[]";
 		if (input) {
-			if (!cli_input_paint && Mouse::mouse()->get_shape() == Mouse::greenselect) {
+			if (cli_speech_ack) {
+                legal = "[\"continue\"]";
+            } else if (!cli_input_paint && Mouse::mouse()->get_shape() == Mouse::greenselect) {
 				legal = "[\"target_object\",\"target_tile\",\"key\"]";
 			} else if (cli_input_paint == c && c->cli_choices_active()) {
 				legal = "[\"choose\"]";
@@ -234,7 +237,7 @@ struct CliDriver {
 		  << ",\"dialogue_text\":" << cli_quote(c->cli_text()) << ",\"speaker_face\":" << c->cli_speaker_face()
 		  << ",\"input_owner\":"
 		  << cli_quote(
-					 input                                  ? (!cli_input_paint && Mouse::mouse()->get_shape() == Mouse::greenselect ? "target"
+					 input                                  ? (cli_speech_ack ? "speech_acknowledgement" : !cli_input_paint && Mouse::mouse()->get_shape() == Mouse::greenselect ? "target"
 															   : c->cli_choices_active()                                              ? "answer_menu"
 															   : dynamic_cast<Text_gump*>(static_cast<Paintable*>(cli_input_paint)) ? "text"
 															   : cli_input_paint == c                                               ? "acknowledgement"
@@ -566,9 +569,11 @@ int cli_poll(bool input, void*) {
 				throw std::runtime_error("not awaiting input");
 			}
 			if (!c->cli_choices_active() && cli_input_paint != c
-				&& !dynamic_cast<Text_gump*>(static_cast<Paintable*>(cli_input_paint))) {
+				&& !dynamic_cast<Text_gump*>(static_cast<Paintable*>(cli_input_paint)) && !cli_speech_ack) {
 				throw std::runtime_error("unsupported_input_owner: acknowledgement not established");
 			}
+            if (cli_speech_ack && op != "continue")
+                throw std::runtime_error("speech_requires_continue");
 			int key = ' ';
 			if (op == "choose") {
 				if (cli_input_paint != c || !c->cli_choices_active() || x < 0 || x >= c->get_num_answers() || x >= 35) {

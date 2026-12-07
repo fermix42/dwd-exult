@@ -78,7 +78,7 @@ An object can impose further native distance/quest/context rules. Unknown classe
 are not assigned invented capabilities. A contained object's location is not a
 world placement; use its owner/outer map and the explicit interaction refusal.
 
-Actor additions: npc number, health, schedule type, action RTTI name or none,
+Actor additions: strength, dexterity, intelligence, food, npc number, health, schedule type, action RTTI name or none,
 effective alignment, hostile_to_avatar from the engine's alignment predicate,
 target ref, combat_schedule, weapon_ref/shape, native effective_range,
 straight_path_to_avatar, line_of_fire_to_avatar (the same native straight-path
@@ -487,3 +487,13 @@ No player configuration or save path is used.
 `position_invalid` and `dont_move` for each global NPC. These distinguish a placed
 actor on another map from an invisible actor or an intentionally removed actor.
 They do not alter flags, placement, schedules or party membership.
+
+### Controlled native flag fixtures
+
+`stock_fixture_flags.py --gamedat <marked disposable gamedat> --run <fresh name> --flag 240=1` copies an existing CLI fixture and edits only the copied native `flaginit`. It records assigned flags and source/output hashes. This requires explicit task authorization for controlled setup; it is not natural quest progression evidence. Existing saves and source fixture bytes remain unchanged. Mechanism tests must still execute real native interactions and assert outcomes.
+
+The owner-authorized `--edrin-actionable` fixture option gives zero-health NPC16 one health only in the copy, records both hashes and validates the native actor header. This isolates patrol/camera behavior; it is not a production fix or progression proof.
+
+The original `start_speech` portrait Get_click now reports `speech_acknowledgement` with legal action `continue`. A scoped CLI-only context tag identifies that exact wait; ordinary acknowledgement dispatch supplies the same native space/return path. It does not acknowledge arbitrary unknown input. `dismiss`/`choose` are refused for this owner. Normal non-CLI speech behavior is unchanged.
+
+`drop_item` preserves the native inventory grab offset when aiming the sprite hotspot at the requested world tile. Native fit/lift/container rules still determine the actual outcome; inspect ownership and placement after dispatch.
