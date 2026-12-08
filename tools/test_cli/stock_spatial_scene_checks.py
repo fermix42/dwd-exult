@@ -1,12 +1,12 @@
 """Compare original spatial scenes using disclosed disposable prerequisites."""
 import sys,time,json,argparse,shutil
 from pathlib import Path
-from driver import Driver,BASE
+from driver import Driver,BASE,EngineRefusal
 from stock_fixture_flags import prepare, actionable_anti_sham
 from map_loading_checks import ifix
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--run',required=True);p.add_argument('--patch',type=Path,required=True);p.add_argument('--gamedat',type=Path,required=True);p.add_argument('--original-gamedat',type=Path,required=True);p.add_argument('--restoration-source',type=Path,required=True);p.add_argument('--scene',choices=('cantra','default','reverse','hounds'),default='cantra');a=p.parse_args();report={'scene':a.scene,'variants':{}}
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--run',required=True);p.add_argument('--cold-metadata',action='store_true');p.add_argument('--patch',type=Path,required=True);p.add_argument('--gamedat',type=Path,required=True);p.add_argument('--original-gamedat',type=Path,required=True);p.add_argument('--restoration-source',type=Path,required=True);p.add_argument('--scene',choices=('cantra','default','reverse','hounds'),default='cantra');a=p.parse_args();report={'scene':a.scene,'variants':{}}
  for v in ('original','candidate'):
   flags={149:1,738:0,42:0,139:0,140:0} if a.scene=='cantra' else ({4:1,557:0,211:0,212:0,213:0,42:0} if a.scene=='hounds' else {4:0,591:0,592:0,42:0})
   src=a.original_gamedat if v=='original' else a.gamedat
@@ -29,7 +29,16 @@ def main():
    bx,by=(851,2691) if a.scene=='cantra' else ((160,160) if a.scene=='reverse' else ((1365,490) if a.scene=='hounds' else (1464,994)))
    do('teleport',map=int(a.scene=='reverse' and v=='candidate'),x=bx+2,y=by+2,z=0,activate_eggs=False)
    ball=next(x for x in do('find_objects',shape=(784 if a.scene in ('reverse','hounds') else 519),radius=8,limit=30)['objects'] if x['tile']['x']==bx and x['tile']['y']==by)
-   o['ball']=ball;o['before']=d.state();do('interact_object',ref=ball['ref']);start=time.monotonic();seen=False;returned=False;physical=[]
+   o['ball']=ball;o['before']=d.state()
+   if a.cold_metadata:
+    tx,ty=(200,151) if a.scene=='cantra' else ((2476,110) if a.scene=='hounds' else (2337,374))
+    try:
+     do('inspect_map_tile',map=(1 if v=='candidate' and a.scene in ('cantra','hounds') else 0),x=tx,y=ty,load=False);cold=False
+    except EngineRefusal as ex:
+     if 'world_region_not_loaded' not in str(ex):raise
+     cold=True;o['cold_refusal']=str(ex)
+    check('remote IFIX initially cold without diagnostic preloading',cold)
+   do('interact_object',ref=ball['ref']);start=time.monotonic();seen=False;returned=False;physical=[]
    while time.monotonic()-start<180:
     s=d.state();view=do('view_state');watch=do('inspect_npc_registry',offset=(64 if a.scene=='cantra' else 262 if a.scene=='hounds' else 127),limit=(3 if a.scene=='hounds' else 2))['actors'];tile=None
     if view['camera_npc']!=0:

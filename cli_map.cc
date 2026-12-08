@@ -29,6 +29,7 @@ std::string cli_view_state() {
 	out << "\"category\":\"inspection\",\"view_map\":" << w->get_map()->get_num()
 		<< ",\"avatar_map\":" << avatar->get_map_num() << ",\"camera_npc\":" << (camera ? camera->get_npc_num() : -1)
 		<< ",\"camera_map\":" << (camera ? camera->get_map_num() : -1)
+		<< ",\"dungeon_lift\":" << w->is_in_dungeon() << ",\"render_skip_lift\":" << w->get_render_skip_lift()
 		<< ",\"scroll_x\":" << w->get_scrolltx() << ",\"scroll_y\":" << w->get_scrollty();
 	return out.str();
 }

@@ -142,3 +142,21 @@ run roots. These clients exercise native actions; they add no production behavio
 Use unique run names. Raw results, fixture patches and game state remain in the
 ignored output root. The consolidated Restoration WP6 receipt distinguishes these
 bounded checks from campaign fidelity and official-executable acceptance.
+
+`stock_cold_metadata_checks.py` uses the same fixture/source arguments as the
+resurrection client. It compares initially unloaded IFIX regions after native
+creation, NPC movement, camera selection and Avatar entry, then save/load. Its two
+diagnostic negative controls intentionally use foreign `inspect_map_tile load:true`;
+their expected corruption is not a normal-gameplay failure. Use a fresh run.
+`stock_cold_viewer_checks.py` adds `--original-usecode` and exercises the actual
+original3A6 viewer with cold-target checks and original same-target readback.
+`stock_spatial_scene_checks.py --cold-metadata` asserts the original scene region
+was unloaded before activation. Nonloading observations must use `load:false`.
+
+`view_state` additionally reports read-only `dungeon_lift` (the current view's
+dungeon classification) and `render_skip_lift` (the renderer's roof cutoff).
+Foreign `inspect_map_tile load:true` initializes native scenery while a different
+map is active. It can corrupt derived metadata/cache state and must not be used
+as preflight in a gameplay-fidelity run. Native object placement alone does not
+read IFIX. Use active native entry/view selection or a separate disposable
+negative-control session when investigating loading behavior.
