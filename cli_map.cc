@@ -104,7 +104,17 @@ std::string cli_map_tile(int x, int y, std::istringstream& in, bool input) {
 			if (pos.tx!=x || pos.ty!=y) continue;
 			if (comma) out << ','; comma=true;
 			out << "{\"shape\":" << object->get_shapenum() << ",\"frame\":" << object->get_framenum()
-				<< ",\"quality\":" << object->get_quality() << ",\"z\":" << pos.tz << '}';
+				<< ",\"quality\":" << object->get_quality() << ",\"z\":" << pos.tz
+				<< ",\"map\":" << object->get_map_num();
+			if (auto* actor = object->as_actor()) {
+				out << ",\"npc\":" << actor->get_npc_num()
+					<< ",\"health\":" << actor->get_property(Actor::health)
+					<< ",\"schedule\":" << int(actor->get_schedule_type())
+					<< ",\"npc_id\":" << int(actor->get_ident())
+					<< ",\"dead\":" << actor->is_dead()
+					<< ",\"invisible\":" << actor->get_flag(Obj_flags::invisible);
+			}
+			out << '}';
 		}
 		out << ']';
 		return out.str();
