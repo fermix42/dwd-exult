@@ -348,3 +348,14 @@ before installing the conventional mod correction. Keep the northwest raft ice
 enclosure and WP8 sailing untouched. WP7 remains open for owner acceptance.
 This authorizes the reviewed cleanup only; other geographic changes retain
 their selection/proposed-result review gate.
+
+
+## Approved northwest raft enclosure opening -- December 8, 2026
+
+The owner approves the reviewed full-perimeter proposal for implementation and
+validation. Retain the two shore junctions, natural northern ice and original
+raft assembly/story. Preserve all existing saves, settings and executable.
+Use exact reviewed terrain masks, conventional resources and the existing CLI;
+back up the previous mod before installation. This authorizes the enclosure
+opening only, not sailing implementation or WP7 acceptance. Keep WP7 open and
+WP8 held. Earlier proposal-only holds are satisfied for this approved mask.

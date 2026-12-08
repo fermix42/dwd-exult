@@ -182,3 +182,10 @@ Native proposal imagery can use `export_restoration_maps.py --map 0 --layer roof
 to limit a fresh read-only render to the relevant map/layer. Omitting those
 options retains the existing two-map/two-layer export. Render-only proposal
 fixtures are not installable/approved gameplay candidates.
+
+`stock_raft_opening_checks.py` qualifies the approved terrain-only enclosure
+opening using two disposable copies of the same read-only save. It verifies
+barrier removal, retained shore/natural ice, all ten raft pieces, actor/quest
+preservation and native save/load, without boarding or sailing automation.
+Supply fresh `--run`, `--base`, `--candidate`, `--owner-save`, `--selected-roots`,
+`--junctions` and `--natural-ice`; use the authorized CLI compatibility baseline.
