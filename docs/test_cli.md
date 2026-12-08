@@ -177,4 +177,3 @@ disposable copies, verifies exact missile-trap owner migration, physical objects
 on both maps, terrain/collision, actor/quest preservation and native save/load.
 Use the authorized compatibility baseline and isolated CLI environment. It does
 not install a mod, overwrite owner saves or certify natural campaign progression.
-
