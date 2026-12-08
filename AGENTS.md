@@ -302,3 +302,21 @@ and sailing remain prohibited until the owner explicitly accepts map separation.
 Official-executable/release certification remains separately recorded; neither
 CLI mechanisms nor this bounded gate establish full campaign certification.
 This direction supersedes earlier full-campaign prerequisites and WP6 stop clauses.
+
+## Owner acceptance and WP7 authorization — December 8, 2026
+
+The owner explicitly accepts map separation under bounded WP6 qualification,
+including the diagnostic-only metadata resolution. WP6 is complete. WP7 detailed
+coastline restoration is authorized through deterministic implementation, private
+visual review, targeted validation, save-persistence investigation and installation
+of a consolidated conventional mod candidate. Preserve the accepted previous
+candidate and all owner saves/config/executable. Preserve approved Map00/Map01
+allocation and authentic original land, islands, settlements, objects and access.
+Reuse existing stencil/inventories/tooling; no new geographic research campaign.
+Refine native shore transitions/surf/scenery and introduced ocean artifacts, without
+substantial unapproved creative geography. Ask only for meaningful ambiguities.
+No production engine changes or mandatory DWD dependencies. Original copyrighted
+assets/images/raw fixtures remain private. Full campaigns and official-executable
+certification remain later release objectives. WP8 sailing is NOT authorized until
+the owner explicitly accepts WP7. Earlier map-separation acceptance holds are now
+satisfied; they must not be used to stop authorized WP7 work.
