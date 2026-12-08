@@ -177,3 +177,8 @@ disposable copies, verifies exact missile-trap owner migration, physical objects
 on both maps, terrain/collision, actor/quest preservation and native save/load.
 Use the authorized compatibility baseline and isolated CLI environment. It does
 not install a mod, overwrite owner saves or certify natural campaign progression.
+
+Native proposal imagery can use `export_restoration_maps.py --map 0 --layer roofed`
+to limit a fresh read-only render to the relevant map/layer. Omitting those
+options retains the existing two-map/two-layer export. Render-only proposal
+fixtures are not installable/approved gameplay candidates.

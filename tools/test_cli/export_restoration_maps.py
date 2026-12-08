@@ -17,6 +17,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', required=True)
     parser.add_argument('--candidate', type=Path, required=True)
+    parser.add_argument('--map', dest='maps', type=int, choices=(0, 1), action='append', help='Limit a disposable native render to requested maps (default both)')
+    parser.add_argument('--layer', choices=('roofed', 'roofless'), action='append', help='Limit native render layers (default both)')
     args = parser.parse_args()
     manifest = json.loads((args.candidate / 'candidate-manifest.json').read_text())
     patch = (args.candidate / 'patch').resolve()
@@ -29,8 +31,10 @@ def main():
     report = {'classification': 'NATIVE_RENDER_EXPORT_NOT_GAMEPLAY_QUALIFICATION',
               'executable_sha256': hashlib.sha256(EXE.read_bytes()).hexdigest(),
               'candidate_manifest_sha256': hashlib.sha256((args.candidate / 'candidate-manifest.json').read_bytes()).hexdigest(), 'exports': []}
-    for mapnum in [0, 1]:
+    for mapnum in args.maps or [0, 1]:
         for mode, roof in [('roofed', 0), ('roofless', 2)]:
+            if args.layer and mode not in args.layer:
+                continue
             run = root / f'map{mapnum:02d}-{mode}'
             run.mkdir(); (run / '.exult-test-run').write_text('Isolated native map export\n')
             (run / 'gamedat').mkdir(); (run / 'saves').mkdir()
