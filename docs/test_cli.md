@@ -120,3 +120,25 @@ marked disposable `runs/<name>/gamedat` beneath the configured output root into 
 fresh run, rejecting symbolic links. It does not permit player gamedat or saves as
 working-directory inputs. These options support native persistence checks;
 resuming a synthetic fixture does not establish campaign progress.
+
+### Targeted Restoration qualification fixtures
+
+Use the existing authorized pre-Restoration compatibility host and separate marked
+run roots. These clients exercise native actions; they add no production behavior:
+
+- `stock_seed_lift_checks.py --run NAME --patch PATCH --gamedat COPY --original-gamedat ORIGINAL_COPY`
+  compares all four Silver Seed lift branches, physical party arrival and save/load.
+  Prepare access flag767 in disposable inputs; the client does not complete quests.
+- `stock_resurrection_map_checks.py` takes the same arguments plus
+  `--restoration-source SOURCE --engine-source OFFICIAL_SOURCE`. It creates local
+  fixture-only controls for native death, corpse transport and original96B revival,
+  with physical chunk/map/inventory/persistence assertions. The original callback
+  leaves party rejoining pending. Never install its fixture patch.
+- `stock_transport_stress_checks.py --run NAME --patch PATCH --gamedat COPY`
+  repeats native Fawn crossings, save/load and subsequent north-road trigger-region
+  traversal. Synthetic initial approach is disclosed; cache-pointer evidence is a
+  separate prior observation, not inferred from clean exit.
+
+Use unique run names. Raw results, fixture patches and game state remain in the
+ignored output root. The consolidated Restoration WP6 receipt distinguishes these
+bounded checks from campaign fidelity and official-executable acceptance.
