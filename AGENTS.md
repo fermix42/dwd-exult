@@ -320,3 +320,19 @@ assets/images/raw fixtures remain private. Full campaigns and official-executabl
 certification remain later release objectives. WP8 sailing is NOT authorized until
 the owner explicitly accepts WP7. Earlier map-separation acceptance holds are now
 satisfied; they must not be used to stop authorized WP7 work.
+
+## WP7 correction planner and geographic review gate -- December 8, 2026
+
+WP7 remains open. Improve the existing planner using the installed WP7 candidate
+as the exact baseline: original/Map00/Map01 views, tile-accurate Move/Restore/Protect,
+adjustable1-tile paint, zoom/pan/undo/redo, proposed previews and ambiguity warnings.
+Preserve explicit paint without chunk rounding or silent structure expansion.
+Mixed terrain is handled by deterministic conversion, not owner technical controls.
+The owner directs opening the artificial rectangular northwest raft ice enclosure,
+preserving raft/story functionality and natural northern ice. Record the direction;
+exact removal tiles and proposed result still require review. Do NOT implement
+further relocations/geographic resources until selections and proposed results are
+reviewed and approved. Keep installation/saves/settings/executable unchanged while
+preparing the planner. No production engine modification, general-purpose editor
+or restarted research. WP8 remains held for WP7 acceptance. This supersedes prior
+autonomous WP7 implementation permission for additional geographic corrections.
