@@ -160,3 +160,11 @@ map is active. It can corrupt derived metadata/cache state and must not be used
 as preflight in a gameplay-fidelity run. Native object placement alone does not
 read IFIX. Use active native entry/view selection or a separate disposable
 negative-control session when investigating loading behavior.
+
+`stock_coastline_checks.py --run NAME --base ACCEPTED --candidate COASTLINE
+--gamedat DISPOSABLE_COPY --owner-save READ_ONLY_ARCHIVE` compares changed native
+ground/collision, explicit archive restoration and terrain visibility after native
+save/load. `--installed-mod sirnative01 --basic-observations` exercises the registered
+ordinary mod on an existing host without newer registry/flag diagnostics. The full
+registry/quest checks remain separate baseline evidence. Never use player working
+data as the CLI run directory. No sailing or campaign qualification is inferred.

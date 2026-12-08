@@ -11,6 +11,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for key in ('run', 'base', 'candidate', 'gamedat', 'owner-save'):
         p.add_argument('--'+key, required=True)
+    p.add_argument('--installed-mod', default='', help='Load registered installed mod for coastline variant')
     p.add_argument('--basic-observations', action='store_true', help='Existing owner host without registry/flag diagnostics')
     a = p.parse_args()
     changes = json.loads((Path(a.candidate)/'private-tile-changes.json').read_text())
@@ -44,7 +45,8 @@ def main():
 
         try:
             patch = Path(a.base if variant == 'accepted' else a.candidate)/'patch'
-            d.init({'game': 'si', 'run': a.run+'-'+variant, 'patch_path': str(patch.resolve()), 'gamedat_fixture': a.gamedat})
+            options = {'mod': a.installed_mod} if variant == 'coastline' and a.installed_mod else {'patch_path': str(patch.resolve())}
+            d.init({'game': 'si', 'run': a.run+'-'+variant, 'gamedat_fixture': a.gamedat, **options})
             if variant == 'coastline':
                 source = Path(a.owner_save)
                 destination = Path(d.state()['save_path'])/'exult09si.sav'
