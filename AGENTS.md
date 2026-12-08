@@ -336,3 +336,15 @@ reviewed and approved. Keep installation/saves/settings/executable unchanged whi
 preparing the planner. No production engine modification, general-purpose editor
 or restarted research. WP8 remains held for WP7 acceptance. This supersedes prior
 autonomous WP7 implementation permission for additional geographic corrections.
+
+
+## Approved WP7 painted cleanup -- December 8, 2026
+
+Owner directs finishing the reviewed cleanup first. Implement the reviewed
+painted areas, with the complete dungeon scene on Map01 and ocean on Map00;
+preserve whole roots, original XYZ, owner settings and original save archives.
+Validate a disposable native candidate and a new same-mod continuation save copy
+before installing the conventional mod correction. Keep the northwest raft ice
+enclosure and WP8 sailing untouched. WP7 remains open for owner acceptance.
+This authorizes the reviewed cleanup only; other geographic changes retain
+their selection/proposed-result review gate.

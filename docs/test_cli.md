@@ -168,3 +168,13 @@ save/load. `--installed-mod sirnative01 --basic-observations` exercises the regi
 ordinary mod on an existing host without newer registry/flag diagnostics. The full
 registry/quest checks remain separate baseline evidence. Never use player working
 data as the CLI run directory. No sailing or campaign qualification is inferred.
+# Approved geographic cleanup qualification
+
+`tools/test_cli/stock_geographic_cleanup_checks.py` reuses the ordinary Driver for
+Restoration's reviewed geographic cleanup. Supply fresh `--run`, `--candidate`,
+`--proposal`, `--restoration-source` and a read-only `--owner-save`. It creates
+disposable copies, verifies exact missile-trap owner migration, physical objects
+on both maps, terrain/collision, actor/quest preservation and native save/load.
+Use the authorized compatibility baseline and isolated CLI environment. It does
+not install a mod, overwrite owner saves or certify natural campaign progression.
+
