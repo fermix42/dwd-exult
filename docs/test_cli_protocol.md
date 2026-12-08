@@ -497,3 +497,20 @@ The owner-authorized `--edrin-actionable` fixture option gives zero-health NPC16
 The original `start_speech` portrait Get_click now reports `speech_acknowledgement` with legal action `continue`. A scoped CLI-only context tag identifies that exact wait; ordinary acknowledgement dispatch supplies the same native space/return path. It does not acknowledge arbitrary unknown input. `dismiss`/`choose` are refused for this owner. Normal non-CLI speech behavior is unchanged.
 
 `drop_item` preserves the native inventory grab offset when aiming the sprite hotspot at the requested world tile. Native fit/lift/container rules still determine the actual outcome; inspect ownership and placement after dispatch.
+
+### Physical remote-actor observations
+
+Compatibility baseline `76c1b1ea9` extends `inspect_map_tile.anchored_objects`
+with `map` and, for actors, `npc`, `health`, `schedule`, `npc_id`, `dead` and
+`invisible`. Temporary actors can have NPC number -1; a canonical registry search
+alone cannot prove their presence. Actor ID is emitted as an integer, not an
+unsigned character. These are read-only CLI fields and do not enable normal-play
+automation or add a Restoration engine dependency.
+
+`stock_spatial_scene_checks.py` compares controlled Cantra, default, reverse-origin
+and Banes vision contexts. It discloses fixture flags; Banes camera actor264 receives
+health1 only in the copy because the original opening snapshot has health0.
+`stock_spatial_placement_checks.py` exercises actual native placement/constructor
+emitters with synthetic controls. Both use the existing driver and disposable run
+contract. Source identity closure and dialogue do not replace actual map, physical
+actor, animation, control-return and persistence assertions.

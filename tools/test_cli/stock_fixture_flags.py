@@ -60,6 +60,32 @@ def actionable_edrin(gamedat):
         'after_sha256':hashlib.sha256(data).hexdigest()},indent=2)+'\n')
 
 
+def actionable_anti_sham(gamedat):
+    """Disclosed Banes-vision prerequisite, confined to a disposable copy."""
+    path = gamedat/'npc.dat'
+    original = path.read_bytes()
+    marker = b'Anti_Sham\0'
+    if original.count(marker) != 1:
+        raise ValueError('Ambiguous native Anti_Sham header')
+    start = original.index(marker)-101
+    if (start < 0 or int.from_bytes(original[start+29:start+31], 'little') != 264
+            or int.from_bytes(original[start+8:start+10], 'little') & 0xfff != 0x13d):
+        raise ValueError('Native Anti_Sham header contract differs')
+    data = bytearray(original)
+    before = data[start+10]
+    if before == 0:
+        data[start+10] = 1
+    elif before > 127:
+        raise ValueError('Unexpected negative actor health')
+    path.write_bytes(data)
+    (gamedat.parent/'actor-prerequisite.json').write_text(json.dumps({
+        'scope': 'Controlled mechanism prerequisite, not a production correction',
+        'npc': 264, 'health_before': before, 'health_after': data[start+10],
+        'reason': 'Original zero-health camera actor cannot run its patrol',
+        'before_sha256': hashlib.sha256(original).hexdigest(),
+        'after_sha256': hashlib.sha256(data).hexdigest()}, indent=2)+'\n')
+
+
 if __name__ == '__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--gamedat',type=Path,required=True)
