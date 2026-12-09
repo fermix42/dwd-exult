@@ -118,5 +118,28 @@ std::string cli_map_tile(int x, int y, std::istringstream& in, bool input) {
 			out << '}';
 		}
 		out << ']';
+		// Explicit CLI-only collision observation. Never load foreign-map
+		// regions or change the active map to satisfy a diagnostic query.
+		if (map == w->get_map()) {
+			int resolved_lift = 0;
+			const bool swim = Map_chunk::is_blocked(4, 0, x, y, 1, 1, resolved_lift, MOVE_SWIM, 0, 0);
+			out << ",\"native_swim_blocked\":" << swim;
+			resolved_lift = 0;
+			out << ",\"native_walk_blocked\":"
+				<< Map_chunk::is_blocked(3, 0, x, y, 1, 1, resolved_lift, MOVE_WALK, 0, 0);
+			bool footprint_loaded = x >= 11 && y >= 11;
+			if (footprint_loaded) {
+				for (int cy = (y-11)/16; cy <= y/16; ++cy)
+					for (int cx = (x-11)/16; cx <= x/16; ++cx)
+						footprint_loaded = footprint_loaded && map->is_chunk_read(cx, cy);
+			}
+			out << ",\"native_raft12_blocked\":";
+			if (footprint_loaded) {
+				resolved_lift = 0;
+				out << Map_chunk::is_blocked(4, 0, x-11, y-11, 12, 12, resolved_lift, MOVE_SWIM, 0, 0);
+			} else {
+				out << "null";
+			}
+		}
 		return out.str();
 	}
