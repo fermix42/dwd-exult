@@ -202,3 +202,5 @@ voyage/collision receipts must distinguish actual travel and terrain observation
 Use the authorized pre-Restoration compatibility worktree with CLI-only native
 movement adapters, not a production engine patch. See protocol for logical pixel
 coordinates, native barge state and the distinction between path and mouse control.
+
+Add `--collision` to exercise retained native ice west of the original berth: assert actual stop and a blocked new leading edge, then recover through normal steering. Waypoints remain subject to real creatures and scenery; an obstructed route is not evidence of an artificial sailing fence. The WP8 qualified wider route is retained privately.
