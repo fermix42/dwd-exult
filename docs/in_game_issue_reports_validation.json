@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-09",
+  "status": "INSTALLED_OWNER_TEST_READY",
+  "feature": "Optional local F12 issue reports and private batch review",
+  "source_commit": "8bee12f24935e368c9ad22a8d6c2823abf5215c5",
+  "accepted_base_commit": "763be87a8",
+  "installed_binary_sha256": "c281850abf536846870997e2abfe7ac80c3ad5560635978aa0659f8f52d13d87",
+  "previous_binary_sha256": "5595c8dc7b17e27d98e029ecc3d03c90e3265f6f664eb814fd86a2ba407051be",
+  "exact_source_metadata_generated": true,
+  "native_validation": {
+    "assertions": 45,
+    "failures": 0,
+    "SI_fixture_UI_and_context": 32,
+    "BG_UI": 5,
+    "report_write_failure": 3,
+    "installed_executable_smoke": 5,
+    "all_sessions_result": "PASS",
+    "all_sessions_termination": "normal",
+    "coverage": [
+      "Native F12 scene capture, unique local files and metadata",
+      "Actual paused description entry, JSON quoting and UTF-8 storage",
+      "Empty submission, cancellation and preservation of earlier reports",
+      "Map00 and Map01 Avatar/camera/view identity",
+      "All2048 quest flags unchanged by reporting",
+      "Native original conversation report returns without advancing acknowledgement or changing choices",
+      "Custom F12 mapping retained and report action remappable",
+      "BG game identity and coordinates",
+      "Write failure returns safely and preserves blocking file",
+      "Installed executable records correct source revision and native scene"
+    ]
+  },
+  "installation": {
+    "explicit_payloads": [
+      "ChangeLog-DWD.txt",
+      "Exult.exe",
+      "local-build.json",
+      "README-DWD.md",
+      "release-metadata.json",
+      "docs/in_game_issue_reports.md"
+    ],
+    "existing_payloads_updated": 5,
+    "new_documentation_files": 1,
+    "previous_executable_and_metadata_backup_verified": true,
+    "protected_files": 643,
+    "other_protected_files_preserved_bytes_and_timestamps": 638,
+    "original_save_archives_preserved": 14,
+    "settings_audio_bindings_gamedat_and_mod_resources_unchanged": true,
+    "Restoration_geographic_manifest_unchanged": "8102f6f2876b1434f22b23c699ee4a1b23df2e5fda8696d12e9674a283e78ace"
+  },
+  "report_storage": "Local reports/ beneath application root; CLI runs use isolated marked run root",
+  "batch_reader": "tools/issue_reports.py; local-only validated image paths, completed issue.json records",
+  "limits": [
+    "Other nested modal menus excluded from initial feature",
+    "Description up to400 UTF-8 bytes; unsupported native-font glyphs display as question marks while stored text is retained",
+    "Owner visible manual acceptance remains separate; tests use native CLI without owner desktop control"
+  ],
+  "scope": "No mod geography, vessel, combat, synthesis, save-format or unrelated experiment integration. Optional reporting does not create a mandatory DWD dependency for Restoration.",
+  "privacy": "Screenshots, owner input, original resources, imported four issue screenshots, saves and raw traces remain private. No automatic uploads.",
+  "raw_evidence_sha256": {
+    "exact_native": "8ee4817958e76d7824029995f05d16117186ff31464ab5f0b38335d35702881d",
+    "bg_and_failure": "c4de1d104a8756dd1272d0e572dd155695446cc8b0105ac5468147d2177da378",
+    "installed_smoke": "847efcd3a1825501a911b44057b4f30bf9dc9a33977fba0a152ceff56dc2507b"
+  }
+}

@@ -5,18 +5,17 @@ UI contexts. No campaign qualification is claimed. Raw reports stay private.
 """
 import argparse, json, pathlib, shutil
 from driver import Driver, BASE
-from partition_save_checks import archive_files
 P = pathlib.Path
 ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument('--run', required=True)
 ap.add_argument('--owner-save', type=P, required=True)
+ap.add_argument('--gamedat', type=P, required=True, help='Existing marked disposable continuation fixture')
 args = ap.parse_args()
 if not args.run or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_' for c in args.run):
     ap.error('A fresh safe run name is required')
 root = BASE/'fixtures'/args.run
 root.mkdir(parents=True, exist_ok=False)
-source=args.owner_save;f=BASE/'runs'/(args.run+'-input');f.mkdir();(f/'.exult-test-run').write_text('Disposable report UI qualification');gd=f/'gamedat';gd.mkdir()
-for n,b in archive_files(source.read_bytes()).items():p=gd/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
+source=args.owner_save;f=BASE/'runs'/(args.run+'-input');f.mkdir();(f/'.exult-test-run').write_text('Disposable report UI qualification');gd=args.gamedat
 report={'checks':[],'sessions':{}};d=None;events=None
 def do(cmd,**kw):
  z=d.execute({'cmd':cmd,**kw});events.append({'cmd':cmd,'args':kw,'result':z});return z
