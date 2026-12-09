@@ -14,6 +14,7 @@
 #include "Text_gump.h"
 #include "Yesno_gump.h"
 #include "actors.h"
+#include "barge.h"
 #include "cli_world.h"
 #include "native_wait.h"
 #include "conversation.h"
@@ -176,6 +177,18 @@ struct CliDriver {
 		auto* c         = w->get_usecode()->cli_conversation();
 		auto  t         = a->get_tile();
 		auto* uc        = dynamic_cast<Usecode_internal*>(w->get_usecode());
+        std::ostringstream barge;
+        if (auto* b = w->get_moving_barge()) {
+            const auto p = b->get_tile();
+            const auto center = b->get_center();
+            barge << "{\"x\":" << p.tx << ",\"y\":" << p.ty << ",\"z\":" << p.tz
+                  << ",\"map\":" << b->get_map_num() << ",\"center_x\":" << center.tx
+                  << ",\"center_y\":" << center.ty << ",\"xtiles\":" << b->get_xtiles()
+                  << ",\"ytiles\":" << b->get_ytiles() << ",\"moving\":" << b->is_moving()
+                  << ",\"frame_time\":" << b->get_frame_time() << '}';
+        } else {
+            barge << "null";
+        }
 		int   overrides = 0;
 		for (auto& g : uc->funs) {
 			for (auto* f : g) {
@@ -198,12 +211,15 @@ struct CliDriver {
 		} else if (w->get_gump_man()->gump_mode() || w->get_gump_man()->modal_gump_mode()) {
 			legal = "[\"controls\",\"activate_control\"]";
 		} else if (!w->main_actor_dont_move() && w->main_actor_can_act() && !uc->in_usecode()) {
-			legal = "[\"move_to\",\"move_to_object\",\"interact_object\",\"teleport\",\"combat\",\"quit_prompt\",\"save\",\"load\"]";
+			legal = w->get_moving_barge()
+                ? "[\"steer\",\"stop_steering\",\"interact_object\",\"quit_prompt\",\"save\",\"load\"]"
+                : "[\"walk\",\"stop_walking\",\"move_to\",\"move_to_object\",\"interact_object\",\"teleport\",\"combat\",\"quit_prompt\",\"save\",\"load\"]";
 		}
 
 		std::ostringstream o;
 		o << "\"category\":\"inspection\",\"state\":{\"game\":" << cli_quote(GAME_BG ? "BG" : "SI")
-		  << ",\"video\":" << cli_quote(SDL_GetCurrentVideoDriver()) << ",\"studio_listener_active\":" << cli_listener_active()
+		  << ",\"view_width\":" << w->get_width() << ",\"view_height\":" << w->get_height()
+          << ",\"video\":" << cli_quote(SDL_GetCurrentVideoDriver()) << ",\"studio_listener_active\":" << cli_listener_active()
 		  << ",\"baseline\":\"79c4ffc18a34ac4801cb082679f300ca621e7908\",\"usecode_path\":" << cli_quote(get_system_path(USECODE))
 		  << ",\"patch_usecode_path\":" << cli_quote(get_system_path(PATCH_USECODE))
 		  << ",\"gamedat_path\":" << cli_quote(get_system_path(GAMEDAT))
@@ -224,7 +240,7 @@ struct CliDriver {
           << ",\"temperature\":" << a->get_temperature()
           << ",\"protection_remaining_ms\":" << a->temporary_effect_remaining(Obj_flags::protection)
           << ",\"might_remaining_ms\":" << a->temporary_effect_remaining(Obj_flags::might) << ",\"x\":" << t.tx << ",\"y\":" << t.ty << ",\"z\":" << t.tz
-		  << ",\"map\":" << a->get_map_num() << ",\"health\":" << a->get_property(Actor::health)
+		  << ",\"map\":" << a->get_map_num() << ",\"barge\":" << barge.str() << ",\"health\":" << a->get_property(Actor::health)
 		  << ",\"dont_move\":" << w->main_actor_dont_move() << ",\"can_act\":" << w->main_actor_can_act()
 		  << ",\"moving\":" << a->is_moving() << ",\"combat\":" << w->in_combat() << ",\"input\":" << input
 		  << ",\"in_usecode\":" << uc->in_usecode() << ",\"legal_actions\":" << legal
@@ -387,7 +403,7 @@ namespace {
 				|| op == "aim_object" || op == "test_text_lifetime") {
 			min = max = 1;
 		} else if (
-				op == "key" || op == "move" || op == "interact" || op == "click" || op == "control_at" || op == "target_at"
+				op == "steer" || op == "walk" || op == "key" || op == "move" || op == "interact" || op == "click" || op == "control_at" || op == "target_at"
 				|| op == "spellbook_cast") {
 			min = max = 2;
 		} else if (op == "inspect_npc_registry" || op == "inspect_global_flags") {
@@ -411,7 +427,7 @@ namespace {
 				&& op != "test_virtue_case_labels" && op != "test_case_commission_food" && op != "test_case_commission_start"
 				&& op != "text_effects" && op != "case_breadcrumbs_state" && op != "case_commission_state"
 				&& op != "case_spell_state" && op != "test_case_extra" && op != "test_jawbone_items" && op != "wait_eligibility"
-				&& op != "controls" && op != "screenshot" && op != "quit_prompt" && op != "movement_status") {
+				&& op != "controls" && op != "screenshot" && op != "quit_prompt" && op != "movement_status" && op != "stop_steering" && op != "stop_walking") {
 			throw std::runtime_error("unknown_command");
 		}
 		std::vector<int> args;
@@ -694,6 +710,19 @@ int cli_poll(bool input, void*) {
 				w->read();
 			}
 			cli_reply(id, true, "\"category\":\"lifecycle\"");
+        } else if (op == "steer" || op == "stop_steering" || op == "walk" || op == "stop_walking") {
+            if (input || w->get_gump_man()->gump_mode() || w->main_actor_dont_move()
+                || !w->main_actor_can_act() || w->get_usecode()->in_usecode())
+                throw std::runtime_error("player_control_owned");
+            const bool vessel = op == "steer" || op == "stop_steering";
+            const bool start = op == "steer" || op == "walk";
+            if (vessel && !w->get_moving_barge()) throw std::runtime_error("no_active_native_barge");
+            if (!vessel && w->get_moving_barge()) throw std::runtime_error("native_barge_owns_movement");
+            if (start && (x < 0 || y < 0 || x >= w->get_width() || y >= w->get_height()))
+                throw std::runtime_error("screen_position_outside_view");
+            if (start) w->start_actor(x, y, w->get_std_delay());
+            else w->stop_actor();
+            cli_reply(id, true, "\"category\":\"gameplay\",\"status\":\"dispatched\"");
 		} else if (op == "move" || op == "interact" || op == "combat") {
 			if (input || w->get_gump_man()->modal_gump_mode() || w->main_actor_dont_move() || !w->main_actor_can_act()
 				|| w->get_usecode()->in_usecode()) {
