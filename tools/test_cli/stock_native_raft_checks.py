@@ -20,6 +20,7 @@ def main():
     ap.add_argument('--run', required=True)
     ap.add_argument('--owner-save', type=Path, required=True)
     ap.add_argument('--route', type=Path)
+    ap.add_argument('--patch', type=Path, help='Optional conventional candidate patch for pre-install checks')
     ap.add_argument('--collision', action='store_true', help='Exercise retained natural ice west of the original berth')
     args = ap.parse_args()
     if not args.run or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_' for c in args.run):
@@ -118,7 +119,7 @@ def main():
         check('physical passenger translation '+str((x, y)), all((a['npc'], a['map'], a['x']+delta[0], a['y']+delta[1], a['z']) == (b['npc'], b['map'], b['x'], b['y'], b['z']) for a, b in zip(crew, party())))
 
     try:
-        d.init({'game': 'si', 'mod': 'sirnative01', 'run': args.run, 'gamedat_fixture': str(gd)})
+        d.init({'game': 'si', **({'patch_path': str(args.patch.resolve())} if args.patch else {'mod': 'sirnative01'}), 'run': args.run, 'gamedat_fixture': str(gd)})
         check('save directory disposable', Path(d.state()['save_path']).resolve().is_relative_to(BASE.resolve()))
         (Path(d.state()['save_path'])/'exult09si.sav').write_bytes(source)
         do('load', slot=9)

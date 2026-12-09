@@ -204,3 +204,13 @@ movement adapters, not a production engine patch. See protocol for logical pixel
 coordinates, native barge state and the distinction between path and mouse control.
 
 Add `--collision` to exercise retained native ice west of the original berth: assert actual stop and a blocked new leading edge, then recover through normal steering. Waypoints remain subject to real creatures and scenery; an obstructed route is not evidence of an artificial sailing fence. The WP8 qualified wider route is retained privately.
+
+
+`stock_iceberg_integrity_checks.py --run NAME --base BASE --prior PRE_CLEANUP
+--candidate CANDIDATE --owner-save READ_ONLY_SAVE` compares demonstrated water
+cores, original native floor reference and the corrected candidate. It verifies
+all affected tiles, original collision, perimeter raft clearance, physical cap
+and retained ice,2048 flags,356 actor identities/ownership/inventories, native
+save/load and runtime captures. Setup entry/parking teleports are disclosed and
+never voyage evidence. `stock_native_raft_checks.py --patch CANDIDATE_PATCH`
+adds pre-install conventional-patch selection to the existing native raft check.
