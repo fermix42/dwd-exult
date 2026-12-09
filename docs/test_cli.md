@@ -214,3 +214,7 @@ and retained ice,2048 flags,356 actor identities/ownership/inventories, native
 save/load and runtime captures. Setup entry/parking teleports are disclosed and
 never voyage evidence. `stock_native_raft_checks.py --patch CANDIDATE_PATCH`
 adds pre-install conventional-patch selection to the existing native raft check.
+
+### Maritime artwork batch qualification
+
+`tools/test_cli/stock_maritime_artwork_checks.py --run FRESH --base PRIVATE_BASE --candidate PRIVATE_CANDIDATE --owner-save READ_ONLY_SAME_MOD_SAVE` compares physical cliff infill, original iceberg pieces, representative water terrain/collision, surrounding vessel clearance and decorative roof dispositions. It checks all quest flags and actor identity/map/inventory/duty summaries, then repeats scene assertions after native save/load. `--installed` qualifies the registered `sirnative01` installation. Inputs and captures stay private. Scene entry/parking teleports are disclosed setup; park the party away from collision samples. Actual native raft lifecycle/collision remains in `stock_native_raft_checks.py`.
