@@ -189,3 +189,16 @@ barrier removal, retained shore/natural ice, all ten raft pieces, actor/quest
 preservation and native save/load, without boarding or sailing automation.
 Supply fresh `--run`, `--base`, `--candidate`, `--owner-save`, `--selected-roots`,
 `--junctions` and `--natural-ice`; use the authorized CLI compatibility baseline.
+
+
+`stock_native_raft_checks.py --run NAME --owner-save READ_ONLY_SAME_MOD_SAVE`
+qualifies native SI raft boarding, ordinary steering, physical passenger
+translation, original berth/assembly, afloat/ashore save/load, normal mouse-walk
+disembarkation, companions, quest flags and reboarding. Optional `--route` takes a
+private JSON list of short visible native raft-center XY waypoints returning to
+the original berth; no voyage teleport is performed. The default is a short
+control regression, not proof of leaving the former enclosure. Longer private
+voyage/collision receipts must distinguish actual travel and terrain observations.
+Use the authorized pre-Restoration compatibility worktree with CLI-only native
+movement adapters, not a production engine patch. See protocol for logical pixel
+coordinates, native barge state and the distinction between path and mouse control.

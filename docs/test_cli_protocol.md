@@ -534,3 +534,36 @@ The observer/party and all current world objects participate in native collision
 park observers outside every tested footprint. These are static placement/height
 observations, not boat control, native travel, world-wrap or voyage completion.
 The adapter is CLI-only and adds no normal-gameplay behavior.
+
+
+### Native vessel steering (CLI-only adapter)
+
+`steer x y` starts ordinary right-button steering through
+`Game_window::start_actor`; `stop_steering` releases it through `stop_actor`.
+They require an active native barge and unowned player control. Coordinates are
+logical viewport pixels, bounded by state `view_width` and `view_height`, not
+scaled screenshot dimensions. These commands do not teleport, pathfind on behalf
+of a vessel, force collision or change native gameplay. `move_to` remains the
+walking/path action and does not steer a barge.
+
+State `barge` is null or reports actual anchor XYZ/map, center XY, dimensions,
+`moving` and `frame_time`. An active barge advertises steering in `legal_actions`.
+Dispatch is not arrival: poll native barge movement and assert physical vessel,
+passenger positions and map. Avatar `moving` can be false while carried. Reacquire
+object references after load. Native stop/save may retain vessel activation while
+stopping motion; do not require a saved steering destination.
+
+Static full-footprint collision queries include the current raft and passengers.
+A query overlapping the raft is not a voyage obstruction: actual barge stepping
+checks newly entered edges. Never use an overlapping placement diagnostic as
+proof of native steering failure.
+
+
+`walk x y` and `stop_walking` expose the same ordinary right-button start/release
+on foot, requiring no active barge. Walking is directional, not an arrival
+promise. Poll physical Avatar/party positions and release control explicitly.
+`move_to` is a direct actor-path fixture action; it does not invoke the normal
+mouse-control follower setup/release. It cannot by itself qualify companion
+disembarkation. `move` is native double-right-click pathfinding and keeps the
+current destination lift; use directional walking for a normal step down from a
+raft to lower shore. These adapters add no normal-gameplay code path.

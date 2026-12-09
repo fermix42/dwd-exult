@@ -196,10 +196,10 @@ class Driver:
    index=c.get('index')
    if index is None:index=self.state()['choices'].index(c['text'])
    return self.raw(op,int(index))
-  if op in ('move','interact','click','control_at'):return self.raw(op,int(c['x']),int(c['y']))
+  if op in ('steer','walk','move','interact','click','control_at'):return self.raw(op,int(c['x']),int(c['y']))
   if op in ('save','load'):return self.raw(op,int(c.get('slot',0)))
   if op=='screenshot':return self.raw(op,1) if c.get('full',False) else self.raw(op)
-  if op in ('state','ui_state','controls','continue','dismiss','quit_prompt','movement_status','combat','exit'):return self.raw(op)
+  if op in ('state','ui_state','controls','continue','dismiss','quit_prompt','movement_status','stop_steering','stop_walking','combat','exit'):return self.raw(op)
   raise ValueError('unknown command '+op)
  def close(self):
   if self.p and self.p.poll() is None:
