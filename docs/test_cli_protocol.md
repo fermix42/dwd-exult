@@ -27,7 +27,7 @@ are generally engine 0/1 values. Unknown observations use JSON null or the expli
 | find_actors | same query bounds | Inspection. Same object schema, restricted to actors. |
 | inspect_object, inspect_actor | ref | Inspection. `object`; actor form refuses non-actor refs. |
 | inspect_tile | x,y,z world tile | Inspection. tile, resolved_tile, blocked for Avatar footprint, obstacle ref (0 if none identified), terrain_shape/frame. |
-| inspect_map_tile | x,y,map; optional load boolean | Native terrain and dungeon/ice/light metadata on the explicit map. Defaults to loaded chunks only. Explicit load reads the native superchunk while Usecode is idle; does not move Avatar or select camera/view map. Not a collision/pathfinding or gameplay-arrival assertion. |
+| inspect_map_tile | x,y,map; optional load boolean | Native terrain and dungeon/ice/light metadata on the explicit map. Defaults to loaded chunks only. On the active map, also returns native swim/walk and loaded 12Ã—12 swim-footprint collision observations. Explicit load does not move Avatar or select camera/view map. Not a pathfinding or gameplay-arrival assertion. |
 | path_query | x,y,z world tile | Inspection. found, blocked_destination, obstacle, steps, bounded_search, unknown_region_encountered. |
 | move_to | x,y,z world tile; timeout seconds default 10, maximum 120, minimum .001 | Gameplay. movement and destination. Native pathfinding/walking; completion requires movement_status. |
 | teleport | x,y; z optional (0); map optional (current); activate_eggs optional boolean (false) | Disposable test setup. Uses native party teleportation; reports requested/actual tile and map. Invalidates all object references and movement observations. Requires gameplay ownership with Gumps closed. |
@@ -514,3 +514,23 @@ health1 only in the copy because the original opening snapshot has health0.
 emitters with synthetic controls. Both use the existing driver and disposable run
 contract. Source identity closure and dialogue do not replace actual map, physical
 actor, animation, control-return and persistence assertions.
+
+
+### Loaded active-map collision observations
+
+`inspect_map_tile` includes `native_swim_blocked` (1×1, height4, lift0,
+MOVE_SWIM) and `native_walk_blocked` (1×1, height3, lift0, MOVE_WALK), with
+max_drop/max_rise0. These call the ordinary native collision implementation.
+They are emitted only when the queried map is the active map; foreign-map
+queries do not run collision diagnostics or change active context.
+
+`native_raft12_blocked` uses a12×12 footprint ending at the queried southeast
+anchor, height4, lift0, MOVE_SWIM and zero rise/drop. It is `null` if any owning
+chunk is unloaded or the footprint would cross the world origin. The diagnostic
+does not load regions to make this observation. Use normal owning-map entry in
+a disposable fixture to prepare missing regions. Null is NOT TESTED, not clear.
+
+The observer/party and all current world objects participate in native collision;
+park observers outside every tested footprint. These are static placement/height
+observations, not boat control, native travel, world-wrap or voyage completion.
+The adapter is CLI-only and adds no normal-gameplay behavior.
