@@ -32,6 +32,7 @@ void ActionMenuGump(const int* params);
 void ActionOldFileGump(const int* params);
 
 void ActionScreenshot(const int* params);
+void ActionReportIssue(const int* params);
 void ActionRepaint(const int* params);
 void ActionScalevalIncrease(const int* params);
 void ActionScalevalDecrease(const int* params);

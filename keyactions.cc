@@ -60,6 +60,14 @@
 #include "perf.h"
 #include "ucmachine.h"
 #include "version.h"
+#include "Modal_gump.h"
+#include "font.h"
+#include "imagewin.h"
+#include <filesystem>
+#include <fstream>
+#include <iomanip>
+#include <sstream>
+#include <ctime>
 
 namespace {
 	class Strings {
@@ -223,6 +231,188 @@ void ActionCloseOrMenu(const int* params) {
 void ActionScreenshot(const int* params) {
 	ignore_unused_variable_warning(params);
 	make_screenshot();
+}
+
+
+namespace {
+// Reports are local observations, never saves or automatic uploads.
+std::string report_json(const std::string& value) {
+    std::ostringstream out;
+    out << '"';
+    for (unsigned char c : value) {
+        if (c == '"' || c == '\\') out << '\\' << c;
+        else if (c < 32) out << "\\u" << std::hex << std::setw(4) << std::setfill('0') << int(c) << std::dec;
+        else out << c;
+    }
+    out << '"';
+    return out.str();
+}
+class Issue_report_gump : public Modal_gump {
+    std::string location;
+    std::string description;
+    bool accepted = false;
+    bool previous_text_input;
+public:
+    explicit Issue_report_gump(std::string where)
+        : Modal_gump(nullptr, -1), location(std::move(where)),
+          previous_text_input(SDL_TextInputActive(gwin->get_win()->get_screen_window())) {
+        handles_kbd = true;
+        no_dragging = true;
+        SetProceduralBackground(TileRect(0, 0, 270, 145));
+        SDL_StartTextInput(gwin->get_win()->get_screen_window());
+    }
+    ~Issue_report_gump() override {
+        if (!previous_text_input) SDL_StopTextInput(gwin->get_win()->get_screen_window());
+    }
+    const std::string& text() const { return description; }
+    bool submitted() const { return accepted; }
+    void close() override {
+        if (description.find_first_not_of(" \t\r\n") == std::string::npos) {
+            SetPopupMessage("Describe the issue first.");
+            return;
+        }
+        accepted = true;
+        done = true;
+    }
+    bool text_input(const char* value) override {
+        if (!value) return false;
+        // Native field is short; complete UTF-8 codepoints are retained in JSON.
+        for (const unsigned char* p = reinterpret_cast<const unsigned char*>(value); *p;) {
+            const int n = *p < 128 ? 1 : (*p & 0xe0) == 0xc0 ? 2 : (*p & 0xf0) == 0xe0 ? 3 : 4;
+            if (description.size()+n > 400) break;
+            bool complete = true;
+            for (int i=1; i<n; ++i) if (!p[i] || (p[i]&0xc0)!=0x80) { complete=false; break; }
+            if (!complete) break;
+            if (*p >= 32) description.append(reinterpret_cast<const char*>(p), n);
+            else if (*p == '\n' || *p == '\r' || *p == '\t') description += ' ';
+            p += n;
+        }
+        gwin->add_dirty(get_rect());
+        return true;
+    }
+    bool key_down(SDL_Keycode key, SDL_Keycode unicode) override {
+        if (key == SDLK_ESCAPE) return false;
+        if (key == SDLK_RETURN || key == SDLK_KP_ENTER) { close(); return true; }
+        if (key == SDLK_BACKSPACE) {
+            if (!description.empty()) {
+                size_t p = description.size()-1;
+                while (p && (static_cast<unsigned char>(description[p])&0xc0)==0x80) --p;
+                description.erase(p);
+                gwin->add_dirty(get_rect());
+            }
+            return true;
+        }
+        if (key == SDLK_V && (SDL_GetModState() & SDL_KMOD_CTRL)) {
+            char* value = SDL_GetClipboardText();
+            text_input(value);
+            SDL_free(value);
+            return true;
+        }
+        // Printable keydown is followed by SDL text input; don't insert twice.
+        if (key == SDLK_UNKNOWN && unicode >= 32) {
+            char value[8]{};
+            char* end = SDL_UCS4ToUTF8(unicode, value);
+            if (end) { *end = 0; text_input(value); }
+        }
+        return true;
+    }
+    void paint() override {
+        Modal_gump::paint();
+        auto* ib = gwin->get_win()->get_ib8();
+        font->paint_text_box(ib, "Report an issue", x+8, y+7, 254, 12, 0, false, true);
+        font->paint_text_box(ib, location.c_str(), x+8, y+23, 254, 18);
+        font->paint_text_box(ib, "What is wrong?", x+8, y+41, 254, 12);
+        // Native game fonts are single-byte. The saved description stays UTF-8.
+        std::string visible;
+        for (unsigned char c : description) {
+            if (c < 128) visible += c;
+            else if ((c&0xc0)!=0x80) visible += '?';
+        }
+        visible += '_';
+        font->paint_text_box(ib, visible.c_str(), x+8, y+56, 254, 65, 1);
+        font->paint_text_box(ib, "Enter: save   Esc: cancel   Ctrl-V: paste", x+8, y+126, 254, 12);
+        gwin->set_painted();
+    }
+};
+}
+
+void ActionReportIssue(const int* params) {
+    ignore_unused_variable_warning(params);
+    namespace fs = std::filesystem;
+    auto* w = Game_window::get_instance();
+    if (!w || !w->get_main_actor() || w->get_gump_man()->modal_gump_mode()) return;
+    fs::path folder;
+    bool complete = false;
+    try {
+        const auto avatar = w->get_main_actor()->get_tile();
+        const int map = w->get_main_actor()->get_map_num();
+        const std::string location = "Map " + std::to_string(map) + ": " + std::to_string(avatar.tx)
+            + ", " + std::to_string(avatar.ty) + ", " + std::to_string(avatar.tz);
+        const auto now = std::time(nullptr);
+        const auto utc = *std::gmtime(&now);
+        std::ostringstream stamp;
+        stamp << std::put_time(&utc, "%Y-%m-%dT%H:%M:%SZ");
+        std::ostringstream prefix;
+        prefix << "issue-" << std::put_time(&utc, "%Y%m%dT%H%M%SZ");
+        const fs::path root(dwd_owned_path("reports"));
+        fs::create_directories(root);
+        for (int i=1; i<=9999; ++i) {
+            const auto candidate = root/(prefix.str()+"-"+std::to_string(i));
+            if (fs::create_directory(candidate)) { folder=candidate; break; }
+        }
+        if (folder.empty()) throw std::runtime_error("No available report identifier");
+#ifdef HAVE_PNG_H
+        const char* image = "scene.png";
+#else
+        const char* image = "scene.pcx";
+#endif
+        // Capture native scene/context before the report dialog is painted.
+        SDL_IOStream* dst = SDL_IOFromFile((folder/image).string().c_str(), "wb");
+        if (!dst) throw std::runtime_error("Screenshot file could not be opened");
+        if (!w->get_win()->screenshot(dst, false))
+            throw std::runtime_error("Screenshot capture failed");
+        std::ostringstream version;
+        getVersionInfo(version);
+        std::ostringstream context;
+        context << "{\n  \"schema\": 1,\n  \"id\": " << report_json(folder.filename().string())
+            << ",\n  \"created_utc\": " << report_json(stamp.str())
+            << ",\n  \"game\": " << report_json(GAME_SI ? "si" : "bg")
+            << ",\n  \"mod\": " << report_json(Game::get_modtitle())
+            << ",\n  \"engine\": " << report_json(version.str())
+            << ",\n  \"game_time_minutes\": " << w->get_clock()->get_total_minutes()
+            << ",\n  \"screenshot\": " << report_json(image)
+            << ",\n  \"avatar\": {\"map\": " << map << ", \"x\": " << avatar.tx << ", \"y\": " << avatar.ty << ", \"z\": " << avatar.tz << "}"
+            << ",\n  \"view\": {\"map\": " << w->get_map()->get_num() << ", \"scroll_x\": " << w->get_scrolltx()
+            << ", \"scroll_y\": " << w->get_scrollty() << ", \"width\": " << w->get_width() << ", \"height\": " << w->get_height() << "}";
+        if (auto* camera = w->get_camera_actor()) {
+            const auto at = camera->get_tile();
+            context << ",\n  \"camera\": {\"npc\": " << camera->get_npc_num() << ", \"map\": " << camera->get_map_num()
+                << ", \"x\": " << at.tx << ", \"y\": " << at.ty << ", \"z\": " << at.tz << "}";
+        }
+        auto* previous_focus = w->get_gump_man()->get_kbd_focus();
+        Issue_report_gump dialog(location);
+        if (w->get_gump_man()->do_modal_gump(&dialog, Mouse::hand) && dialog.submitted()) {
+            // A completed issue.json is the batch-reader's commit marker.
+            std::ofstream out(folder/"issue.json.tmp", std::ios::binary);
+            out << context.str() << ",\n  \"description\": " << report_json(dialog.text()) << "\n}\n";
+            out.flush();
+            if (!out) throw std::runtime_error("Report metadata write failed");
+            out.close();
+            fs::rename(folder/"issue.json.tmp", folder/"issue.json");
+            complete = true;
+            w->get_effects()->center_text(("Report saved: " + folder.filename().string()).c_str());
+        }
+        w->get_gump_man()->set_kbd_focus(previous_focus);
+    } catch (const std::exception& e) {
+        std::cerr << "Issue report failed: " << e.what() << std::endl;
+        w->get_effects()->center_text("Report could not be saved. See stderr.txt.");
+    }
+    if (!complete && !folder.empty()) {
+        // Delete only this newly-created draft's known files, never a tree.
+        std::error_code ec;
+        for (const char* name : {"scene.png", "scene.pcx", "issue.json.tmp"}) fs::remove(folder/name, ec);
+        fs::remove(folder, ec);
+    }
 }
 
 //  { ActionRepaint, 0, "Repaint screen", dont_show, NONE },

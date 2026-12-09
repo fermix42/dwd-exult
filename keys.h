@@ -95,6 +95,7 @@ public:
 
 	bool DoAction(const ActionType& action, bool press) const;
 	bool HandleEvent(const SDL_Event& ev) const;
+	bool HandleReportEvent(const SDL_Event& ev) const;
 	bool IsMotionEvent(const SDL_Event& ev) const;
 
 	void LoadFromFile(const char* filename);
@@ -109,6 +110,7 @@ private:
 	void ParseText(char* text, int len);
 	void ParseLine(char* line, int lineNumber);
 	void FillParseMaps();
+	void AddIssueReportDefault();
 };
 
 #endif /* KEYS_H */

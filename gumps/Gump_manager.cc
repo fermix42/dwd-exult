@@ -1099,6 +1099,7 @@ bool Gump_manager::do_modal_gump(
 			escaped   = !handle_modal_gump_event(gump, event);
 			got_event = true;
 		}
+        if (cli_enabled) cli_case_input_complete(); // CLI text queue acknowledgement after modal delivery.
 
 		// A layer-backed gump is redrawn from scratch each frame, so any event
 		// that might have changed it must trigger a full repaint. The gump's

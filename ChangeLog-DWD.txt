@@ -2,6 +2,15 @@ Dark Wraith Dragon's Exult
 Version History
 ==================================================
 
+Unreleased owner-test addition - December 9, 2026 (America/Phoenix)
+
+    - Add optional local REPORT_ISSUE action, default F12 when unbound.
+      Capture the scene before a paused description prompt, together with
+      Avatar/camera/view maps and coordinates, game/mod/version and clock.
+      Preserve existing key mappings; support cancellation and unique reports.
+    - Add private batch-index reader and focused CLI validation controls.
+      No report uploads, save conversion, mod dependency or audio change.
+
 Unreleased changes (after 1.0.0-rc.2)
 Date: December 6, 2026 (America/Phoenix)
 

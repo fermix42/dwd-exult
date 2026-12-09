@@ -2478,6 +2478,7 @@ static bool Get_click(
 				break;
 			}
 			case SDL_EVENT_KEY_DOWN: {
+                if (keybinder->HandleReportEvent(event)) break;
 				//+++++ convert to unicode first?
 				const int c = event.key.key;
 				switch (c) {

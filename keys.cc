@@ -77,6 +77,7 @@ const struct Action {
 	unsigned int desg_msg_id;
 
 	const char* desc() const {
+        if (std::string(s) == "REPORT_ISSUE") return "Report an issue";
         if (std::string(s) == "WAIT") return "Wait";
         if (std::string(s) == "ORB_CHART") return "Orb chart";
 		return get_text_msg(desg_msg_id - msg_file_start);
@@ -109,6 +110,7 @@ const struct Action {
 		{                "HELP",               ActionHelp,           nullptr, 0x806,  Action::normal_keys,         NONE, false,  true,  true, false},
 		{         "CLOSE_GUMPS",         ActionCloseGumps,           nullptr, 0x807,    Action::dont_show,         NONE, false,  true,  true, false},
 		{       "CLOSE_OR_MENU",        ActionCloseOrMenu,           nullptr, 0x808,  Action::normal_keys,         NONE,  true,  true,  true, false},
+        {        "REPORT_ISSUE",         ActionReportIssue,           nullptr,     0,  Action::normal_keys,         NONE,  true,  true,  true, false},
 		{          "SCREENSHOT",         ActionScreenshot,           nullptr, 0x809,  Action::normal_keys,         NONE,  true,  true,  true, false},
 		{           "GAME_MENU",           ActionMenuGump,           nullptr, 0x80a,  Action::normal_keys,         NONE,  true,  true,  true, false},
 		{       "OLD_FILE_GUMP",        ActionOldFileGump,           nullptr, 0x80b,  Action::normal_keys,         NONE,  true,  true,  true, false},
@@ -376,6 +378,13 @@ KeyMap::const_iterator KeyBinder::TranslateEvent(const SDL_Event& ev) const {
 #endif
 
 	return bindings.find(key);
+}
+
+bool KeyBinder::HandleReportEvent(const SDL_Event& ev) const {
+    const auto found = TranslateEvent(ev);
+    if (found == bindings.end() || found->second.action->func != ActionReportIssue) return false;
+    if (ev.type == SDL_EVENT_KEY_DOWN && !ev.key.repeat) DoAction(found->second, true);
+    return true;
 }
 
 bool KeyBinder::HandleEvent(const SDL_Event& ev) const {
@@ -741,12 +750,14 @@ void KeyBinder::LoadFromFile(const char* filename) {
 
 	cout << "Loading keybindings from file " << filename << endl;
 	LoadFromFileInternal(filename);
+    AddIssueReportDefault();
 }
 
 void KeyBinder::LoadFromPatch() {
 	if (U7exists(PATCH_KEYS)) {
 		cout << "Loading patch keybindings" << endl;
 		LoadFromFileInternal(PATCH_KEYS);
+        AddIssueReportDefault();
 	}
 }
 
@@ -763,10 +774,18 @@ void KeyBinder::LoadDefaults() {
 	if (txt && len > 0) {
 		ParseText(reinterpret_cast<char*>(txt.get()), len);
 	}
+    AddIssueReportDefault();
     // Older compatible resource packs have no Wait binding. New packs already
     // provide it; preserve mappings and avoid duplicate help entries.
     if (bindings.find(ExultKey{SDLK_W, SDL_KMOD_SHIFT}) == bindings.end()) {
         char binding[] = "Shift-W WAIT # Wait 1-24 hours";
+        ParseLine(binding, 0);
+    }
+}
+
+void KeyBinder::AddIssueReportDefault() {
+    if (bindings.find(ExultKey{SDLK_F12, SDL_KMOD_NONE}) == bindings.end()) {
+        char binding[] = "F12 REPORT_ISSUE # Report an issue (screenshot and location)";
         ParseLine(binding, 0);
     }
 }

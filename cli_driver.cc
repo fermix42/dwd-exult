@@ -391,7 +391,7 @@ namespace {
 				|| op == "aim_object" || op == "test_text_lifetime") {
 			min = max = 1;
 		} else if (
-				op == "key" || op == "move" || op == "interact" || op == "click" || op == "control_at" || op == "target_at"
+				op == "inspect_global_flags" || op == "key" || op == "move" || op == "interact" || op == "click" || op == "control_at" || op == "target_at"
 				|| op == "spellbook_cast") {
 			min = max = 2;
 		} else if (op == "teleport") {
@@ -523,14 +523,23 @@ int cli_poll(bool input, void*) {
 		}
 		in.str(rest.str());
 		in.clear();
-        if (op == "text_character") {
+        if (op == "inspect_global_flags") {
+            auto* uc = w->get_usecode();
+            const int total = static_cast<int>(uc->get_num_global_flags());
+            if (x < 0 || x > total || y < 1 || y > 256) throw std::runtime_error("invalid_flag_bounds");
+            std::ostringstream out;
+            out << "\"category\":\"inspection\",\"total\":" << total << ",\"values\":[";
+            for (int i=x; i<std::min(x+y,total); ++i) { if(i!=x) out << ','; out << uc->get_global_flag_bool(i); }
+            out << ']';
+            cli_reply(id, true, out.str());
+        } else if (op == "text_character") {
             if(input || x<0 || x>0x10ffff)throw std::runtime_error("text_input_not_available");
             char text[5]{};
             if(x<0x80)text[0]=static_cast<char>(x);
             else if(x<0x800){text[0]=0xc0|(x>>6);text[1]=0x80|(x&63);}
             else if(x<0x10000){text[0]=0xe0|(x>>12);text[1]=0x80|((x>>6)&63);text[2]=0x80|(x&63);}
             else {text[0]=0xf0|(x>>18);text[1]=0x80|((x>>12)&63);text[2]=0x80|((x>>6)&63);text[3]=0x80|(x&63);}
-            if(Virtue_case::editing_slot()<0 || !w->get_gump_man()->get_kbd_focus())throw std::runtime_error("no_case_text_entry_focus");
+            if(!w->get_gump_man()->get_kbd_focus())throw std::runtime_error("no_text_entry_focus");
             if(case_input_id>=0)throw std::runtime_error("case_input_pending");
             case_input_text=text;
             SDL_Event event{};event.type=SDL_EVENT_TEXT_INPUT;

@@ -1,5 +1,10 @@
 # Dark Wraith Dragon's Exult
 
+Unpublished owner-test feature on `codex/in-game-issue-reports`: **F12** captures
+a local screenshot/location report and asks for a short description. Collect
+reports during play for later batch investigation. Existing F12 mappings and
+saves/settings are preserved. See [reporting workflow](docs/in_game_issue_reports.md).
+
 Unpublished owner-test fixes on `codex/monitor-inventory-victory-fix` preserve
 non-party NPC inventory during weapon swaps (upstream Exult backport
 `c280e76db3333e2d86a74495acc2ab28d3374f36`) and use game-specific ambient
