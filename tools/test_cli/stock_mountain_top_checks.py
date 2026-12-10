@@ -17,6 +17,7 @@ from partition_save_checks import archive_files
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', required=True)
+    parser.add_argument('--registered-mod', help='Use the registered mod for the proposal run, without a patch override')
     for name in ('base', 'candidate', 'owner-save'):
         parser.add_argument('--'+name, type=Path, required=True)
     args = parser.parse_args()
@@ -125,9 +126,14 @@ def main():
             raise TimeoutError('Native arrival, not dispatch, is required')
 
         try:
-            d.init({'game': 'si', 'run': args.run+'-'+variant,
-                    'patch_path': str((candidate_path/'patch').resolve()),
-                    'gamedat_fixture': str(gamedat)})
+            launch = {'game': 'si', 'run': args.run+'-'+variant,
+                      'gamedat_fixture': str(gamedat)}
+            if variant == 'proposal' and args.registered_mod:
+                launch['mod'] = args.registered_mod
+            else:
+                launch['patch_path'] = str((candidate_path/'patch').resolve())
+            d.init(launch)
+            report['variants'][variant]['resource_selection'] = launch.get('mod', 'explicit candidate patch')
             save_path = Path(d.state()['save_path'])
             check('save directory is isolated', save_path.resolve().is_relative_to(BASE.resolve()))
             shutil.copy2(args.owner_save, save_path/'exult09si.sav')
