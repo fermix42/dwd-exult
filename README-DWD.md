@@ -18,6 +18,20 @@ and the [publication record](packaging/dwd/PUBLICATION-1.0.0-rc.2.json) for hash
 upgrade/runtime results and retained limitations. This documentation update is
 separate from the immutable tagged binary source.
 
+## Serpent Isle Unbound — a separate Dark Wraith Dragon project
+
+[**Ultima VII: Serpent Isle — Unbound**](https://github.com/fermix42/serpent-isle-unbound)
+is a standalone Exult mod by **Dark Wraith Dragon**. It restores Serpent Isle’s
+geography and adds open-ocean exploration with native rafts and a functional
+sailing ship south of Monitor.
+
+**Unbound works with standard Exult and does not require DWD Exult.** It requires
+the original Serpent Isle and Silver Seed resources. The owner has confirmed
+playability on official Exult1.12.1-1; a full playthrough has not been tested.
+The mod has its own [repository and project homepage](https://github.com/fermix42/serpent-isle-unbound),
+[issue tracker](https://github.com/fermix42/serpent-isle-unbound/issues), release
+versioning and distribution workflow. No unapproved mod download is offered here.
+
 ## 0. About Dark Wraith Dragon's Exult
 
 DWD Exult is Dark Wraith Dragon's independently maintained Exult fork. It runs

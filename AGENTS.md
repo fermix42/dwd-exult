@@ -359,3 +359,17 @@ Use exact reviewed terrain masks, conventional resources and the existing CLI;
 back up the previous mod before installation. This authorizes the enclosure
 opening only, not sailing implementation or WP7 acceptance. Keep WP7 open and
 WP8 held. Earlier proposal-only holds are satisfied for this approved mask.
+
+
+## Serpent Isle Unbound project identity - December9,2026
+
+The independent mod is now Ultima VII: Serpent Isle - Unbound, repository and
+project homepage https://github.com/fermix42/serpent-isle-unbound. README-DWD.md
+links to it as a separate Dark Wraith Dragon project that works with standard
+Exult; DWD is not a runtime dependency. Keep repositories, trackers, versions and
+release workflows independent. User clarified that GitHub README project pages,
+not a separate website/hosting/GitHub Pages deployment, are requested. Preserve
+legacy mod/save/resource identities and historical receipts. The supplied logo
+and explicitly approved world-map image may be public in the mod project; other
+private imagery remains subject to approval. Owner official Exult playability
+acceptance is bounded and a full playthrough remains untested.
