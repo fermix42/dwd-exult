@@ -222,3 +222,22 @@ adds pre-install conventional-patch selection to the existing native raft check.
 ### Native ice-floe seam checks
 
 `stock_ice_floe_checks.py --run FRESH --base PRIVATE_BASE --candidate PRIVATE_CANDIDATE --owner-save READ_ONLY_SAME_MOD_SAVE` checks stratified edited water cells, native swim/walk/raft-sized collision, original solid iceberg pieces, all quest flags and actor summaries, original raft sections and native save/load. `--installed` checks registered `sirnative01`. Native map exports feed the Restoration visible-seam audit; repeat the exact-cell repair/export/audit until no matching long cut edge remains. Fixtures and native imagery stay private.
+
+
+## Native SI ship qualification (Restoration WP8)
+
+`tools/test_cli/stock_native_ship_checks.py` reuses Driver and normal native
+controls for ship boarding, sailing/turning, companion transport, dock return,
+repeated gangplank use, original hold access and afloat/docked persistence.
+Supply a private marked disposable `--gamedat` fixture with the existing wreck
+and party prerequisites. `--patch` selects a conventional preinstall candidate;
+`--registered` selects installed `sirnative01`. `--extended` adds a longer native
+open-ocean round trip. The test parks the Avatar at the entrance, then verifies
+physical arrivals and passengers rather than treating dispatch as success.
+
+`--game bg` compares the original southern BG ship using a separately disclosed
+private matching-deed fixture. It covers native sailing/turning, passengers and
+afloat persistence; SI-specific dock/migration checks are not claimed for BG.
+Original resources, screenshots, saves, cargo/obstacle fixtures and traces remain
+private. Direct `move_to` does not reproduce ordinary follower setup; the ship
+suite uses native walking/stop controls where that distinction matters.
