@@ -218,3 +218,7 @@ adds pre-install conventional-patch selection to the existing native raft check.
 ### Maritime artwork batch qualification
 
 `tools/test_cli/stock_maritime_artwork_checks.py --run FRESH --base PRIVATE_BASE --candidate PRIVATE_CANDIDATE --owner-save READ_ONLY_SAME_MOD_SAVE` compares physical cliff infill, original iceberg pieces, representative water terrain/collision, surrounding vessel clearance and decorative roof dispositions. It checks all quest flags and actor identity/map/inventory/duty summaries, then repeats scene assertions after native save/load. `--installed` qualifies the registered `sirnative01` installation. Inputs and captures stay private. Scene entry/parking teleports are disclosed setup; park the party away from collision samples. Actual native raft lifecycle/collision remains in `stock_native_raft_checks.py`.
+
+### Native ice-floe seam checks
+
+`stock_ice_floe_checks.py --run FRESH --base PRIVATE_BASE --candidate PRIVATE_CANDIDATE --owner-save READ_ONLY_SAME_MOD_SAVE` checks stratified edited water cells, native swim/walk/raft-sized collision, original solid iceberg pieces, all quest flags and actor summaries, original raft sections and native save/load. `--installed` checks registered `sirnative01`. Native map exports feed the Restoration visible-seam audit; repeat the exact-cell repair/export/audit until no matching long cut edge remains. Fixtures and native imagery stay private.
